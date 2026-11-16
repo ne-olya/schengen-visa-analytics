@@ -10,10 +10,10 @@
 
 ## Команда
 
-- Olga Syrykh — GitHub: [ne-olya](https://github.com/ne-olya)
-- Georgiy Tsagolov — GitHub: [xaeliudzyh](https://github.com/xaeliudzyh)
-- Ekaterina Bezuglova — GitHub: [katerinabz](https://github.com/katerinabz)
-- Taisia Yukhno — GitHub: [TaisiaYukhno](https://github.com/TaisiaYukhno)
+- Olga Syrykh — тимлид, координация ролей, предварительная архитектура и открытые вопросы; GitHub: [ne-olya](https://github.com/ne-olya)
+- Georgiy Tsagolov — источники данных совместно с Таисией; GitHub: [xaeliudzyh](https://github.com/xaeliudzyh)
+- Taisia Yukhno — источники данных совместно с Георгием; GitHub: [TaisiaYukhno](https://github.com/TaisiaYukhno)
+- Ekaterina Bezuglova — проблема/пользователь и план оценки; GitHub: [katerinabz](https://github.com/katerinabz)
 
 Ментор/контакт из списка курса: Инесса Федорова `@notn3ss` — подтвердить.
 
@@ -38,7 +38,8 @@
 
 ## Структура
 
-- `docs/project-brief.md` — описание проекта, рекомендации по MVP, архитектуре и оценке.
+- `docs/project-brief.md` — описание проекта и рабочий план.
+- `data/Чекпоинт-1-отчёт-черновик.docx` — отчёт к первому чекпоинту; жёлтые места ещё нужно согласовать.
 - `data/raw/` и `data/processed/` — локальные данные; содержимое игнорируется Git.
 
 ## Материалы курса
