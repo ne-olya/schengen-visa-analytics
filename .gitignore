@@ -4,8 +4,10 @@
 !.env.example
 *.pem
 *.key
+*.session
+*.session-journal
 
-# Local/raw data; do not commit Telegram exports or personal data
+# Local data outside the workflow exports
 /data/raw/*
 !/data/raw/.gitkeep
 /data/processed/*
