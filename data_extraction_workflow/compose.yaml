@@ -1,0 +1,21 @@
+name: schengen-visa-workflow
+
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: visa_workflow
+      POSTGRES_USER: visa_workflow
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in the repository .env}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-55432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "visa_workflow", "-d", "visa_workflow"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+volumes:
+  pgdata:

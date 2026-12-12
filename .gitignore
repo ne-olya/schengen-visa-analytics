@@ -10,6 +10,7 @@
 !/data/raw/.gitkeep
 /data/processed/*
 !/data/processed/.gitkeep
+/data_extraction_workflow/exports/
 
 # Python
 __pycache__/
