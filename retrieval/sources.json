@@ -1,0 +1,112 @@
+[
+  {
+    "id": "fr-steps",
+    "country": "France",
+    "language": "en",
+    "title": "France-Visas — The process",
+    "url": "https://www.france-visas.gouv.fr/en/web/france-visas/la-demarche",
+    "category": "documents",
+    "summary": "Для подачи нужны оригинал и копия проездного документа с минимум двумя пустыми страницами, две недавние фотографии стандарта ICAO. Подтверждающие документы (оригиналы и копии) зависят от ситуации и цели поездки. На приём приносят полный пакет, включая CERFA и квитанцию.",
+    "checked_at": "2026-12-12"
+  },
+  {
+    "id": "it-fees",
+    "country": "Italy",
+    "language": "ru",
+    "title": "VMS — Как и где оплатить консульский сбор",
+    "url": "https://italyvms.com/kak-i-gde-oplatit-konsulskij-sbor/",
+    "category": "fees",
+    "summary": "При подаче через VMS помимо консульского сбора взимается сервисный сбор визового центра. Дополнительные услуги при необходимости оплачиваются отдельно.",
+    "checked_at": "2026-12-12"
+  },
+  {
+    "id": "fr-russia",
+    "country": "France",
+    "language": "ru",
+    "title": "France-Visas — подача в России",
+    "url": "https://france-visas.gouv.fr/ru/russie",
+    "category": "procedure",
+    "summary": "По предварительной записи заявления принимают 18 визовых центров в России. Доступные категории записи опубликованы на портале VFS Global.\nСервисный сбор за досье составляет 36 евро, оплата в рублях. Дополнительные услуги оплачиваются отдельно.\nС 14 апреля 2025 года Франция не признаёт небиометрические паспорта РФ. Исключение касается паспортов детей младше 15 лет.",
+    "checked_at": "2026-12-12"
+  },
+  {
+    "id": "fr-short",
+    "country": "France",
+    "language": "en",
+    "title": "France-Visas — Short-stay visa",
+    "url": "https://france-visas.gouv.fr/en/visa-de-court-sejour",
+    "category": "tourism",
+    "summary": "Для краткосрочного пребывания по шенгенской визе действует ограничение в 90 дней за любой период из 180 дней.\nОпределить необходимые документы с учётом обстоятельств заявителя помогает онлайн-сервис France-Visas.",
+    "checked_at": "2026-12-12"
+  },
+  {
+    "id": "it-tour",
+    "country": "Italy",
+    "language": "it",
+    "title": "Consolato Mosca — Turismo",
+    "url": "https://consmosca.esteri.it/wp-content/uploads/2026/07/Turismo.pdf",
+    "category": "tourism"
+  },
+  {
+    "id": "it-centres",
+    "country": "Italy",
+    "language": "it",
+    "title": "Consolato Mosca — Dove chiedere un visto",
+    "url": "https://consmosca.esteri.it/it/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/dove-chiedere-un-visto/",
+    "category": "procedure"
+  },
+  {
+    "id": "es-tour",
+    "country": "Spain",
+    "language": "ru",
+    "title": "BLS Москва — Туризм",
+    "url": "https://www.blsspainrussia.ru/moscow/assets/pdf/Tourism_Russian.pdf",
+    "category": "tourism",
+    "summary": "Анкету для туристической визы заполняют на испанском или английском языке и подписывают лично. За несовершеннолетнего подписывает родитель или опекун.\nНужны две цветные фотографии на белом фоне размером 3,5 × 4,5 см за последние шесть месяцев. Одну приклеивают к анкете.\nЗагранпаспорт не старше десяти лет должен иметь две чистые страницы и действовать минимум три месяца после планируемого последнего выезда из Шенгена.\nНужно подтвердить размещение на весь срок поездки, например бронью гостиницы или договором аренды.\nМинимальное страховое покрытие медицинского полиса составляет 30 000 евро.\nДля подтверждения финансовых гарантий требуется оригинал банковской выписки с операциями по счёту.",
+    "checked_at": "2026-12-12"
+  },
+  {
+    "id": "es-centres",
+    "country": "Spain",
+    "language": "es",
+    "title": "Consulado de España en Moscú — Lugar de presentación",
+    "url": "https://exteriores.gob.es/Consulados/moscu/es/ServiciosConsulares/Paginas/index.aspx?scca=Visados&scco=Rusia&scd=203&scs=Lugar+de+presentaci%C3%B3n+de+solicitudes+de+visado",
+    "category": "procedure",
+    "summary": "Для подачи заявления на краткосрочную шенгенскую визу в визовом центре BLS требуется предварительная запись.",
+    "checked_at": "2026-12-12"
+  },
+  {
+    "id": "es-fees",
+    "country": "Spain",
+    "language": "ru",
+    "title": "BLS Москва — краткосрочная виза",
+    "url": "https://blsspainrussia.ru/moscow/short_term_visa.php",
+    "category": "fees"
+  },
+  {
+    "id": "eu-general",
+    "country": "EU",
+    "language": "en",
+    "title": "European Commission — Applying for a Schengen visa",
+    "url": "https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/applying-schengen-visa_en",
+    "category": "procedure"
+  },
+  {
+    "id": "eu-ru",
+    "issued_at": "2024-09-11",
+    "country": "EU",
+    "language": "en",
+    "title": "Commission C(2024) 6136 — Russia, Annex III",
+    "url": "https://home-affairs.ec.europa.eu/document/download/8113f806-7b67-4efe-a584-1a604ddc3716_en",
+    "category": "documents"
+  },
+  {
+    "id": "eu-multi",
+    "issued_at": "2025-11-06",
+    "country": "EU",
+    "language": "en",
+    "title": "Commission C(2025) 7552 — multiple-entry visas",
+    "url": "https://home-affairs.ec.europa.eu/document/download/409a8179-9885-49f8-ab40-9c1a07b1f581_en",
+    "category": "restrictions"
+  }
+]
