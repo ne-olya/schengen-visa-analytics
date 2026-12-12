@@ -8,14 +8,14 @@ import re
 from psycopg.rows import dict_row
 from psycopg.types.json import Jsonb
 
-from ..pipeline.contracts import ACTIONS, APP_FIELDS, EVENT_TYPES, OUTCOMES, PROMPT_VERSION, parse_date, redact
+from ..pipeline.contracts import ACTIONS, APP_FIELDS, EVENT_TYPES, OUTCOMES, ACTIVE_PROMPTS, PROMPT_V2, focus_spans, parse_date, redact
 
 
 def normalized(value: str) -> str:
     return re.sub(r"\s+", " ", value).strip().casefold()
 
 
-def validate(window: dict, result, message) -> dict:
+def validate(window: dict, result, message, *, version: str | None = None) -> dict:
     """Bind event output to a known candidate and an actual excerpt of the focus."""
     def empty(action, reason=None):
         return {"action": action, "case_id": None, "events": [], "reason": reason}
@@ -39,14 +39,26 @@ def validate(window: dict, result, message) -> dict:
     if not isinstance(raw_events, list) or not raw_events or len(raw_events) > len(EVENT_TYPES):
         return empty("needs_context", "empty_events")
     valid_events = {}
+    experimental = (version or ACTIVE_PROMPTS["qwen"]) == PROMPT_V2
+    spans = focus_spans(window) if experimental else {}
     for item in raw_events:
         if not isinstance(item, dict):
+            if experimental:
+                continue
             return empty("needs_context", "invalid_event")
         kind = item.get("event_type")
         quote = item.get("quote")
+        if experimental:
+            span = item.get("span")
+            if type(span) is not int or span not in spans:
+                continue
+            quote = spans[span]
+            item = {**item, "source_message_id": message.message_id}
         if (kind not in EVENT_TYPES or item.get("source_message_id") != message.message_id
                 or not isinstance(quote, str) or not 2 <= len(quote) <= 250
                 or normalized(quote) not in reference or not any(c.isalnum() for c in quote)):
+            if experimental:
+                continue
             return empty("needs_context", "unsupported_evidence")
         event_date = parse_date(item.get("occurred_on"))
         event_date = event_date.isoformat() if event_date and event_date <= focus_date else None
@@ -57,6 +69,9 @@ def validate(window: dict, result, message) -> dict:
         if kind in valid_events and valid_events[kind] != new_event:
             return empty("needs_context", "ambiguous_repeated_event")
         valid_events[kind] = new_event
+
+    if not valid_events:
+        return empty("needs_context", "unsupported_evidence")
 
     reported_outcomes = {event for event in valid_events if event in OUTCOMES}
     prior_outcome = candidates.get(case_id, {}).get("outcome") if action == "update_case" else None
@@ -170,7 +185,7 @@ class Ledger:
             INSERT INTO llm_calls
                 (run_id,stage,model,prompt_version,window_refs,status,reserved_usd)
             VALUES (%s,%s,%s,%s,%s,'reserved',%s) RETURNING call_id
-        """, (self.run_id, stage, model, PROMPT_VERSION, Jsonb(refs), amount)).fetchone()[0]
+        """, (self.run_id, stage, model, ACTIVE_PROMPTS[stage], Jsonb(refs), amount)).fetchone()[0]
         self.used += amount
         return call_id
 

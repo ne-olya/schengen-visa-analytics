@@ -2,6 +2,7 @@ from datetime import UTC, datetime
 from unittest import TestCase
 
 from data_extraction_workflow.db.cases import validate
+from data_extraction_workflow.pipeline.contracts import PROMPT_V2, PROMPT_VERSION
 from data_extraction_workflow.pipeline.openrouter import make_payload, reserve
 from data_extraction_workflow.pipeline.report import routing_metrics
 from data_extraction_workflow.telegram.desktop_export import Message
@@ -14,7 +15,7 @@ class ExtractionContractTests(TestCase):
             None, "Визу вчера одобрили.", "text", 54,
         )
         self.window = {
-            "window_id": "w0", "candidates": [{"case_id": 7, "outcome": None}],
+            "window_id": "w0", "focus_message_id": 55, "candidates": [{"case_id": 7, "outcome": None}],
             "messages": [{
                 "message_id": 55, "published_at": "2026-12-12T05:00:00+05:00",
                 "text": self.message.text,
@@ -28,28 +29,28 @@ class ExtractionContractTests(TestCase):
     def test_confirmed_event_uses_target_and_existing_candidate(self):
         result = validate(self.window, {
             "action": "update_case", "case_id": 7, "events": [self.event],
-        }, self.message)
+        }, self.message, version=PROMPT_VERSION)
         self.assertEqual(result["action"], "update_case")
         self.assertEqual(result["events"], [self.event])
 
     def test_wrong_window_cannot_supply_a_fact(self):
         result = validate(self.window, {
             "action": "update_case", "case_id": 7, "events": [{**self.event, "source_message_id": 54}],
-        }, self.message)
+        }, self.message, version=PROMPT_VERSION)
         self.assertEqual(result["action"], "needs_context")
         self.assertEqual(result["reason"], "unsupported_evidence")
 
     def test_case_id_must_be_in_candidates(self):
         result = validate(self.window, {
             "action": "update_case", "case_id": 999, "events": [self.event],
-        }, self.message)
+        }, self.message, version=PROMPT_VERSION)
         self.assertEqual(result["reason"], "invalid_case_link")
 
     def test_future_date_is_not_used_for_completed_event(self):
         result = validate(self.window, {
             "action": "update_case", "case_id": 7,
             "events": [{**self.event, "occurred_on": "2026-12-20"}],
-        }, self.message)
+        }, self.message, version=PROMPT_VERSION)
         self.assertIsNone(result["events"][0]["occurred_on"])
 
     def test_pack_has_one_named_jev_question_per_window(self):
@@ -78,3 +79,16 @@ class ExtractionContractTests(TestCase):
         self.assertEqual(result["keep_precision"], 0.6667)
         self.assertEqual(result["discard_recall"], 0.5)
         self.assertEqual(result["accuracy"], 0.75)
+
+    def test_v2_resolves_evidence_and_preserves_independent_valid_events(self):
+        result = validate(self.window, {
+            "action": "update_case", "case_id": 7,
+            "events": [
+                {"event_type": "approved", "occurred_on": "2026-12-11", "span": 1},
+                {"event_type": "passport_received", "occurred_on": None, "span": 99},
+            ],
+        }, self.message, version=PROMPT_V2)
+        self.assertEqual(result["action"], "update_case")
+        self.assertEqual(result["events"], [
+            {**self.event, "quote": self.message.text},
+        ])

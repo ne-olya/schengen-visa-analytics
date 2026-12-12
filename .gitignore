@@ -4,13 +4,14 @@
 !.env.example
 *.pem
 *.key
+*.session
+*.session-journal
 
-# Local/raw data; do not commit Telegram exports or personal data
+# Local data outside the workflow exports
 /data/raw/*
 !/data/raw/.gitkeep
 /data/processed/*
 !/data/processed/.gitkeep
-/data_extraction_workflow/exports/
 
 # Python
 __pycache__/

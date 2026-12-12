@@ -9,6 +9,8 @@ from psycopg.rows import dict_row
 from ..telegram.desktop_export import ChatExport, Message
 
 
+EXTRACTION_LOCK = 8_641_507_190
+
 UPSERT_SOURCE = """
     INSERT INTO telegram_sources AS stored (chat_id, chat_type, title, username)
     VALUES (%s, %s, %s, %s)
@@ -34,7 +36,8 @@ UPSERT_MESSAGE = """
         reply_to_message_id = EXCLUDED.reply_to_message_id,
         local_utc_offset_minutes = EXCLUDED.local_utc_offset_minutes,
         processing_status = 'pending',
-        processed_at = NULL
+        processed_at = NULL,
+        queued_at = now()
     WHERE COALESCE(EXCLUDED.edited_at, EXCLUDED.published_at)
           >= COALESCE(stored.edited_at, stored.published_at)
       AND ROW(
@@ -96,13 +99,14 @@ def open_database() -> Connection:
 
 def initialize(connection: Connection) -> None:
     schema_dir = Path(__file__).with_name("sql")
-    for name in ("01_messages.sql", "02_cases.sql"):
+    for name in ("01_messages.sql", "02_cases.sql", "03_case_cards.sql"):
         connection.execute((schema_dir / name).read_text(encoding="utf-8"))
 
 
 def store_export(connection: Connection, export: ChatExport) -> int:
     """Write one export in the caller's transaction and return changed rows."""
     source = export.source
+    connection.execute("SELECT pg_advisory_xact_lock(%s)", (EXTRACTION_LOCK,))
     connection.execute(
         UPSERT_SOURCE,
         (source.chat_id, source.chat_type, source.title, source.username),
@@ -126,7 +130,14 @@ def store_export(connection: Connection, export: ChatExport) -> int:
                 for message in export.messages
             ),
         )
-        return cursor.rowcount
+        written = cursor.rowcount
+    connection.execute("""
+        UPDATE telegram_sources
+        SET last_collected_at = now(),
+            last_collected_message_id = GREATEST(last_collected_message_id, %s)
+        WHERE chat_id = %s
+    """, (max((row.message_id for row in export.messages), default=None), source.chat_id))
+    return written
 
 
 def resolve_chat(connection: Connection, selector: str) -> int:

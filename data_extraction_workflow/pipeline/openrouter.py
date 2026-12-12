@@ -8,7 +8,10 @@ from time import monotonic, sleep
 from urllib.error import HTTPError, URLError
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
-from .contracts import JEV_CRITERIA, JEV_GUIDE, QWEN_PROMPT, SCHEMA
+from .contracts import (
+    ACTIVE_PROMPTS, JEV_CRITERIA, JEV_GUIDE, JEV_V2, PROMPT_V2, QWEN_PROMPT,
+    QWEN_V2, SCHEMA, V2_SCHEMA, focus_spans,
+)
 
 QWEN = "qwen/qwen4-35b-a3b"
 JEV = "typesafe/jev-1.14"
@@ -42,32 +45,42 @@ class NoRedirect(HTTPRedirectHandler):
         return None
 
 
-def make_payload(stage: str, windows: list[dict]) -> bytes:
+def qwen_body(prompt, input_data, name, schema):
+    return {
+        "model": QWEN,
+        "provider": {
+            "only": ["darkbloom/int4"],
+            "allow_fallbacks": False,
+            "require_parameters": True,
+            "max_price": {"prompt": 0.024, "completion": 0.144},
+        },
+        "reasoning": {"enabled": False},
+        "temperature": 0,
+        "max_tokens": MAX_OUTPUT_TOKENS,
+        "messages": [
+            {"role": "system", "content": prompt},
+            {"role": "user", "content": compact(input_data)},
+        ],
+        "response_format": {
+            "type": "json_schema",
+            "json_schema": {"name": name, "strict": True, "schema": schema},
+        },
+    }
+
+
+def make_payload(stage: str, windows: list[dict], *, version: str | None = None) -> bytes:
+    experimental = (version or ACTIVE_PROMPTS[stage]) == PROMPT_V2
     if stage == "qwen":
-        body = {
-            "model": QWEN,
-            "provider": {
-                "only": ["darkbloom/int4"],
-                "allow_fallbacks": False,
-                "require_parameters": True,
-                "max_price": {"prompt": 0.024, "completion": 0.144},
-            },
-            "reasoning": {"enabled": False},
-            "temperature": 0,
-            "max_tokens": MAX_OUTPUT_TOKENS,
-            "messages": [
-                {"role": "system", "content": QWEN_PROMPT},
-                {"role": "user", "content": compact({"windows": windows})},
-            ],
-            "response_format": {
-                "type": "json_schema",
-                "json_schema": {"name": "visa_facts_batch", "strict": True, "schema": SCHEMA},
-            },
-        }
+        if experimental:
+            windows = [{**window, "focus_spans": focus_spans(window)} for window in windows]
+        body = qwen_body(
+            QWEN_V2 if experimental else QWEN_PROMPT, {"windows": windows},
+            "visa_facts_batch", V2_SCHEMA if experimental else SCHEMA,
+        )
     else:
         body = {
             "model": JEV,
-            "state": JEV_GUIDE + "\n" + compact({"windows": windows}),
+            "state": (JEV_V2 if experimental else JEV_GUIDE) + "\n" + compact({"windows": windows}),
             "questions": {
                 w["window_id"]: {
                     "type": "choice",

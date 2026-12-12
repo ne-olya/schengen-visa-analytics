@@ -68,7 +68,7 @@ def evaluate(labels, qwen, jev):
         key = (label["chat_id"], label["id"])
         extraction = qwen[key]
         predicted = extraction["events"]
-        gate = is_skipped(jev[key])
+        gate = is_skipped(jev.get(key))
         route = "event" if predicted else extraction["action"]
         anchor = label["anchor_message_id"]
         expected.update(facts(label["events"], key))
@@ -91,13 +91,14 @@ def evaluate(labels, qwen, jev):
         return {"events_predicted": total, "events_exact": hits, "event_f1": f1(hits, total, expected_count),
                 "correct_routes": routes, "correct_anchors": anchors}
 
+    gate_available = all((l["chat_id"], l["id"]) in jev for l in labels)
     return {
         "windows": len(labels), "gold_routes": dict(Counter(l["route"] for l in labels)),
         "gold_events": expected_count, "gold_anchors": anchor_true,
         "qwen": score(direct, correct_direct_routes, anchor_direct),
-        "jev_qwen_shadow": score(cascade, correct_cascade_routes, anchor_cascade),
+        "jev_qwen_shadow": score(cascade, correct_cascade_routes, anchor_cascade) if gate_available else None,
         "positive_windows_filtered": filtered_positive,
-        "jev_routing": routing_metrics(labels, jev),
+        "jev_routing": routing_metrics(labels, jev) if gate_available else None,
     }
 
 
@@ -167,7 +168,7 @@ def report(connection, *, run_id, gold=None):
             "threshold": SHADOW_SKIP_CONFIDENCE, "discarded": len(discarded),
             "discarded_qwen_event_windows": sum(bool(qwen[key]["events"]) for key in discarded & qwen.keys()),
             "cost_allocated_usd": usd(totals["jev"] + sum((cost for key, cost in share.items() if key not in discarded), Decimal(0))),
-        },
+        } if both else None,
     }
     if gold:
         chat_ids = {row["username"]: row["chat_id"] for row in groups}
@@ -175,7 +176,7 @@ def report(connection, *, run_id, gold=None):
         labels = [json.loads(line) for line in gold.read_text(encoding="utf-8").splitlines() if line.strip()]
         for label in labels:
             label["chat_id"] = chat_ids[sources[label["source"]]]
-        ready = [l for l in labels if (l["chat_id"], l["id"]) in both]
+        ready = [l for l in labels if (l["chat_id"], l["id"]) in qwen]
         result["evaluation"] = {
             "labelled": len(labels), "compared": len(ready),
             **{split: evaluate([l for l in ready if l["sample"] == split], qwen, jev)

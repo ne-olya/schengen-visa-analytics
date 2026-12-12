@@ -22,6 +22,7 @@ CREATE TABLE IF NOT EXISTS messages (
     processing_status text NOT NULL DEFAULT 'pending'
         CHECK (processing_status IN ('pending', 'done', 'needs_context', 'failed')),
     processed_at timestamptz,
+    queued_at timestamptz NOT NULL DEFAULT now(),
     PRIMARY KEY (chat_id, message_id)
 );
 
@@ -29,3 +30,7 @@ CREATE TABLE IF NOT EXISTS messages (
 CREATE INDEX IF NOT EXISTS messages_reply_idx
     ON messages (chat_id, reply_to_message_id)
     WHERE reply_to_message_id IS NOT NULL;
+
+-- Prior installations have completed ledger rows and no queue timestamp yet.
+ALTER TABLE messages ADD COLUMN IF NOT EXISTS queued_at timestamptz NOT NULL DEFAULT '1970-01-01 00:00:00+00';
+ALTER TABLE messages ALTER COLUMN queued_at SET DEFAULT now();

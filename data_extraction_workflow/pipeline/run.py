@@ -19,7 +19,7 @@ from ..telegram.desktop_export import Message
 STAGES = ("qwen", "jev")
 BATCH_SIZE = 5
 MAX_ATTEMPTS = 3
-LOCK_ID = 8_641_507_190
+LOCK_ID = postgres.EXTRACTION_LOCK
 
 
 class Corpus:
@@ -35,21 +35,33 @@ class Corpus:
         self.by_author = defaultdict(set)
         for case in self.cases.values():
             self.by_author[case["chat_id"], case["author_key"]].add(case["case_id"])
+        pending = set()
+        queued = {}
         with connection.cursor(row_factory=dict_row) as cursor:
             for row in cursor.execute("""
                 SELECT chat_id, message_id, author_key, author_kind, published_at, edited_at,
-                       text, content_kind, reply_to_message_id, local_utc_offset_minutes
+                       text, content_kind, reply_to_message_id, local_utc_offset_minutes,
+                       processing_status, queued_at
                 FROM messages ORDER BY published_at, chat_id, message_id
             """):
                 chat_id = row.pop("chat_id")
+                key = chat_id, row["message_id"]
+                queued[key] = row.pop("queued_at")
+                if row.pop("processing_status") in ("pending", "failed"):
+                    pending.add(key)
                 msg = Message(**row)
                 self.by_chat[chat_id][msg.message_id] = msg
                 if msg.text.strip():
                     self.work.append((chat_id, msg.message_id))
             for row in cursor.execute("""
-                SELECT stage, window_refs FROM llm_calls WHERE run_id=%s AND status='ok'
+                SELECT stage, window_refs, created_at FROM llm_calls WHERE run_id=%s AND status='ok'
             """, (run_id,)):
-                self.done[row["stage"]].update(tuple(key) for key in row["window_refs"])
+                for ref in row["window_refs"]:
+                    key = tuple(ref)
+                    if key in queued and row["created_at"] >= queued[key]:
+                        self.done[row["stage"]].add(key)
+        self.scope = pending if stages == ("qwen",) else pending | self.done["qwen"] | self.done["jev"]
+        self.done["qwen"].update(key for key in self.work if key not in pending)
         self.order = {key: i for i, key in enumerate(self.work)}
         self.todo = {key for key in self.work if self.needed(key)}
         previous_author = {}
@@ -76,7 +88,7 @@ class Corpus:
                 heapq.heappush(self.ready, (self.order[key], key))
 
     def needed(self, key):
-        return {stage for stage in self.stages if key not in self.done[stage]}
+        return {stage for stage in self.stages if key in self.scope and key not in self.done[stage]}
 
     def chain(self, key):
         chat_id, msg_id = key
@@ -183,7 +195,7 @@ class Work:
     attempts: int = 0
 
 
-def run(connection, *, run_id: str, budget: Decimal, workers: int, qwen_only: bool = False):
+def run(connection, *, run_id: str, budget: Decimal, workers: int, qwen_only: bool = True):
     if not budget.is_finite() or not Decimal(0) < budget <= Decimal(2):
         raise ValueError("budget must be positive and no greater than $2")
     if not 1 <= workers <= 36:
@@ -191,6 +203,13 @@ def run(connection, *, run_id: str, budget: Decimal, workers: int, qwen_only: bo
     connection.autocommit = True
     if not connection.execute("SELECT pg_try_advisory_lock(%s)", (LOCK_ID,)).fetchone()[0]:
         raise ValueError("an extraction run is already active")
+    try:
+        return _run_locked(connection, run_id=run_id, budget=budget, workers=workers, qwen_only=qwen_only)
+    finally:
+        connection.execute("SELECT pg_advisory_unlock(%s)", (LOCK_ID,))
+
+
+def _run_locked(connection, *, run_id, budget, workers, qwen_only):
     postgres.initialize(connection)
     connection.execute("""
         UPDATE llm_calls SET status='error', error_kind='interrupted', finished_at=now()
