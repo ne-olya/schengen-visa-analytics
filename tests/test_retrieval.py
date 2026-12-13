@@ -7,7 +7,7 @@ import pytest
 import requests
 
 from retrieval import prepare as p
-from retrieval.search import Retriever, project, read
+from retrieval.search import Retriever, project
 
 
 def source():
@@ -15,11 +15,11 @@ def source():
 
 
 def test_html_and_cache(tmp_path, monkeypatch):
-    body = "The information about supporting documents for tourists travelling to France is here."
+    body = "France-Visas information about supporting documents for tourists travelling to France is here."
     html = f"""<html><head><meta property="article:published_time" content="2025-01-03"></head>
     <body><nav>junk</nav><main><script>junk</script><div class="advertisement">junk</div>
     <p>{body}</p><p>{body}</p></main><footer>junk</footer></body></html>"""
-    get = Mock(return_value=Mock(content=html.encode()))
+    get = Mock(return_value=Mock(content=html.encode(), url=source()["url"]))
     monkeypatch.setattr(requests, "get", get)
     doc = p.download(source(), tmp_path)
     assert doc["text"] == body
@@ -28,7 +28,7 @@ def test_html_and_cache(tmp_path, monkeypatch):
     assert p.download(source(), tmp_path) == doc and get.call_count == 1
 
 
-def test_pdf():
+def test_pdf(tmp_path):
     # Minimal valid single-page PDF with an embedded test string.
     body = b"BT /F1 12 Tf 10 100 Td (" + b"test document " * 8 + b") Tj ET"
     objects = [
@@ -49,20 +49,25 @@ def test_pdf():
     )
     pdf += b"trailer\n<</Size 6/Root 1 0 R>>\nstartxref\n%d\n%%%%EOF" % start
     assert "test document" in p.extract(pdf)[0]
+    saved = tmp_path / "test.pdf"
+    saved.write_bytes(pdf)
+    sample = {**source(), "required_text": "test document"}
+    doc, _ = p.collect(
+        sample, tmp_path, p.parse, manual=(saved, "2025-01-01T10:00:00Z")
+    )
+    assert doc["mode"] == "manual" and doc["stale"]
+    assert (tmp_path / "originals" / doc["sha256"]).read_bytes() == pdf
 
 
 def test_unavailable(tmp_path, monkeypatch):
     monkeypatch.setattr(requests, "get", Mock(side_effect=requests.Timeout()))
     assert p.download({"id": "missing", "url": "https://example.org"}, tmp_path) is None
     doc = p.download(source(), tmp_path)
-    assert doc["mode"] == "summary" and doc["downloaded_at"] is None
-    p.prepare(tmp_path)
-    chunks = read(tmp_path / "chunks.jsonl")
-    assert len({c["id"] for c in chunks}) == len(chunks) > 1
-    assert all(
-        c["url"] and c["category"] and c["language"] and c["document_id"]
-        for c in chunks
-    )
+    assert doc is None
+    with pytest.raises(RuntimeError, match="no documents"):
+        p.prepare(tmp_path)
+    report = json.loads((tmp_path / "report.json").read_text())
+    assert all(r["status"] == "unavailable" for r in report["sources"])
 
 
 def test_chunks():
@@ -120,6 +125,17 @@ def test_rules(corpus, country):
     )
     assert len(engine.search("страховка", country, date_to="2025-03-01")) == 1
     assert not engine.search("страховка", date_from="2025-03-02")
+
+
+def test_stale_and_summary(corpus):
+    engine = Retriever(corpus, semantic=False)
+    for row in engine.rows:
+        row["expires_at"] = "2020-01-01T00:00:00+00:00"
+    assert not engine.search("страховка")
+    assert all(r["stale"] for r in engine.search("страховка", include_stale=True))
+    for row in engine.rows:
+        row["mode"] = "summary"
+    assert not engine.search("страховка", include_stale=True)
 
 
 def test_case(corpus):

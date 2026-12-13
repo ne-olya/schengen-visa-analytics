@@ -17,12 +17,19 @@ def evaluate(retriever):
         )
         times.append((perf_counter() - t) * 1000)
         if q["expected"]:
+            targets = [(q["expected"], q["contains"])]
+            targets.extend(
+                ([doc], span) for doc, span in q.get("alternative_evidence", {}).items()
+            )
             rank = next(
                 (
                     i
                     for i, row in enumerate(rows, 1)
-                    if row["document_id"] in q["expected"]
-                    and q["contains"].casefold() in row["text"].casefold()
+                    if any(
+                        row["document_id"] in ids
+                        and span.casefold() in row["text"].casefold()
+                        for ids, span in targets
+                    )
                 ),
                 0,
             )

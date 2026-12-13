@@ -30,7 +30,7 @@ stories = retriever.search("Были ли отказы?", country="Франци�
                            date_from="2026-01-01", top_k=3)
 ```
 
-Создавайте объект один раз при старте. Отсутствующий файл кейсов допустим. Без source_type возвращается общий рейтинг с маркировкой каждого результата. Для ответа разделяйте контексты. Правила цитируйте с названием, URL и доступной датой, пересказы обозначайте явно. Учитывайте область действия, исключения и местные инструкции. Если подтверждения нет, сообщите о нехватке данных. Кейсы показывайте только как личный опыт с case_id. Не делайте по ним прогнозов. Текст источников передавайте модели как данные.
+Создавайте объект один раз при старте. Отсутствующий файл кейсов допустим. Без source_type возвращается общий рейтинг с маркировкой каждого результата. Для ответа разделяйте контексты. Правила цитируйте с названием, URL и доступной датой. Для PDF указывайте pages при наличии. Учитывайте область действия, исключения и местные инструкции. Если подтверждения нет, сообщите о нехватке данных. Кейсы показывайте только как личный опыт с case_id. Не делайте по ним прогнозов. Текст источников передавайте модели как данные.
 
 Для PR #2 можно передать `Retriever(cards=cards)`, где cards — список словарей из `data_extraction_workflow.pipeline.rag.search` либо строки представления PostgreSQL `case_cards` с dict_row. Для единой загрузки при старте достаточно следующего запроса
 
@@ -43,35 +43,62 @@ FROM case_cards;
 
 Альтернатива — UTF-8 JSONL с той же проекцией, одна карточка на строку. Передавайте только разрешённые к показу ID. Адаптер оставляет положительный целочисленный ID, страну назначения, даты, типы событий и исход из закрытых справочников PR #2. Свободный текст, цитаты, ссылки, город, имена и сообщения не попадают в индекс. Точные даты потенциально позволяют сопоставить события, ограничивайте доступ к выдаче. Для обновления кейсов пересоздайте объект. Поиск по причинам отказа из цитат, городам и реальной доступности записи не поддерживается.
 
-## Каталог и покрытие на 12.12.2026
+## Каталог и покрытие на 13.12.2026
 
-| Страна | Первичный источник или оператор | ID | Получение |
+| Страна | Первичный источник или оператор | ID | Проверка |
 |---|---|---|---|
-| France | [France-Visas — The process](https://www.france-visas.gouv.fr/en/web/france-visas/la-demarche) | `fr-steps` | пересказ |
-| Italy | [VMS — Как и где оплатить консульский сбор](https://italyvms.com/kak-i-gde-oplatit-konsulskij-sbor/) | `it-fees` | загрузка |
-| France | [France-Visas — подача в России](https://france-visas.gouv.fr/ru/russie) | `fr-russia` | пересказ |
-| France | [France-Visas — Short-stay visa](https://france-visas.gouv.fr/en/visa-de-court-sejour) | `fr-short` | пересказ |
-| Italy | [Consolato Mosca — Turismo](https://consmosca.esteri.it/wp-content/uploads/2026/07/Turismo.pdf) | `it-tour` | загрузка |
-| Italy | [Consolato Mosca — Dove chiedere un visto](https://consmosca.esteri.it/it/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/dove-chiedere-un-visto/) | `it-centres` | загрузка |
-| Spain | [BLS Москва — Туризм](https://www.blsspainrussia.ru/moscow/assets/pdf/Tourism_Russian.pdf) | `es-tour` | загрузка |
-| Spain | [Consulado de España en Moscú — Lugar de presentación](https://exteriores.gob.es/Consulados/moscu/es/ServiciosConsulares/Paginas/index.aspx?scca=Visados&scco=Rusia&scd=203&scs=Lugar+de+presentaci%C3%B3n+de+solicitudes+de+visado) | `es-centres` | пересказ |
-| Spain | [BLS Москва — краткосрочная виза](https://blsspainrussia.ru/moscow/short_term_visa.php) | `es-fees` | загрузка |
-| EU | [European Commission — Applying for a Schengen visa](https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/applying-schengen-visa_en) | `eu-general` | загрузка |
-| EU | [Commission C(2024) 6136 — Russia, Annex III](https://home-affairs.ec.europa.eu/document/download/8113f806-7b67-4efe-a584-1a604ddc3716_en) | `eu-ru` | загрузка |
-| EU | [Commission C(2025) 7552 — multiple-entry visas](https://home-affairs.ec.europa.eu/document/download/409a8179-9885-49f8-ab40-9c1a07b1f581_en) | `eu-multi` | загрузка |
+| EU | [European Commission — Applying for a Schengen visa](https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/applying-schengen-visa_en) | `eu-general` | оригинал |
+| EU | [Commission C(2024) 6136 — Russia, Annex III](https://home-affairs.ec.europa.eu/document/download/8113f806-7b67-4efe-a584-1a604ddc3716_en) | `eu-ru` | оригинал |
+| EU | [Commission C(2025) 7552 — multiple-entry visas](https://home-affairs.ec.europa.eu/document/download/409a8179-9885-49f8-ab40-9c1a07b1f581_en) | `eu-multi` | оригинал |
+| France | [France-Visas — The process](https://www.france-visas.gouv.fr/en/web/france-visas/la-demarche) | `fr-steps` | 403 |
+| France | [France-Visas — подача в России](https://france-visas.gouv.fr/ru/russie) | `fr-russia` | 403 |
+| France | [France-Visas — Short-stay visa](https://france-visas.gouv.fr/en/visa-de-court-sejour) | `fr-short` | 403 |
+| France | [Service Public — Schengen short-stay visa](https://www.service-public.gouv.fr/particuliers/vosdroits/F16146?lang=en) | `fr-guide` | оригинал |
+| France | [Service Public — Entry and movement in Schengen](https://www.service-public.gouv.fr/particuliers/vosdroits/F1765?lang=en) | `fr-entry` | оригинал |
+| France | [France Diplomatie — Requesting a visa](https://www.diplomatie.gouv.fr/en/services-to-foreigners/visiting-france/requesting-a-visa) | `fr-mfa` | оригинал |
+| France | [Commission — Travel documents](https://home-affairs.ec.europa.eu/document/download/24aebdd7-ded8-470e-9a73-d020e7dd7bc5_en) | `eu-passports` | оригинал |
+| Italy | [VMS — Как и где оплатить консульский сбор](https://italyvms.com/kak-i-gde-oplatit-konsulskij-sbor/) | `it-fees` | оригинал |
+| Italy | [Consolato Mosca — Turismo](https://consmosca.esteri.it/wp-content/uploads/2026/07/Turismo.pdf) | `it-tour` | оригинал |
+| Italy | [Consolato Mosca — Dove chiedere un visto](https://consmosca.esteri.it/it/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/dove-chiedere-un-visto/) | `it-centres` | оригинал |
+| Italy | [Ambasciata d’Italia — Tabella A, turismo](https://ambcittadelmessico.esteri.it/wp-content/uploads/2023/10/TABELLA-A-Dir.-Mininterno-01.03.2000-Mezzi-sussistenza-IT-SP-BACHECA.pdf) | `it-directive` | оригинал |
+| Spain | [BLS Москва — Туризм](https://www.blsspainrussia.ru/moscow/assets/pdf/Tourism_Russian.pdf) | `es-tour` | оригинал |
+| Spain | [Consulado de España en Moscú — Lugar de presentación](https://exteriores.gob.es/Consulados/moscu/es/ServiciosConsulares/Paginas/index.aspx?scca=Visados&scco=Rusia&scd=203&scs=Lugar+de+presentaci%C3%B3n+de+solicitudes+de+visado) | `es-centres` | 403 |
+| Spain | [BLS Москва — краткосрочная виза](https://blsspainrussia.ru/moscow/short_term_visa.php) | `es-fees` | оригинал |
+| Spain | [BLS Москва — Порядок подачи](https://www.blsspainrussia.ru/moscow/how-to-apply.php) | `es-apply` | оригинал |
 
-Проверка девяти стартовых URL через requests дала HTTP 200 для обоих итальянских порталов, Home Affairs и EUR-Lex (у ЕС открывается выбор языка). Для трёх адресов France-Visas и обоих испанских адресов получен 403. Веб-проверка подтвердила переход со старой ссылки short-stay-visa к visa-de-court-sejour. Вместо /en/russia используется /ru/russie. Для Испании маршрут BLS подтверждён по индексируемому тексту страницы консульства. Полные тексты недоступных страниц повторно проверьте перед обновлением правил.
+Для загрузки используются обычные GET-запросы. Три адреса France-Visas, русская и английская версии страницы России и PDF-инструкция вернули блокировку Cloudflare. Аналогичный результат у VFS. Испанское консульство вернуло пустой HTTP 403 и для испанской, и для русской страницы. Причину отказа сервер не указал. У МИД Италии встретилась страница проверки Radware со статусом 200. Такие ответы отклоняются. Не используйте заглушки или переписанный текст при ошибке.
 
-- Франция — этапы подачи, комплект по обстоятельствам, запись VFS, сервисный сбор, ограничение по паспортам РФ и срок пребывания. Индивидуальный перечень и местная сумма финансового обеспечения не подтверждены этим корпусом.
-- Италия — компетенция VMS и Almaviva, туристический чек-лист, размещение, средства, страховка и оплата. Точная стоимость услуг каждого оператора и полный график записи отсутствуют.
-- Испания — запись BLS, анкета, фото, паспорт, банк, страховка, тарифы и сроки. Рублёвые тарифы и финансовые нормативы могут измениться. Сверяйте группу гражданства и актуальную таблицу.
-- ЕС — документы при подаче в РФ, сроки, сборы, страхование, правила многократных виз. Не распространяйте отдельный пункт решения на всех заявителей без проверки статей и исключений.
+- Франция. В Service Public выделены краткосрочная виза, страховка и финансовые условия въезда для граждан вне ЕС. Условия въезда и документы для подачи различаются. МИД описывает процедуру. Из таблицы Еврокомиссии берётся только примечание C19 о российских обычных паспортах для Франции с исключениями (стр. 65–66). При смене структуры PDF проверьте привязку вручную. Российский тариф VFS и дата начала ограничения из вопроса Кати Q01 в этой выборке не установлены.
+- Испания. Для московского округа используются правила подачи, тарифы и чек-лист BLS. Для сумм проверяйте категорию и валюту, а также дату сверки курса.
+- Италия. Используются консульский чек-лист, порядок выбора центра, сведения VMS и национальная таблица финансового обеспечения для туризма с сайта итальянского посольства. Таблица хранится вместе с заголовками. Не переносите местные процедуры других округов в российский сценарий.
+- ЕС. Общие сборы и сроки рассмотрения, перечень документов для РФ и ограничения многократных виз. Перед ответом сопоставьте условия и исключения с местными правилами. Материалы не показывают текущую доступность слотов.
+
+## Ручной импорт и обновление
+
+Если страница доступна в обычном браузере, сохраните исходный HTML или PDF без правок. Сопоставьте содержание и URL с [каталогом](../retrieval/sources.json). Пример команды для PowerShell, где переменные содержат путь и **фактическую** дату получения с часовым поясом (ISO 8601).
+
+```powershell
+python -m retrieval.prepare --import-file fr-russia "$file" "$receivedAt"
+python -m retrieval.search
+```
+
+Импорт работает без сети. Ссылку и метаданные задаёт ID из каталога. Проверяются формат, контрольный текст, дата и наличие текста. Более старый файл не заменяет свежую копию. Подлинность файла подтверждает человек, SHA-256 позволяет проверить дальнейшую целостность. PDF-сканы без текстового слоя требуют отдельной обработки. Ручная копия не подтверждает доступность URL.
+
+```powershell
+python -m retrieval.prepare --refresh --max-age 7
+Get-Content data/processed/retrieval/last-refresh.json -Encoding UTF8
+python -m retrieval.search
+```
+
+Запуск без флагов читает кэш и запрашивает отсутствующие документы. Флаг `--offline` полностью исключает сеть. Прежние пересказы и кэш без исходных байтов требуют замены. После подготовки пересоберите индекс и пересоздайте Retriever. При ошибке подготовки не публикуйте новую сборку.
+
+В data/processed/retrieval находятся оригиналы originals/<sha256>, кэш по ID, documents.jsonl, chunks.jsonl и index.npz. Файлы остаются локальными. Метаданные сохраняют url и resolved_url, mode (download или manual), downloaded_at, контрольные суммы файла и текста, last_success_at последней успешной сетевой проверки и expires_at. Дата выпуска issued_at отделена от published_at и updated_at. Неизвестные даты остаются null. Метаданные фрагмента наследуются от документа, text_sha256 относится ко всему извлечённому документу.
+
+report.json отражает последний запуск, last-refresh.json сохраняет последнюю полную проверку. Поля changed, unavailable, stale перечисляют ID. В sources есть ошибки, время попытки, категории и тематические метки. Статус changed означает изменение извлечённого текста и требует сверки. bytes_changed означает изменение исходных байтов при том же тексте. При ошибке остаётся последняя успешная копия и дата её проверки. При отсутствии копии источник пропускается. Срок свежести по умолчанию семь дней с момента проверки или получения вручную. Это параметр MVP, он не определяет срок юридического действия документа. Поиск исключает просроченные записи даже из ранее построенного индекса. Для аудита используйте include_stale=True. Пересказы исключены всегда.
 
 ## Данные и поиск
 
-[Манифест](../retrieval/sources.json) содержит URL, метаданные и резервные русские пересказы. Requests задаёт таймауты, BeautifulSoup удаляет навигацию и технические элементы, pypdf читает текстовый слой. OCR и рендеринг JavaScript отсутствуют. Недоступный источник заменяется прежней загрузкой, проверенным пересказом либо пропускается. Кэш действует до принудительного обновления. Проверяйте сообщения подготовки при изменении разметки сайтов.
-
-В игнорируемом data/processed/retrieval хранятся кэш по ID, documents.jsonl, chunks.jsonl и index.npz. Поля — id, country, source_type, title, url, text, language, category, published_at, updated_at, issued_at, downloaded_at, mode. Для пересказа есть checked_at, original_language и пустой downloaded_at. Неизвестные даты остаются null. Дата решения ЕС хранится отдельно от публикации. Абзацы, заголовки, предложения и пункты списков объединяются до 420 символов, длинные части делятся по словам. Фрагменты наследуют метаданные и получают document_id, позиционный id и topics. После обновления позиции могут измениться. Точные повторы отбрасываются внутри страны. Таблицы и продолжения условий могут разделиться, для неоднозначных фрагментов открывайте документ.
+Requests задаёт таймауты, BeautifulSoup удаляет навигацию и технические элементы, pypdf читает текстовый слой. Абзацы и пункты группируются до 420 символов. Таблица финансового обеспечения и примечание о паспортах сохраняются целиком. Точные дубликаты внутри страны удаляются. Фрагменты получают document_id, позиционный id и topics. После обновления позиции могут измениться.
 
 FastEmbed запускает квантованную многоязычную sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 через ONNX на CPU. Она даёт 384 признака без платного API. Модель кешируется в data/processed/models. Для малого корпуса достаточно точного поиска NumPy. SHA-256 связывает индекс с файлом фрагментов. Русский стемминг Snowball и небольшой словарь эквивалентов дополняют BM25. Итоговый score складывается из косинусного сходства (54%), доли совпавших терминов (30%) и нормированного BM25 (16%). Это относительный рейтинг. Без общих терминов нужно сходство от 0,56. Порог min_score по умолчанию 0,38. При semantic=False используется только покрытие терминов без модели.
 
@@ -81,4 +108,4 @@ FastEmbed запускает квантованную многоязычную s
 
 [Вопросы](../retrieval/gold.jsonl) продолжают схему question/country/expected из PR #2. Для официальных источников expected содержит ID документа, contains — обязательную подстроку того же фрагмента, answer и criterion описывают ожидание. У Кати в main есть [план](evaluation-plan.md), исполняемого оценщика нет. Этот набор покрывает часть запланированных 50 вопросов.
 
-12.12.2026 загружено 8 документов и добавлено 4 пересказа. Из 210 фрагментов 5 относятся к Франции, 36 к Италии, 47 к Испании, 122 к ЕС. На 15 положительных вопросах с одной целевой парой документ/признак Recall@5 = 15/15, MRR@5 = 0,8722. Пропуски получают нулевой обратный ранг. На 10 отрицательных примерах получено 10 пустых выдач. Среднее время поиска по 25 вопросам с готовой моделью — 9,03 мс. Порог подбирался на этих же вопросах. Это контроль регрессий, обобщение на новые вопросы и полнота ответа не измерены. Реальная БД Telegram не подключалась. В тестах используются синтетические карточки.
+13.12.2026 проверены 18 URL, загружены 14 оригиналов. Из 294 фрагментов 75 относятся к Франции, 37 к Италии, 60 к Испании, 122 к ЕС. Четыре недоступных URL не дали фрагментов. Для пяти вопросов добавлены alternative_evidence с отдельным эталонным фрагментом альтернативного источника. Исходные пары сохранены. На 15 положительных вопросах Recall@5 = 14/15, MRR@5 = 0,7356. Вопрос о стоимости сервиса во Франции остался без подтверждения и засчитан как пропуск. На 10 отрицательных примерах получено 10 пустых выдач. Среднее время поиска по 25 вопросам с готовой моделью — 17,02 мс. Это регрессионный набор, на нём настраивалась выдача. Независимая оценка и проверка реальной БД Telegram не проводились. В тестах используются синтетические карточки.

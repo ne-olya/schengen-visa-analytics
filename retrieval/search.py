@@ -3,7 +3,7 @@
 import hashlib
 import json
 import re
-from datetime import date
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 import numpy as np
@@ -67,7 +67,9 @@ TERMS = [
     "страховка страхование полис assicurazione insurance",
     "паспорт загранпаспорт passaporto passport",
     "проживание размещение гостиница alloggio accommodation",
-    "финансы финансовые деньги средства выписка банк finanziari means bank",
+    "финансы финансовые деньги средства finanziari means resources sussistenza гарантии",
+    "выписка банк bank statement банковский",
+    "небиометрические biometric",
     "фотография фото fotografia foto photo",
     "сбор стоимость цена fee fees тариф cost стоит",
     "запись записаться appointment appuntamento",
@@ -79,7 +81,7 @@ TERMS = [
     "одобрение одобрили одобрено",
     "получили получение забрали",
     "мультивиза многократная multiple",
-    "пребывание дней stay soggiorno",
+    "пребывание дней days soggiorno giorni",
     "анкета formulario form",
     "подача подать подавать presentare apply",
     "истории кейсы опыт история",
@@ -225,6 +227,7 @@ class Retriever:
         date_from=None,
         date_to=None,
         min_score=0.38,
+        include_stale=False,
     ):
         country = country_name(country)
         if country is None:
@@ -239,6 +242,12 @@ class Retriever:
                 country = mentioned[0]
         start, end = iso(date_from), iso(date_to)
         terms = set(tokens(query))
+        # Static documents cannot establish live appointment availability.
+        live_slots = re.search(
+            r"слот|свободн\w* (?:мест|окн|дат)", query, re.I
+        ) and re.search(r"сейчас|сегодня|завтра|свободн|откроют|доступн", query, re.I)
+        amount = re.search(r"сколько|размер|стоимост|сумм|цен[ау]", query, re.I)
+        service_fee = re.search(r"сервисн\w* сбор|service fee", query, re.I)
         if not terms or not self.bm or top_k <= 0:
             return []
         lexical = self.bm.get_scores(sorted(terms))
@@ -247,7 +256,34 @@ class Retriever:
             vector = next(self.model.embed([query]))
             dense = self.vectors @ (vector / max(np.linalg.norm(vector), 1e-9))
         results = []
+        current = datetime.now(timezone.utc)
         for i, row in enumerate(self.rows):
+            if row["source_type"] == "official":
+                if live_slots:
+                    continue
+                if (
+                    amount
+                    and service_fee
+                    and not (
+                        re.search(
+                            r"сервисн\w* сбор|service (?:fee|charge)", row["text"], re.I
+                        )
+                        and re.search(
+                            r"(?:€|EUR|руб|₽|евро)\s*\d|\d\s*(?:€|EUR|руб|₽|евро)",
+                            row["text"],
+                            re.I,
+                        )
+                    )
+                ):
+                    continue
+            if row.get("mode") == "summary":
+                continue
+            expires = row.get("expires_at")
+            stale = row.get("stale", False) or bool(
+                expires and datetime.fromisoformat(expires) < current
+            )
+            if stale and not include_stale:
+                continue
             if country and row["country"] not in (country, "EU"):
                 continue
             if source_type and source_type != row["source_type"]:
@@ -273,7 +309,7 @@ class Retriever:
             if not self.model:
                 score = coverage
             if score >= min_score:
-                results.append(dict(row, score=round(float(score), 6)))
+                results.append(dict(row, score=round(float(score), 6), stale=stale))
         seen = set()
         output = []
         for row in sorted(results, key=lambda r: -r["score"]):
