@@ -4,7 +4,6 @@ from unittest.mock import Mock
 
 import pytest
 import requests
-
 from retrieval import prepare
 from retrieval.benchmark import measure, questions
 from retrieval.search import Retriever, project
@@ -79,7 +78,6 @@ def test_pg_fields(outcome, label):
 )
 def test_live_case_cards(tmp_path):
     import psycopg
-
     from retrieval.cases import load_cards
 
     with psycopg.connect(os.environ["RETRIEVAL_TEST_DSN"]) as conn:

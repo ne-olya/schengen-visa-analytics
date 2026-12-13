@@ -5,7 +5,6 @@ from unittest.mock import Mock
 
 import pytest
 import requests
-
 from retrieval import prepare as p
 from retrieval.search import Retriever, project
 

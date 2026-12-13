@@ -83,7 +83,7 @@ def audit():
     vectors = np.array(list(embedder(True).embed(texts)))
     vectors /= np.linalg.norm(vectors, axis=1, keepdims=True)
     scores = vectors[: len(dev)] @ vectors[len(dev) :].T
-    for i, j in zip(*np.where(scores >= 0.65)):
+    for i, j in zip(*np.where(scores >= 0.65), strict=True):
         print(
             round(float(scores[i, j]), 3),
             dev[i]["id"],
