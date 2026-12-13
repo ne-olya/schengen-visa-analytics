@@ -1,0 +1,25 @@
+{
+  "model": "Xenova/multilingual-e5-small",
+  "revision": "761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+  "vectors": "48e67e47f587911aff0d15de77527ea7b69cdcad804051c489b877b6dfc709e9",
+  "weights": [
+    0.54,
+    0.3,
+    0.16
+  ],
+  "threshold": 0.38,
+  "size": 300,
+  "corpus": "fc9f21b2603ac8bf9b2804934b455997789b2511cc35b285bb792348c662a405",
+  "hashes": {
+    "dev.jsonl": "f3653a6ef6616e7ee94b7e398dce44a5c7e9a9165b31fd0f66a58a5d06f9e8a7",
+    "test.jsonl": "1a095e32607db336d36317bd913e4c75e0cc5865d0e9377fcd281e5c4ab4a86b",
+    "final.jsonl": "5ce0674edc5ecd412b0445d5443465d0d7b8ad033947970d7be4167425d30dd0",
+    "search.py": "1c929fe87d7a0bbad22106b0f4b970750184e7335f30d3646d8b8df87335818c",
+    "prepare.py": "e23d1937b588810029a2cf7ffa3e30ec55fa93a6c08a929bd76c2221705f0bd2",
+    "benchmark.py": "eb018f87e1c998dacc0adf116845b8b46fd248a291f6e2ad0b741bd4cb1e4f46",
+    "evidence.py": "a94b6a09e2b215302e365b269bed9463ed944d5f2914a8448bfd993bcd191085",
+    "encoders.py": "b74e51e9175522007f08e1974ccc1a56dc38de96174eed617b1eff19c5e7838e",
+    "case_features.py": "e9e222a7daebb60bbc5a613938ed9441045bb3c5cff9d73390b00d15c3640779",
+    "cases.py": "c11b84fa9660e5ed15379a5ba8c14d77d34899aad48f2f44b2a311d47c4fd042"
+  }
+}

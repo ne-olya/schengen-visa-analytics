@@ -10,6 +10,9 @@ import numpy as np
 import snowballstemmer
 from rank_bm25 import BM25Okapi
 
+from .case_features import case_score, city, private_features
+from .encoders import E5, REVISION, e5
+from .evidence import concepts, normalize, reciprocal, supported
 from .prepare import DATA
 
 MODEL = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
@@ -179,7 +182,7 @@ def read(path):
         return [json.loads(line) for line in file if line.strip()]
 
 
-def embedder(offline):
+def mini(offline):
     from fastembed import TextEmbedding
 
     return TextEmbedding(
@@ -190,6 +193,10 @@ def embedder(offline):
     )
 
 
+def embedder(offline):
+    return e5(offline)
+
+
 def build(directory=DATA):
     path = directory / "chunks.jsonl"
     model = embedder(False)
@@ -197,7 +204,8 @@ def build(directory=DATA):
     np.savez(
         directory / "index.npz",
         vectors=vectors,
-        model=MODEL,
+        model=E5,
+        revision=REVISION,
         digest=hashlib.sha256(path.read_bytes()).hexdigest(),
     )
     print(vectors.shape)
@@ -205,27 +213,50 @@ def build(directory=DATA):
 
 class Retriever:
     @classmethod
-    def from_postgres(cls, connection, **kwargs):
+    def from_postgres(cls, connection, *, use_features=False, **kwargs):
         from .cases import load_cards
 
-        return cls(cards=load_cards(connection), **kwargs)
+        return cls(
+            cards=load_cards(connection, use_features=use_features),
+            use_features=use_features,
+            **kwargs,
+        )
 
-    def __init__(self, directory=DATA, *, cases_path=None, cards=(), semantic=True):
+    def __init__(
+        self,
+        directory=DATA,
+        *,
+        cases_path=None,
+        cards=(),
+        semantic=True,
+        use_features=False,
+    ):
         path = Path(directory) / "chunks.jsonl"
         self.rows = read(path)
         if cases_path and Path(cases_path).is_file():
             cards = read(cases_path)
-        cases = list(filter(None, map(project, cards or ())))
+        cases = []
+        self.private = {}
+        for card in cards or ():
+            safe = project(card)
+            if safe:
+                cases.append(safe)
+                if use_features:
+                    self.private[safe["id"]] = private_features(card)
+        self.use_features = use_features
+        self.is_e5 = False
         self.model = None
         if semantic:
             with np.load(path.with_name("index.npz")) as index:
                 if (
-                    index["model"] != MODEL
+                    index["model"] not in (MODEL, E5)
+                    or (index["model"] == E5 and index["revision"] != REVISION)
                     or index["digest"] != hashlib.sha256(path.read_bytes()).hexdigest()
                 ):
                     raise ValueError("Rebuild index with python -m retrieval.search")
                 vectors = index["vectors"]
-            self.model = embedder(True)
+                self.is_e5 = bool(index["model"] == E5)
+            self.model = embedder(True) if self.is_e5 else mini(True)
             if cases:
                 vectors = np.vstack(
                     [vectors, list(self.model.embed([x["text"] for x in cases]))]
@@ -234,7 +265,12 @@ class Retriever:
                 np.linalg.norm(vectors, axis=1, keepdims=True), 1e-9
             )
         self.rows.extend(cases)
-        self.words = [tokens(row["text"]) for row in self.rows]
+        self.texts = [normalize(r["text"]) for r in self.rows]
+        self.features = [concepts(t) for t in self.texts]
+        self.words = [
+            tokens(t) + sorted(f)
+            for t, f in zip(self.texts, self.features, strict=True)
+        ]
         self.bm = BM25Okapi(self.words) if any(self.words) else None
 
     def search(
@@ -262,41 +298,25 @@ class Retriever:
             if len(mentioned) == 1:
                 country = mentioned[0]
         start, end = iso(date_from), iso(date_to)
-        terms = set(tokens(query))
-        # Static documents cannot establish live appointment availability.
-        live_slots = re.search(
-            r"слот|свободн\w* (?:мест|окн|дат)", query, re.I
-        ) and re.search(r"сейчас|сегодня|завтра|свободн|откроют|доступн", query, re.I)
-        amount = re.search(r"сколько|размер|стоимост|сумм|цен[ау]", query, re.I)
-        service_fee = re.search(r"сервисн\w* сбор|service fee", query, re.I)
+        query = normalize(query)
+        required = concepts(query)
+        requested_city = city(query) if self.use_features else None
+        terms = set(tokens(query)) | required
         if not terms or not self.bm or top_k <= 0:
             return []
         lexical = self.bm.get_scores(sorted(terms))
         dense = np.zeros(len(self.rows))
         if self.model:
-            vector = next(self.model.embed([query]))
+            vector = (
+                next(self.model.embed([query], query=True))
+                if self.is_e5
+                else next(self.model.embed([query]))
+            )
             dense = self.vectors @ (vector / max(np.linalg.norm(vector), 1e-9))
         results = []
         current = datetime.now(timezone.utc)
+        eligible = []
         for i, row in enumerate(self.rows):
-            if row["source_type"] == "official":
-                if live_slots:
-                    continue
-                if (
-                    amount
-                    and service_fee
-                    and not (
-                        re.search(
-                            r"сервисн\w* сбор|service (?:fee|charge)", row["text"], re.I
-                        )
-                        and re.search(
-                            r"(?:€|EUR|руб|₽|евро)\s*\d|\d\s*(?:€|EUR|руб|₽|евро)",
-                            row["text"],
-                            re.I,
-                        )
-                    )
-                ):
-                    continue
             if row.get("mode") == "summary":
                 continue
             expires = row.get("expires_at")
@@ -318,17 +338,55 @@ class Retriever:
                 end and (not when or when > end)
             ):
                 continue
+            eligible.append((i, stale))
+        ids = [i for i, _ in eligible]
+        fusion = reciprocal(dense[ids], lexical[ids]) * 30.5
+        for (i, stale), rrf in zip(eligible, fusion, strict=True):
+            row = self.rows[i]
             hits = terms.intersection(self.words[i])
             coverage = len(hits) / len(terms)
-            if not hits and dense[i] < 0.56:
+            semantic = float(dense[i])
+            matched = required & self.features[i]
+            if row["source_type"] == "official" and not supported(
+                query, required, self.texts[i], self.features[i]
+            ):
                 continue
-            score = (
-                weights[0] * float(dense[i])
-                + weights[1] * coverage
-                + weights[2] * max(0, lexical[i]) / (3 + abs(lexical[i]))
-            )
-            if not self.model:
+            if row["source_type"] == "telegram" and self.use_features:
+                # Do not discard exact structured matches at the semantic threshold.
+                base = (
+                    0.5 * max(0.0, (semantic - 0.76) / 0.15) + 0.5 * coverage
+                    if self.model
+                    else coverage
+                )
+                score = case_score(
+                    query, requested_city, self.private[row["id"]], row["text"], base
+                )
+                if score is None:
+                    continue
+            elif not self.model:
                 score = coverage
+            elif self.is_e5:
+                # Quantized E5 similarities cluster near 0.8; rescale before fusion.
+                affinity = max(0.0, min(1.0, (semantic - 0.74) / 0.14))
+                if semantic < 0.765 and not matched and coverage < 0.5:
+                    continue
+                if not hits and semantic < 0.815:
+                    continue
+                score = (
+                    weights[0] * affinity
+                    + weights[1] * coverage
+                    + weights[2] * float(rrf)
+                )
+                if matched:
+                    score += 0.16 * len(matched) / len(required)
+            else:
+                score = (
+                    weights[0] * semantic
+                    + weights[1] * coverage
+                    + weights[2] * max(0, lexical[i]) / (3 + abs(lexical[i]))
+                )
+                if not hits and semantic < 0.56:
+                    continue
             if score >= min_score:
                 results.append(dict(row, score=round(float(score), 6), stale=stale))
         seen = set()
@@ -337,7 +395,7 @@ class Retriever:
             key = (
                 row["source_type"],
                 row["country"],
-                " ".join(row["text"].lower().split()),
+                row.get("case_id") or " ".join(row["text"].lower().split()),
             )
             if key not in seen:
                 output.append(row)
@@ -345,6 +403,50 @@ class Retriever:
             if len(output) == top_k:
                 break
         return output
+
+    def retrieve(self, query, country=None, top_k=5, **kwargs):
+        """For the generator: empty or incomplete evidence must not be used as an answer."""
+        rows = self.search(query, country, top_k, **kwargs)
+        if not rows:
+            return dict(
+                results=[],
+                sufficient_evidence=False,
+                evidence_ids=[],
+                reason="no_support",
+            )
+        if all(r["source_type"] == "telegram" for r in rows):
+            return dict(
+                results=rows,
+                sufficient_evidence=False,
+                evidence_ids=[],
+                reason="case_candidates_only",
+            )
+        requested = concepts(normalize(query))
+        confirmed = []
+        for row in rows:
+            if (
+                row["source_type"] != "official"
+                or row["stale"]
+                or not row.get("sha256")
+            ):
+                continue
+            matches = concepts(normalize(row["text"])) & requested
+            substantive = requested - {"money", "relative", "payment"}
+            if substantive and substantive.issubset(matches) and row["score"] >= 0.5:
+                confirmed.append(row["id"])
+        if confirmed:
+            return dict(
+                results=rows,
+                sufficient_evidence=True,
+                reason="fact_signals",
+                evidence_ids=confirmed,
+            )
+        return dict(
+            results=rows,
+            sufficient_evidence=False,
+            evidence_ids=[],
+            reason="needs_verification",
+        )
 
 
 if __name__ == "__main__":

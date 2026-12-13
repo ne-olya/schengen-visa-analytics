@@ -11,10 +11,11 @@ from time import perf_counter
 
 import numpy as np
 
+from .encoders import E5, REVISION
 from .prepare import CHUNK_SIZE, DATA, ROOT, fragments, unique
-from .search import MODEL, THRESHOLD, WEIGHTS, Retriever, build, embedder, read, tokens
+from .search import THRESHOLD, WEIGHTS, Retriever, build, embedder, read, tokens
 
-LOCK = ROOT / "evaluation.lock.json"
+LOCK = ROOT / "quality.lock.json"
 SIZES = (300, 420, 600)
 GRID = [WEIGHTS, (0.70, 0.20, 0.10), (0.40, 0.35, 0.25)]
 THRESHOLDS = (0.30, 0.38, 0.46)
@@ -73,17 +74,17 @@ def measure(engine, qs, kind="official", **options):
 
 
 def audit():
-    dev, test = questions("dev"), questions("test")
+    dev, test = questions("dev") + questions("test"), questions("final")
     if set(x["topic"] for x in dev) & set(x["topic"] for x in test):
         raise ValueError("Shared intent")
     texts = [x["question"] for x in dev + test]
     normalized = [" ".join(tokens(t)) for t in texts]
     if set(normalized[: len(dev)]) & set(normalized[len(dev) :]):
         raise ValueError("Duplicate question")
-    vectors = np.array(list(embedder(True).embed(texts)))
+    vectors = np.array(list(embedder(True).embed(texts, query=True)))
     vectors /= np.linalg.norm(vectors, axis=1, keepdims=True)
     scores = vectors[: len(dev)] @ vectors[len(dev) :].T
-    for i, j in zip(*np.where(scores >= 0.65), strict=True):
+    for i, j in zip(*np.where(scores >= 0.90), strict=True):
         print(
             round(float(scores[i, j]), 3),
             dev[i]["id"],
@@ -95,10 +96,27 @@ def audit():
 
 
 def signature():
-    files = ["dev.jsonl", "test.jsonl", "search.py", "prepare.py", "benchmark.py"]
+    files = [
+        "dev.jsonl",
+        "test.jsonl",
+        "final.jsonl",
+        "search.py",
+        "prepare.py",
+        "benchmark.py",
+        "evidence.py",
+        "encoders.py",
+        "case_features.py",
+        "cases.py",
+    ]
+    with np.load(DATA / "index.npz") as index:
+        if str(index["model"]) != E5 or str(index["revision"]) != REVISION:
+            raise ValueError("Rebuild E5 index")
+        vector_hash = hashlib.sha256(index["vectors"].tobytes()).hexdigest()
     rows = [(r["id"], r["text"]) for r in read(DATA / "chunks.jsonl")]
     return {
-        "model": MODEL,
+        "model": E5,
+        "revision": REVISION,
+        "vectors": vector_hash,
         "weights": list(WEIGHTS),
         "threshold": THRESHOLD,
         "size": CHUNK_SIZE,
@@ -162,8 +180,8 @@ def compare():
                 )
 
 
-def telegram(connection, labels):
-    engine = Retriever.from_postgres(connection)
+def telegram(connection, labels, use_features=False):
+    engine = Retriever.from_postgres(connection, use_features=use_features)
     print(Counter(r["country"] for r in engine.rows if r["source_type"] == "telegram"))
     print(measure(engine, labels, "telegram"))
 
@@ -171,9 +189,11 @@ def telegram(connection, labels):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument(
-        "mode", choices=["audit", "compare", "freeze", "dev", "test", "telegram"]
+        "mode",
+        choices=["audit", "compare", "freeze", "dev", "test", "final", "telegram"],
     )
     parser.add_argument("--labels", type=Path)
+    parser.add_argument("--use-features", action="store_true")
     args = parser.parse_args()
     if args.mode == "audit":
         audit()
@@ -192,10 +212,10 @@ if __name__ == "__main__":
             if q.get("country") in ("Франция", "Италия", "Испания")
         ]
         with psycopg.connect(os.environ["RETRIEVAL_TEST_DSN"]) as conn:
-            telegram(conn, labels)
+            telegram(conn, labels, args.use_features)
     else:
         if (
-            args.mode == "test"
+            args.mode == "final"
             and json.loads(LOCK.read_text(encoding="utf8")) != signature()
         ):
             raise SystemExit(
