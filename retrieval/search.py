@@ -13,6 +13,8 @@ from rank_bm25 import BM25Okapi
 from .prepare import DATA
 
 MODEL = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+WEIGHTS = (0.54, 0.30, 0.16)
+THRESHOLD = 0.38
 COUNTRIES = {"France": "франц", "Spain": "испан", "Italy": "итал"}
 EVENTS = {
     "search_started": "начало поиска записи",
@@ -127,19 +129,31 @@ def iso(value):
 
 def project(card):
     """Only numeric IDs, dates and closed vocabularies may leave this adapter."""
-    cid = card["case_id"]
+    if not isinstance(card, dict):
+        return None
+    cid = card.get("case_id")
     if type(cid) is not int or cid <= 0:
         return None
     try:
         country = country_name(card.get("destination_country"))
-    except ValueError:
+    except (ValueError, AttributeError):
         return None
     facts = []
     for event in card.get("events") or []:
-        label = EVENTS.get(event.get("type"))
+        if not isinstance(event, dict):
+            continue
+        label = (
+            EVENTS.get(event.get("type"))
+            if isinstance(event.get("type"), str)
+            else None
+        )
         if label:
             facts.append(" ".join(filter(None, [iso(event.get("date")), label])))
-    outcome = EVENTS.get(card.get("outcome"))
+    outcome = (
+        EVENTS.get(card.get("outcome"))
+        if card.get("outcome") in ("approved", "refused", "withdrawn")
+        else None
+    )
     if outcome and not any(f.endswith(outcome) for f in facts):
         facts.append(outcome)
     if not country or not facts:
@@ -190,12 +204,18 @@ def build(directory=DATA):
 
 
 class Retriever:
+    @classmethod
+    def from_postgres(cls, connection, **kwargs):
+        from .cases import load_cards
+
+        return cls(cards=load_cards(connection), **kwargs)
+
     def __init__(self, directory=DATA, *, cases_path=None, cards=(), semantic=True):
         path = Path(directory) / "chunks.jsonl"
         self.rows = read(path)
         if cases_path and Path(cases_path).is_file():
             cards = read(cases_path)
-        cases = list(filter(None, map(project, cards)))
+        cases = list(filter(None, map(project, cards or ())))
         self.model = None
         if semantic:
             with np.load(path.with_name("index.npz")) as index:
@@ -226,7 +246,8 @@ class Retriever:
         source_type=None,
         date_from=None,
         date_to=None,
-        min_score=0.38,
+        min_score=THRESHOLD,
+        weights=WEIGHTS,
         include_stale=False,
     ):
         country = country_name(country)
@@ -302,9 +323,9 @@ class Retriever:
             if not hits and dense[i] < 0.56:
                 continue
             score = (
-                0.54 * float(dense[i])
-                + 0.3 * coverage
-                + 0.16 * max(0, lexical[i]) / (3 + abs(lexical[i]))
+                weights[0] * float(dense[i])
+                + weights[1] * coverage
+                + weights[2] * max(0, lexical[i]) / (3 + abs(lexical[i]))
             )
             if not self.model:
                 score = coverage

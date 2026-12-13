@@ -1,0 +1,18 @@
+{
+  "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "weights": [
+    0.54,
+    0.3,
+    0.16
+  ],
+  "threshold": 0.38,
+  "size": 300,
+  "corpus": "fc9f21b2603ac8bf9b2804934b455997789b2511cc35b285bb792348c662a405",
+  "hashes": {
+    "dev.jsonl": "f3653a6ef6616e7ee94b7e398dce44a5c7e9a9165b31fd0f66a58a5d06f9e8a7",
+    "test.jsonl": "1a095e32607db336d36317bd913e4c75e0cc5865d0e9377fcd281e5c4ab4a86b",
+    "search.py": "fd76d8b0ef3b0bd6f4d3c75a54ed58987c825bf71d82fdd7b864cbfe3c6e8cbf",
+    "prepare.py": "e23d1937b588810029a2cf7ffa3e30ec55fa93a6c08a929bd76c2221705f0bd2",
+    "benchmark.py": "a1fe4b816b5f6b0345fa4470f2bb391499e3d24ad355d13422df02e1ccea19f0"
+  }
+}

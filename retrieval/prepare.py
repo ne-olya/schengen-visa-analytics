@@ -17,6 +17,7 @@ from .collection import atomic, collect, save
 
 ROOT = Path(__file__).parent
 DATA = ROOT.parent / "data/processed/retrieval"
+CHUNK_SIZE = 300
 
 
 def clean(text):
@@ -164,7 +165,7 @@ def focus(doc):
     return doc
 
 
-def split(text, size=420):
+def split(text, size=CHUNK_SIZE):
     block = ""
     for line in clean(re.sub(r"(?<!\d\.)(?<=[.!?]) +(?=[А-ЯA-Z])", "\n", text)):
         # Leave space for a short heading or a trailing line of a PDF paragraph.
@@ -197,12 +198,12 @@ TOPICS = {
 }
 
 
-def fragments(doc):
+def fragments(doc, size=CHUNK_SIZE):
     # Keep column headings and passport exceptions with the rule.
     blocks = (
         [doc["text"]]
         if doc["id"] in {"eu-passports", "it-directive"}
-        else split(doc["text"])
+        else split(doc["text"], size)
     )
     for i, text in enumerate(blocks):
         topics = [
