@@ -12,7 +12,7 @@ from rank_bm25 import BM25Okapi
 
 from .case_features import case_score, city, private_features
 from .encoders import E5, REVISION, e5
-from .evidence import concepts, normalize, reciprocal, supported
+from .evidence import DURATION, PRICE, concepts, normalize, reciprocal, supported
 from .prepare import DATA
 
 MODEL = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
@@ -127,6 +127,10 @@ def tokens(text):
 
 
 def iso(value):
+    if isinstance(value, datetime) and value.tzinfo is not None:
+        return value.astimezone(timezone.utc).date().isoformat()
+    if isinstance(value, str) and len(value) > 10:
+        return iso(datetime.fromisoformat(value.replace("Z", "+00:00")))
     return date.fromisoformat(str(value)[:10]).isoformat() if value else None
 
 
@@ -421,16 +425,30 @@ class Retriever:
                 evidence_ids=[],
                 reason="case_candidates_only",
             )
-        requested = concepts(normalize(query))
+        question = normalize(query)
+        requested = concepts(question)
+        needs_amount = "money" in requested or re.search(
+            r"цена|размер\w* сбор", question
+        )
+        needs_duration = re.search(
+            r"срок|как долго|сколько (?:дней|времени|часов)", question
+        )
         confirmed = []
         for row in rows:
             if (
                 row["source_type"] != "official"
                 or row["stale"]
-                or not row.get("sha256")
+                or row.get("mode") not in {"manual", "download"}
+                or not re.fullmatch(r"[a-fA-F0-9]{64}", row.get("sha256") or "")
+                or not (row.get("url") or "").startswith("https://")
             ):
                 continue
-            matches = concepts(normalize(row["text"])) & requested
+            text = normalize(row["text"])
+            if needs_amount and not PRICE.search(text):
+                continue
+            if needs_duration and not DURATION.search(text):
+                continue
+            matches = concepts(text) & requested
             substantive = requested - {"money", "relative", "payment"}
             if substantive and substantive.issubset(matches) and row["score"] >= 0.5:
                 confirmed.append(row["id"])

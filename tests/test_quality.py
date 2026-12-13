@@ -1,11 +1,25 @@
 import json
+from datetime import datetime
 from unittest.mock import Mock
 
 import numpy as np
 import pytest
 from retrieval.encoders import E5Encoder
 from retrieval.evidence import concepts, normalize, reciprocal, supported
-from retrieval.search import Retriever
+from retrieval.search import Retriever, project
+
+
+@pytest.mark.parametrize("convert", [str, datetime.fromisoformat])
+def test_report_day_matches_sql_utc(convert):
+    row = project(
+        dict(
+            case_id=1,
+            destination_country="France",
+            outcome="approved",
+            last_reported_at=convert("2026-04-04T01:00:00+03:00"),
+        )
+    )
+    assert row["published_at"] == "2026-04-03"
 
 
 def test_prefix_and_pool():
@@ -44,7 +58,9 @@ def test_unanswered(query, text):
 def test_contract_and_features(tmp_path):
     rule = dict(
         id="doc",
-        sha256="test",
+        sha256="a" * 64,
+        mode="download",
+        url="https://example.org/rule",
         country="France",
         source_type="official",
         text="Медицинская страховка покрывает расходы",
@@ -62,6 +78,10 @@ def test_contract_and_features(tmp_path):
     engine = Retriever(tmp_path, semantic=False, cards=[card], use_features=True)
     results = engine.retrieve("страховка", "France", source_type="official")
     assert results["sufficient_evidence"] and results["evidence_ids"] == ["doc"]
+    assert not engine.retrieve("сумма страховки", min_score=0)["evidence_ids"]
+    assert not engine.retrieve("срок страховки", min_score=0)["evidence_ids"]
+    engine.rows[0]["sha256"] = None
+    assert not engine.retrieve("страховка")["sufficient_evidence"]
     assert not engine.retrieve("курьер в Самаре", source_type="telegram")["results"]
     candidates = engine.retrieve("курьер в Москве", source_type="telegram")
     assert (
