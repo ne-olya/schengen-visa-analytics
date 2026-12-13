@@ -189,8 +189,8 @@ class DemoVisaAnalyticsService:
         if any(stem in q_low for stem in OUT_OF_SCOPE_COUNTRIES):
             return ChatAnswer(
                 answer=(
-                    "По этой стране в текущей версии MVP нет данных. "
-                    "Сейчас сервис покрывает только три направления подачи из России: Францию, Италию и Испанию. "
+                    "По этой стране пока нет данных. "
+                    "Сейчас в сервисе доступны три направления подачи из России: Франция, Италия и Испания. "
                     "Не могу дать подтверждённый ответ без проверенных источников."
                 ),
                 insufficient_data=True,
@@ -222,7 +222,7 @@ class DemoVisaAnalyticsService:
         # Если вопрос про сравнение стран / выбор направления
         if not target_country and any(k in q_low for k in ("сравн", "какую стран", "куда лучше", "быстрее", "проще")):
             stats = self.get_dashboard_stats(city=city or "Все города")
-            lines = ["Сравнение стран MVP (подача из России, обезличенные кейсы чатов + статистика ЕС):"]
+            lines = ["Сравнение стран при подаче из России (кейсы чатов и официальная статистика ЕС):"]
             for s in stats:
                 med = f"{s.median_days:.0f} дн." if s.median_days is not None else "нет данных"
                 ec = f"{s.ec_official_refusal_rate * 100:.1f}%" if s.ec_official_refusal_rate is not None else "—"
@@ -258,12 +258,16 @@ class DemoVisaAnalyticsService:
             for r in top_rules[:2]:
                 parts.append(f"- {r.summary} (источник: {r.title}, проверено {r.checked_at}, {r.url})")
         if top_cases:
+            outcome_ru = {"approved": "одобрено", "refused": "отказ", "withdrawn": "отозвано"}
             days = [c.processing_days for c in top_cases if c.processing_days is not None]
             days_note = f", медианный срок в показанных кейсах — {median(days):.0f} дн." if days else ""
             case_ids = ", ".join(f"#{c.case_id}" for c in top_cases)
             parts.append(
                 f"\n**По обезличенному опыту из чатов** (кейсы {case_ids}{days_note}): "
-                + "; ".join(f"кейс #{c.case_id} ({c.filing_city}, {c.outcome or c.status}, {c.processing_days} дн.)" for c in top_cases)
+                + "; ".join(
+                    f"кейс #{c.case_id} ({c.filing_city}, {outcome_ru.get(c.outcome, 'в процессе')}, {c.processing_days} дн.)"
+                    for c in top_cases
+                )
                 + ". Это личный опыт заявителей, он не гарантирует аналогичный результат."
             )
 
