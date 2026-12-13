@@ -197,11 +197,34 @@ class DemoVisaAnalyticsService:
             )
 
         if any(pat in q_low for pat in UNANSWERABLE_PATTERNS):
+            target_country = self._detect_country(question, country)
+            if target_country:
+                profile = self.get_country_profile(target_country, city=city or "Все города")
+                ec_ok = (
+                    f"{(1.0 - profile.stats.ec_official_refusal_rate) * 100:.1f}%"
+                    if profile.stats.ec_official_refusal_rate is not None
+                    else "—"
+                )
+                med = f"{profile.stats.median_days:.0f} дн." if profile.stats.median_days is not None else "—"
+                top_rules = profile.official_rules[:2]
+                top_cases = profile.recent_cases[:2]
+                return ChatAnswer(
+                    answer=(
+                        f"Гарантировать или предсказать индивидуальное решение консульства и точное время открытия будущих слотов я не могу — недостаточно данных для прогноза.\n\n"
+                        f"**На что можно ориентироваться по направлению «{target_country}»:**\n"
+                        f"- Официальная доля одобрений ЕС ({profile.stats.ec_year}): **{ec_ok}**, медианный срок в свежих кейсах чатов — **{med}**.\n"
+                        f"- Обстановка с записью: {profile.stats.slot_situation}\n"
+                        f"- Проверьте базовые требования в официальных источниках ниже и свежие кейсы заявителей."
+                    ),
+                    official_sources=top_rules,
+                    case_sources=top_cases,
+                    insufficient_data=True,
+                )
             return ChatAnswer(
                 answer=(
-                    "Недостаточно данных для такого ответа: сервис не предсказывает индивидуальный исход "
+                    "Недостаточно данных для прогноза: сервис не предсказывает индивидуальный исход "
                     "рассмотрения визы и не знает точное время открытия будущих слотов. "
-                    "Я могу показать официальные требования и обезличенные сроки/кейсы по Франции, Италии или Испании."
+                    "Уточните страну (Франция, Италия или Испания) — покажу официальные требования, статистику ЕС и похожие кейсы."
                 ),
                 insufficient_data=True,
             )
