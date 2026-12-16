@@ -1,0 +1,166 @@
+[
+  {
+    "id": "fr-steps",
+    "country": "France",
+    "language": "en",
+    "title": "France-Visas — The process",
+    "url": "https://www.france-visas.gouv.fr/en/web/france-visas/la-demarche",
+    "category": "documents",
+    "required_text": "France-Visas"
+  },
+  {
+    "id": "it-fees",
+    "country": "Italy",
+    "language": "ru",
+    "title": "VMS — Как и где оплатить консульский сбор",
+    "url": "https://italyvms.com/kak-i-gde-oplatit-konsulskij-sbor/",
+    "category": "fees",
+    "required_text": "консульск"
+  },
+  {
+    "id": "fr-russia",
+    "country": "France",
+    "language": "ru",
+    "title": "France-Visas — подача в России",
+    "url": "https://france-visas.gouv.fr/ru/russie",
+    "category": "procedure",
+    "required_text": "VFS"
+  },
+  {
+    "id": "fr-short",
+    "country": "France",
+    "language": "en",
+    "title": "France-Visas — Short-stay visa",
+    "url": "https://france-visas.gouv.fr/en/visa-de-court-sejour",
+    "category": "tourism",
+    "required_text": "180"
+  },
+  {
+    "id": "it-tour",
+    "country": "Italy",
+    "language": "it",
+    "title": "Consolato Mosca — Turismo",
+    "url": "https://consmosca.esteri.it/wp-content/uploads/2026/07/Turismo.pdf",
+    "category": "tourism",
+    "required_text": "turismo"
+  },
+  {
+    "id": "it-centres",
+    "country": "Italy",
+    "language": "it",
+    "title": "Consolato Mosca — Dove chiedere un visto",
+    "url": "https://consmosca.esteri.it/it/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/dove-chiedere-un-visto/",
+    "category": "procedure",
+    "required_text": "Almaviva"
+  },
+  {
+    "id": "es-tour",
+    "country": "Spain",
+    "language": "ru",
+    "title": "BLS Москва — Туризм",
+    "url": "https://www.blsspainrussia.ru/moscow/assets/pdf/Tourism_Russian.pdf",
+    "category": "tourism",
+    "required_text": "ТУРИЗМ"
+  },
+  {
+    "id": "es-centres",
+    "country": "Spain",
+    "language": "es",
+    "title": "Consulado de España en Moscú — Lugar de presentación",
+    "url": "https://exteriores.gob.es/Consulados/moscu/es/ServiciosConsulares/Paginas/index.aspx?scca=Visados&scco=Rusia&scd=203&scs=Lugar+de+presentaci%C3%B3n+de+solicitudes+de+visado",
+    "category": "procedure",
+    "required_text": "BLS"
+  },
+  {
+    "id": "es-fees",
+    "country": "Spain",
+    "language": "ru",
+    "title": "BLS Москва — краткосрочная виза",
+    "url": "https://blsspainrussia.ru/moscow/short_term_visa.php",
+    "category": "fees",
+    "required_text": "сервисный сбор"
+  },
+  {
+    "id": "eu-general",
+    "country": "EU",
+    "language": "en",
+    "title": "European Commission — Applying for a Schengen visa",
+    "url": "https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/applying-schengen-visa_en",
+    "category": "procedure",
+    "required_text": "Schengen"
+  },
+  {
+    "id": "eu-ru",
+    "issued_at": "2024-09-11",
+    "country": "EU",
+    "language": "en",
+    "title": "Commission C(2024) 6136 — Russia, Annex III",
+    "url": "https://home-affairs.ec.europa.eu/document/download/8113f806-7b67-4efe-a584-1a604ddc3716_en",
+    "category": "documents",
+    "required_text": "6136"
+  },
+  {
+    "id": "eu-multi",
+    "issued_at": "2025-11-06",
+    "country": "EU",
+    "language": "en",
+    "title": "Commission C(2025) 7552 — multiple-entry visas",
+    "url": "https://home-affairs.ec.europa.eu/document/download/409a8179-9885-49f8-ab40-9c1a07b1f581_en",
+    "category": "restrictions",
+    "required_text": "7552"
+  },
+  {
+    "id": "fr-guide",
+    "country": "France",
+    "language": "en",
+    "title": "Service Public — Schengen short-stay visa",
+    "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F16146?lang=en",
+    "category": "documents",
+    "required_text": "short-stay visa"
+  },
+  {
+    "id": "fr-entry",
+    "country": "France",
+    "language": "en",
+    "title": "Service Public — Entry and movement in Schengen",
+    "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F1765?lang=en",
+    "category": "finance",
+    "required_text": "Non-European"
+  },
+  {
+    "id": "fr-mfa",
+    "country": "France",
+    "language": "en",
+    "title": "France Diplomatie — Requesting a visa",
+    "url": "https://www.diplomatie.gouv.fr/en/services-to-foreigners/visiting-france/requesting-a-visa",
+    "category": "procedure",
+    "required_text": "France-Visas"
+  },
+  {
+    "id": "es-apply",
+    "country": "Spain",
+    "language": "ru",
+    "title": "BLS Москва — Порядок подачи",
+    "url": "https://www.blsspainrussia.ru/moscow/how-to-apply.php",
+    "category": "procedure",
+    "required_text": "предварительной записи"
+  },
+  {
+    "id": "eu-passports",
+    "country": "France",
+    "language": "en",
+    "title": "Commission — Travel documents",
+    "url": "https://home-affairs.ec.europa.eu/document/download/24aebdd7-ded8-470e-9a73-d020e7dd7bc5_en",
+    "category": "restrictions",
+    "required_text": "French visa"
+  },
+  {
+    "id": "it-directive",
+    "country": "Italy",
+    "language": "it",
+    "title": "Ambasciata d’Italia — Tabella A, turismo",
+    "url": "https://ambcittadelmessico.esteri.it/wp-content/uploads/2023/10/TABELLA-A-Dir.-Mininterno-01.03.2000-Mezzi-sussistenza-IT-SP-BACHECA.pdf",
+    "category": "finance",
+    "required_text": "sussistenza"
+  }
+]
