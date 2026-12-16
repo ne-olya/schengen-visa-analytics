@@ -4,8 +4,10 @@
 !.env.example
 *.pem
 *.key
+*.session
+*.session-journal
 
-# Local/raw data; do not commit Telegram exports or personal data
+# Local data outside the workflow exports
 /data/raw/*
 !/data/raw/.gitkeep
 /data/processed/*
@@ -19,3 +21,8 @@ venv/
 
 # Notebooks
 .ipynb_checkpoints/
+
+# Local Telegram exports, snapshots, and IDE state
+/data_extraction_workflow/exports/
+/data_extraction_workflow/db/*.dump
+/.idea/

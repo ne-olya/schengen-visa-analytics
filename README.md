@@ -52,3 +52,31 @@
 ## Материалы курса
 
 Дорожная карта и критерии взяты из презентации 8 «LLM-системы в продакшне и деплой», слайды 45–53. Также использованы темы AI Workflows, тестирования и оценки LLM-систем.
+
+## Запуск MVP
+
+Из корня репозитория, Python 3.11+. Демо запускается без API и базы данных.
+
+```bash
+python -m pip install -r ui/requirements.txt
+python -m streamlit run ui/app.py
+```
+
+Для режима RAG установите зависимости поиска, загрузите официальные источники и соберите индекс. Первый запуск требует сети для загрузки документов и весов модели.
+
+```bash
+python -m pip install -r retrieval/requirements.txt
+python -m retrieval.prepare --refresh
+python -m retrieval.search
+```
+
+Задайте `OPENROUTER_API_KEY` в окружении и при необходимости переопределите модель через `VISA_OPENROUTER_MODEL`. Для запуска с `.env` можно использовать `uv run --env-file .env` в активном окружении с установленными зависимостями.
+
+```bash
+VISA_MODE=rag python -m streamlit run ui/app.py
+python -m eval.run_eval --adapter ui.rag_service:eval_adapter --out-dir /tmp/visa-evals
+```
+
+Официальные вопросы работают без Telegram и PostgreSQL. Чтобы подключить обезличенные карточки для поиска похожих кейсов и дашборда, положите их в `data/processed/case_cards.jsonl` или укажите `VISA_CASES_JSONL`. Прямое чтение витрины `case_cards` доступно через `DATABASE_URL` после установки `retrieval/requirements-postgres.txt`. Сбор Telegram и извлечение событий описаны в [инструкции пайплайна](data_extraction_workflow/README.md).
+
+[Набор MVP](eval/dataset/questions_mvp.jsonl) содержит 40 вопросов, из них Q01–Q10 проверены по официальным источникам. [Отчёт по разметке](eval/dataset/annotation_olya_Q01-Q10_VERIFIED.md) фиксирует исправления и ссылки.

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 from datetime import date
 from pathlib import Path
@@ -40,7 +41,7 @@ def _compute_processing_days(events: list[CaseEvent]) -> int | None:
     decided = next((e.date for e in events if e.type in ("approved", "refused", "passport_ready") and e.date), None)
     if submitted and decided:
         try:
-            delta = (date.fromisoformat(decided) - date.fromisoformat(submitted)).days
+            delta = (date.fromisoformat(str(decided)) - date.fromisoformat(str(submitted))).days
             return delta if delta >= 0 else None
         except ValueError:
             return None
@@ -49,11 +50,13 @@ def _compute_processing_days(events: list[CaseEvent]) -> int | None:
 
 def load_case_cards_jsonl(path: Path) -> list[CaseCard]:
     """Читает обезличенные карточки из data/processed/case_cards.jsonl (формат PR #2)."""
+    with path.open(encoding="utf-8") as file:
+        return parse_case_cards(json.loads(line) for line in file if line.strip())
+
+
+def parse_case_cards(rows) -> list[CaseCard]:
     cards: list[CaseCard] = []
-    for line in path.read_text(encoding="utf-8").splitlines():
-        if not line.strip():
-            continue
-        raw = json.loads(line)
+    for raw in rows:
         country = COUNTRY_EN_TO_RU.get(raw.get("destination_country") or "", raw.get("destination_country") or "")
         if country not in MVP_COUNTRIES:
             continue
@@ -74,7 +77,7 @@ def load_case_cards_jsonl(path: Path) -> list[CaseCard]:
                 destination_country=country,
                 filing_city=city,
                 outcome=raw.get("outcome"),
-                status=raw.get("status", "closed"),
+                status=raw.get("status") or ("closed" if raw.get("outcome") else "in_progress"),
                 processing_days=_compute_processing_days(events),
                 last_reported_at=str(raw.get("last_reported_at") or raw.get("updated_at") or "")[:10],
                 events=events,
@@ -125,10 +128,13 @@ class DemoVisaAnalyticsService:
             res = [c for c in res if c.filing_city == city]
         return res
 
+    def _cases_in_period(self, country, city, period_days):
+        return self._filter_cases(country=country, city=city)
+
     def get_dashboard_stats(self, city: str = "Все города", period_days: int = 90) -> list[CountryStats]:
         out: list[CountryStats] = []
         for country in MVP_COUNTRIES:
-            items = self._filter_cases(country=country, city=city)
+            items = self._cases_in_period(country, city, period_days)
             days = sorted(c.processing_days for c in items if c.processing_days is not None)
             decided = [c for c in items if c.outcome in ("approved", "refused")]
             refused = [c for c in decided if c.outcome == "refused"]
@@ -303,5 +309,9 @@ class DemoVisaAnalyticsService:
 
 
 def build_service() -> VisaAnalyticsService:
-    """Точка входа для UI. Оля может переключить здесь на реальный RAG + LLM сервис."""
+    """The prototype runs offline unless RAG mode is explicitly enabled."""
+    if os.getenv("VISA_MODE") == "rag":
+        from ui.rag_service import build_rag_service
+
+        return build_rag_service()
     return DemoVisaAnalyticsService()

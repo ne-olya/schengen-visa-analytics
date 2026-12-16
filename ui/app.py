@@ -6,6 +6,7 @@
 from __future__ import annotations
 
 import html
+import os
 import re
 import sys
 from pathlib import Path
@@ -38,8 +39,8 @@ COUNTRY_META = {
     },
     "Италия": {
         "flag": "🇮🇹",
-        "vc_short": "VMS",
-        "vc": "VMS · Москва и регионы",
+        "vc_short": "VMS / Almaviva",
+        "vc": "VMS / Almaviva · по регистрации",
         "fee": "Консульский + ВЦ",
         "passport": "Запас от 3 мес. после выезда",
         "insurance": "На весь срок поездки",
@@ -704,7 +705,7 @@ def render_summary_strip(service: VisaAnalyticsService, stats: list, city: str, 
             <div class="vz-strip-item"><div class="vz-strip-k">Быстрее всего</div><div class="vz-strip-v">{fast_val}</div></div>
             <div class="vz-strip-item"><div class="vz-strip-k">Выше одобрение ЕС</div><div class="vz-strip-v">{ec_val}</div></div>
             <div class="vz-strip-item"><div class="vz-strip-k">Разброс сроков</div><div class="vz-strip-v">{spread}</div></div>
-            <div class="vz-strip-item"><div class="vz-strip-k">Кейсов за {period_days} дн.</div><div class="vz-strip-v">{_plural_cases(total_cases)} · 12.12</div></div>
+            <div class="vz-strip-item"><div class="vz-strip-k">Кейсов за {period_days} дн.</div><div class="vz-strip-v">{_plural_cases(total_cases)}</div></div>
         </div>
         """
     )
@@ -786,7 +787,8 @@ def render_dashboard(service: VisaAnalyticsService, city: str, period_days: int)
         st.markdown(render_refusal_panel(stats), unsafe_allow_html=True)
 
     st.markdown(render_city_matrix(service, period_days), unsafe_allow_html=True)
-    st.markdown(render_slots_widget(), unsafe_allow_html=True)
+    if os.getenv("VISA_MODE") != "rag":
+        st.markdown(render_slots_widget(), unsafe_allow_html=True)
 
 
 def render_country_page(service: VisaAnalyticsService, city: str) -> None:
@@ -1074,7 +1076,13 @@ def main() -> None:
         nav = "Дашборд"
     st.markdown('<div style="border-bottom:1px solid var(--divider);margin:8px 0 18px 0"></div>', unsafe_allow_html=True)
 
-    service = get_service()
+    try:
+        service = get_service()
+    except (OSError, ValueError):
+        st.error("Проверьте API-ключ и индекс RAG. Инструкции по запуску есть в README.")
+        return
+    if os.getenv("VISA_MODE") != "rag":
+        st.caption("Демо-режим. Статистика по чатам и ответы демонстрационные.")
     if nav == "Дашборд":
         render_dashboard(service, city=city, period_days=period_days)
     elif nav == "Требования и кейсы":
