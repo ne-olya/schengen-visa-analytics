@@ -53,6 +53,23 @@
 
 Дорожная карта и критерии взяты из презентации 8 «LLM-системы в продакшне и деплой», слайды 45–53. Также использованы темы AI Workflows, тестирования и оценки LLM-систем.
 
+## Демо по Франции с локальной моделью
+
+На Apple Silicon демо открывается в приложении `demo/build/Vizavi.app`. Чат использует Qwen 2.5 1.5B Instruct и проверенные фрагменты France-Visas. Статистика взята из обезличенного французского среза. После загрузки весов демо работает офлайн.
+
+Для сборки на другом Mac скачайте [веса Qwen Q4_K_M](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/blob/main/qwen2.5-1.5b-instruct-q4_k_m.gguf) и [llama.cpp для macOS arm64](https://github.com/ggml-org/llama.cpp/releases/tag/b13359). Положите файл весов в `demo/runtime/`, а `llama-completion`, `llama-embedding` и библиотеки из той же папки архива — в `demo/runtime/llama/`. Если в релизе нет `llama-embedding`, соберите эту цель llama.cpp с `LLAMA_BUILD_EXAMPLES=ON`. На Mac с Xcode Command Line Tools из корня проекта выполните
+
+```bash
+python3 demo/france.py --index
+python3 demo/france.py --index-cases
+sh demo/build-macos.sh
+open demo/build/Vizavi.app
+```
+
+Приложение использует соседние папки `demo/runtime` и `demo/build`. Веса, бинарники и индексы собираются локально. В HTML встроены 55 обезличенных карточек и 4 справки команды, ещё 9 справок находятся в `demo/france.py`. При изменении справок повторите сборку индекса. Для поиска используются BM25 и косинусная близость усреднённых векторов Qwen. Генератор получает одну справку. Сроки и примеры из карточек выводятся программно.
+
+Для повторения проверки по Франции нужны Python 3.11+ и Node.js. Запустите `python3 demo/evaluate.py > /tmp/vizavi-eval.jsonl` после сборки. Каждый результат включает идентификатор вопроса, маршрут и ответ. Для оценки на архиве используйте сборку без дополнительных импортов.
+
 ## Запуск MVP
 
 Из корня репозитория, Python 3.11+. Демо запускается без API и базы данных.

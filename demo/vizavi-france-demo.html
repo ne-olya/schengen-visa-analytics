@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Визави · Франция</title>
+<style>
+:root { color-scheme:light; --ink:#142921; --muted:#4e665c; --green:#245344; --paper:#f5f5ec; --line:#d6ded1; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.6 system-ui,sans-serif; }
+main { width:min(1080px,calc(100% - 44px)); margin:auto; padding:24px 0 52px; }
+header { display:flex; justify-content:space-between; align-items:center; gap:16px; border-bottom:1px solid var(--line); padding-bottom:16px; }
+header strong { font-family:Georgia,serif; font-size:1.55rem; }
+header span, .note { color:var(--muted); font-size:.9rem; }
+.hero { margin:26px 0; padding:34px; border-radius:20px; background:#e2ecdf; }
+h1,h2 { font-family:Georgia,serif; line-height:1.15; margin:0 0 12px; }
+h1 { font-size:clamp(2.4rem,6vw,4.2rem); letter-spacing:-.045em; }
+h2 { font-size:1.75rem; }
+.hero p { margin:0; max-width:56ch; color:#335244; }
+.panel { background:#fffefa; border:1px solid var(--line); border-radius:16px; margin-top:18px; padding:24px; }
+.panel-head { display:flex; justify-content:space-between; gap:20px; align-items:start; }
+.panel-head p, #summary { margin:0; }
+label { white-space:nowrap; font-size:.9rem; }
+select { border:1px solid var(--line); padding:7px; color:var(--ink); background:#fff; font:inherit; border-radius:6px; }
+.metrics { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:16px 0; }
+.metric { border-top:2px solid #769a80; padding:10px 4px; }
+.metric span { display:block; font-size:.9rem; }
+.metric strong { font-variant-numeric:tabular-nums; font-size:2rem; }
+.question-list { display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 18px; }
+button { border:1px solid var(--green); color:var(--green); background:transparent; font:inherit; border-radius:7px; padding:7px 12px; cursor:pointer; }
+button[aria-pressed=true] { background:var(--green); color:#fff; }
+button:focus-visible,select:focus-visible,a:focus-visible { outline:3px solid #b47430; outline-offset:3px; }
+.messages { display:grid; gap:10px; max-height:360px; overflow:auto; padding:2px; margin:16px 0; }
+.message { background:#e9f1e7; border-radius:12px; padding:11px 14px; white-space:pre-wrap; overflow-wrap:anywhere; }
+.message.user { background:#edf0f5; margin-left:12%; }
+.message p { margin:0; }
+.message a { display:inline-block; margin-top:5px; }
+form { display:flex; gap:8px; }
+input { flex:1; min-width:0; border:1px solid var(--line); padding:9px 12px; border-radius:7px; color:var(--ink); font:inherit; }
+input:focus-visible { outline:3px solid #b47430; outline-offset:2px; }
+button:disabled { opacity:.5; cursor:default; }
+#send { background:var(--green); color:#fff; }
+.answer { border-left:3px solid #769a80; padding:0 16px; }
+.answer h3 { font-size:1.05rem; margin:0; }
+.answer p { margin:6px 0 10px; max-width:78ch; }
+a { color:var(--green); text-underline-offset:3px; }
+@media(max-width:600px) {
+ main { width:calc(100% - 24px); }
+ .hero,.panel { padding:18px; }
+ .panel-head { display:block; }
+ label { display:block; margin-top:12px; white-space:normal; }
+ .metric strong { font-size:1.45rem; }
+}
+</style>
+</head>
+<body>
+<main>
+<header><strong>Визави</strong><span id="model-status" role="status">Подключаю локальную модель…</span></header>
+<section class="hero">
+<h1>Франция</h1>
+<p>Правила подачи на шенгенскую визу из России и статистика по обезличенным кейсам заявителей.</p>
+</section>
+<section class="panel" id="case-panel" aria-labelledby="case-title">
+<div class="panel-head"><div><h2 id="case-title">Кейсы из Telegram</h2><p class="note" id="feed-status">Архив 12.11–12.12.2026</p></div>
+<label>Город подачи <select id="city"></select></label></div>
+<div class="metrics" aria-live="polite">
+<div class="metric"><span>Кейсов</span><strong id="cases"></strong></div>
+<div class="metric"><span>Одобрено / отказано</span><strong id="decisions"></strong></div>
+<div class="metric"><span>Медианный срок</span><strong id="median"></strong></div>
+</div>
+<p class="note" id="summary"></p>
+<button id="import-file">Импортировать result.json</button>
+<span id="import-note" role="status" class="note">Из чата @visa_france_chat · нужны даты подачи и решения или готовности паспорта в одном сообщении.</span>
+<details><summary>Обезличенные истории заявителей</summary><ul id="case-list"></ul></details>
+</section>
+<section class="panel" aria-labelledby="chat-title">
+<h2 id="chat-title">Спроси Визави</h2>
+<p class="note">Поиск по материалам France-Visas и карточкам Telegram · BM25 и векторы Qwen. Сроки по чатам рассчитываются отдельно.</p>
+<div class="question-list" id="suggestions"></div>
+<div class="messages" id="messages" role="log" aria-live="polite"></div>
+<form id="ask-form">
+<input id="prompt" aria-label="Вопрос о визе во Францию" placeholder="Например, сколько стоит подача через VFS?" required maxlength="500" autocomplete="off">
+<button id="send" type="submit" disabled>Спросить</button>
+</form>
+</section>
+<section class="panel" aria-labelledby="faq-title">
+<h2 id="faq-title">Официальные правила</h2>
+<p class="note">Эталоны команды, проверенные 16 декабря 2026 года</p>
+<div class="question-list" id="questions"></div>
+<div class="answer" aria-live="polite">
+<h3 id="question"></h3><p id="answer"></p><a id="source" target="_blank" rel="noopener noreferrer">Источник · France-Visas ↗</a>
+</div>
+</section>
+</main>
+<script type="application/json" id="demo-data">{"stats": {"Все города": {"cases": 55, "approved": 39, "refused": 2, "dated": 23, "median": 14}, "Москва": {"cases": 16, "approved": 15, "refused": 0, "dated": 14, "median": 13.0}, "Санкт-Петербург": {"cases": 5, "approved": 4, "refused": 0, "dated": 2, "median": 14.0}, "Регионы": {"cases": 9, "approved": 5, "refused": 1, "dated": 3, "median": 19}, "Не указан": {"cases": 25, "approved": 15, "refused": 1, "dated": 4, "median": 15.0}}, "questions": [{"label": "Небиометрический паспорт", "question": "Можно ли податься на визу во Францию по небиометрическому 5-летнему паспорту РФ?", "answer": "Нет. С 14 апреля 2025 года Франция не признаёт небиометрические российские паспорта; исключение — дети младше 15 лет. Для взрослого заявителя такой паспорт не подходит.", "source": "https://france-visas.gouv.fr/ru/russie"}, {"label": "Сервисный сбор", "question": "Сколько составляет сервисный сбор визового центра VFS Global для Франции в России?", "answer": "Сервисный сбор VFS Global за одно визовое досье — 36 евро, оплачивается в рублях в визовом центре. Он не включает визовый (консульский) сбор; дополнительные услуги оплачиваются отдельно.", "source": "https://france-visas.gouv.fr/ru/russie"}, {"label": "Документы для подачи", "question": "Какие базовые документы и анкета нужны для подачи на визу во Францию?", "answer": "Оригинал и копия загранпаспорта (выдан менее 10 лет назад, минимум две чистые страницы; обычное правило — действителен ещё не менее трёх месяцев после планируемого выезда из Шенгена), две недавние фотографии стандарта ICAO, документы по цели поездки (оригиналы и копии); при подаче — анкета CERFA и квитанция. Перечень по конкретному делу определяется отдельно.", "source": "https://www.france-visas.gouv.fr/en/web/france-visas/la-demarche"}, {"label": "Правило 90/180", "question": "Сколько дней можно находиться во Франции по краткосрочной шенгенской визе?", "answer": "До 90 дней в любом скользящем 180-дневном периоде на территории Шенгенской зоны. Даты действия визы и обозначенная в ней разрешённая продолжительность пребывания могут устанавливать меньший предел.", "source": "https://france-visas.gouv.fr/en/visa-de-court-sejour"}], "cards": [{"case_id": 2, "destination_country": "France", "filing_city": null, "status": "closed", "outcome": "approved", "last_reported_at": "2026-11-12T17:36:54+00:00", "events": [{"type": "submitted", "date": "2026-10-26", "reported_at": "2026-11-12T17:36:54+00:00"}, {"type": "approved", "date": "2026-11-11", "reported_at": "2026-11-12T17:36:54+00:00"}, {"type": "passport_ready", "date": "2026-11-12", "reported_at": "2026-11-12T17:36:54+00:00"}]}, {"case_id": 7, "destination_country": "France", "filing_city": "Москва", "status": "closed", "outcome": "approved", "last_reported_at": "2026-11-16T13:09:29+00:00", "events": [{"type": "submitted", "date": "2026-11-02", "reported_at": "2026-11-16T13:04:38+00:00"}, {"type": "booked", "date": null, "reported_at": "2026-11-16T13:04:38+00:00"}, {"type": "approved", "date": null, "reported_at": "2026-11-16T13:04:38+00:00"}, {"type": "passport_ready", "date": "2026-11-16", "reported_at": "2026-11-16T13:09:29+00:00"}]}, {"case_id": 15, "destination_country": "France", "filing_city": "Санкт-Петербург", "status": "closed", "outcome": "approved", "last_reported_at": "2026-12-11T10:03:54+00:00", "events": [{"type": "search_started", "date": null, "reported_at": "2026-11-16T14:20:36+00:00"}, {"type": "approved", "date": "2026-12-11", "reported_at": "2026-12-11T10:03:54+00:00"}]}, {"case_id": 17, "destination_country": "France", "filing_city": "Москва", "status": "closed", "outcome": "approved", "last_reported_at": "2026-12-09T07:53:21+00:00", "events": [{"type": "submitted", "date": "2025-10-28", "reported_at": "2026-11-13T10:39:22+00:00"}, {"type": "approved", "date": "2025-11-11", "reported_at": "2026-11-13T10:39:22+00:00"}, {"type": "passport_received", "date": "2026-11-13", "reported_at": "2026-11-13T10:39:22+00:00"}, {"type": "approved", "date": null, "reported_at": "2026-12-09T07:53:21+00:00"}]}, {"case_id": 18, "destination_country": "France", "filing_city": "Регионы", "status": "in_progress", "outcome": null, "last_reported_at": "2026-11-15T16:31:06+00:00", "events": [{"type": "submitted", "date": null, "reported_at": "2026-11-15T16:31:06+00:00"}]}, {"case_id": 22, "destination_country": "France", "filing_city": null, "status": "closed", "outcome": "approved", "last_reported_at": "2026-11-16T11:07:39+00:00", "events": [{"type": "approved", "date": null, "reported_at": "2026-11-16T11:07:39+00:00"}]}, {"case_id": 24, "destination_country": "France", "filing_city": "Санкт-Петербург", "status": "closed", "outcome": "approved", "last_reported_at": "2026-11-16T16:14:54+00:00", "events": [{"type": "submitted", "date": "2025-09-25", "reported_at": "2026-11-16T16:14:54+00:00"}, {"type": "approved", "date": null, "reported_at": "2026-11-16T16:14:54+00:00"}, {"type": "passport_ready", "date": null, "reported_at": "2026-11-16T16:14:54+00:00"}, {"type": "passport_received", "date": "2026-11-16", "reported_at": "2026-11-16T16:14:54+00:00"}]}, {"case_id": 43, "destination_country": "France", "filing_city": null, "status": "in_progress", "outcome": null, "last_reported_at": "2026-11-16T13:17:59+00:00", "events": [{"type": "booked", "date": "2026-11-16", "reported_at": "2026-11-16T13:17:59+00:00"}]}, {"case_id": 45, "destination_country": "France", "filing_city": "Москва", "status": "closed", "outcome": "approved", "last_reported_at": "2026-11-20T16:54:59+00:00", "events": [{"type": "submitted", "date": "2026-11-06", "reported_at": "2026-11-19T11:33:43+00:00"}, {"type": "submitted", "date": "2026-11-06", "reported_at": "2026-11-20T16:54:59+00:00"}, {"type": "approved", "date": "2026-11-19", "reported_at": "2026-11-19T11:33:43+00:00"}, {"type": "approved", "date": null, "reported_at": "2026-11-20T16:54:59+00:00"}, {"type": "passport_ready", "date": null, "reported_at": "2026-11-20T16:54:59+00:00"}, {"type": "passport_received", "date": "2026-11-20", "reported_at": "2026-11-20T16:54:59+00:00"}]}, {"case_id": 46, "destination_country": "France", "filing_city": "Москва", "status": "closed", "outcome": "approved", "last_reported_at": "2026-11-19T13:29:15+00:00", "events": [{"type": "submitted", "date": "2025-11-05", "reported_at": "2026-11-19T13:29:15+00:00"}, {"type": "approved", "date": "2025-11-18", "reported_at": "2026-11-19T13:29:15+00:00"}, {"type": "passport_ready", "date": "2025-11-18", "reported_at": "2026-11-19T13:29:15+00:00"}, {"type": "passport_received", "date": "2025-11-19", "reported_at": "2026-11-19T13:29:15+00:00"}]}, {"case_id": 49, "destination_country": "France", "filing_city": null, "status": "closed", "outcome": "approved", "last_reported_at": "2026-11-19T14:12:27+00:00", "events": [{"type": "approved", "date": null, "reported_at": "2026-11-19T14:12:27+00:00"}]}, {"case_id": 50, "destination_country": "France", "filing_city": "Регионы", "status": "closed", "outcome": "approved", "last_reported_at": "2026-11-19T15:58:43+00:00", "events": [{"type": "submitted", "date": "2026-11-02", "reported_at": "2026-11-19T15:58:43+00:00"}, {"type": "approved", "date": null, "reported_at": "2026-11-19T15:58:43+00:00"}, {"type": "passport_received", "date": "2026-11-19", "reported_at": "2026-11-19T15:58:43+00:00"}]}, {"case_id": 52, "destination_country": "France", "filing_city": "Москва", "status": "closed", "outcome": "approved", "last_reported_at": "2026-11-19T09:20:43+00:00", "events": [{"type": "submitted", "date": "2026-10-30", "reported_at": "2026-11-19T09:20:43+00:00"}, {"type": "passport_ready", "date": "2026-11-17", "reported_at": "2026-11-19T09:20:43+00:00"}, {"type": "approved", "date": null, "reported_at": "2026-11-19T09:20:43+00:00"}]}, {"case_id": 53, "destination_country": "France", "filing_city": "Москва", "status": "closed", "outcome": "approved", "last_reported_at": "2026-11-23T13:14:17+00:00", "events": [{"type": "submitted", "date": "2026-11-09", "reported_at": "2026-11-20T12:32:15+00:00"}, {"type": "submitted", "date": "2026-11-09", "reported_at": "2026-11-23T13:14:17+00:00"}, {"type": "passport_ready", "date": "2026-11-20", "reported_at": "2026-11-23T13:14:17+00:00"}, {"type": "approved", "date": null, "reported_at": "2026-11-23T13:14:17+00:00"}]}, {"case_id": 54, "destination_country": "France", "filing_city": "Регионы", "status": "in_progress", "outcome": null, "last_reported_at": "2026-11-21T20:08:03+00:00", "events": [{"type": "submitted", "date": null, "reported_at": "2026-11-21T20:08:03+00:00"}]}, {"case_id": 55, "destination_country": "France", "filing_city": null, "status": "in_progress", "outcome": null, "last_reported_at": "2026-11-19T15:44:58+00:00", "events": [{"type": "submitted", "date": "2025-11-05", "reported_at": "2026-11-19T15:44:58+00:00"}]}, {"case_id": 56, "destination_country": "France", "filing_city": "Регионы", "status": "closed", "outcome": "approved", "last_reported_at": "2026-11-19T16:02:55+00:00", "events": [{"type": "submitted", "date": "2026-11-02", "reported_at": "2026-11-19T16:02:55+00:00"}, {"type": "approved", "date": null, "reported_at": "2026-11-19T16:02:55+00:00"}, {"type": "passport_received", "date": "2026-11-19", "reported_at": "2026-11-19T16:02:55+00:00"}]}, {"case_id": 57, "destination_country": "France", "filing_city": null, "status": "closed", "outcome": "approved", "last_reported_at": "2026-12-02T23:15:31+00:00", "events": [{"type": "booked", "date": null, "reported_at": "2026-11-21T06:29:42+00:00"}, {"type": "booked", "date": null, "reported_at": "2026-11-21T06:46:38+00:00"}, {"type": "approved", "date": null, "reported_at": "2026-12-02T23:15:31+00:00"}]}, {"case_id": 59, "destination_country": "France", "filing_city": null, "status": "closed", "outcome": "approved", "last_reported_at": "2026-11-21T13:36:21+00:00", "events": [{"type": "approved", "date": null, "reported_at": "2026-11-21T13:36:21+00:00"}]}, {"case_id": 65, "destination_country": "France", "filing_city": "Санкт-Петербург", "status": "closed", "outcome": "approved", "last_reported_at": "2026-11-22T15:54:19+00:00", "events": [{"type": "submitted", "date": "2026-11-06", "reported_at": "2026-11-22T15:12:46+00:00"}, {"type": "approved", "date": null, "reported_at": "2026-11-22T15:12:46+00:00"}, {"type": "passport_ready", "date": "2026-11-22", "reported_at": "2026-11-22T15:12:46+00:00"}, {"type": "approved", "date": "2026-11-22", "reported_at": "2026-11-22T15:54:19+00:00"}]}, {"case_id": 67, "destination_country": "France", "filing_city": null, "status": "closed", "outcome": "approved", "last_reported_at": "2026-11-20T14:18:49+00:00", "events": [{"type": "submitted", "date": "2026-11-05", "reported_at": "2026-11-19T15:49:06+00:00"}, {"type": "passport_ready", "date": "2026-11-18", "reported_at": "2026-11-19T15:49:06+00:00"}, {"type": "approved", "date": null, "reported_at": "2026-11-20T14:18:49+00:00"}]}, {"case_id": 68, "destination_country": "France", "filing_city": null, "status": "closed", "outcome": "approved", "last_reported_at": "2026-11-22T14:14:20+00:00", "events": [{"type": "submitted", "date": null, "reported_at": "2026-11-22T14:14:20+00:00"}, {"type": "approved", "date": null, "reported_at": "2026-11-22T14:14:20+00:00"}]}, {"case_id": 77, "destination_country": "France", "filing_city": null, "status": "in_progress", "outcome": null, "last_reported_at": "2026-11-23T19:35:27+00:00", "events": [{"type": "submitted", "date": "2026-11-24", "reported_at": "2026-11-23T19:35:27+00:00"}]}, {"case_id": 82, "destination_country": "France", "filing_city": "Регионы", "status": "closed", "outcome": "approved", "last_reported_at": "2026-11-24T19:43:06+00:00", "events": [{"type": "submitted", "date": "2026-10-27", "reported_at": "2026-11-24T18:45:23+00:00"}, {"type": "approved", "date": "2026-11-19", "reported_at": "2026-11-24T18:45:23+00:00"}, {"type": "passport_received", "date": "2026-11-24", "reported_at": "2026-11-24T18:45:23+00:00"}, {"type": "passport_ready", "date": null, "reported_at": "2026-11-24T18:49:55+00:00"}, {"type": "booked", "date": null, "reported_at": "2026-11-24T19:43:06+00:00"}]}, {"case_id": 94, "destination_country": "France", "filing_city": "Москва", "status": "closed", "outcome": "approved", "last_reported_at": "2026-11-23T14:24:53+00:00", "events": [{"type": "submitted", "date": "2026-11-06", "reported_at": "2026-11-23T14:24:53+00:00"}, {"type": "approved", "date": null, "reported_at": "2026-11-23T14:24:53+00:00"}, {"type": "passport_received", "date": "2026-11-23", "reported_at": "2026-11-23T14:24:53+00:00"}]}, {"case_id": 97, "destination_country": "France", "filing_city": "Регионы", "status": "closed", "outcome": "approved", "last_reported_at": "2026-11-26T16:13:51+00:00", "events": [{"type": "submitted", "date": "2026-11-06", "reported_at": "2026-11-26T16:13:51+00:00"}, {"type": "approved", "date": "2026-11-25", "reported_at": "2026-11-26T16:13:51+00:00"}, {"type": "booked", "date": null, "reported_at": "2026-11-26T16:13:51+00:00"}]}, {"case_id": 100, "destination_country": "France", "filing_city": "Москва", "status": "closed", "outcome": "approved", "last_reported_at": "2026-12-01T13:00:58+00:00", "events": [{"type": "submitted", "date": "2026-11-16", "reported_at": "2026-11-27T11:02:11+00:00"}, {"type": "approved", "date": "2026-11-27", "reported_at": "2026-11-27T11:02:11+00:00"}, {"type": "passport_received", "date": "2026-12-01", "reported_at": "2026-12-01T12:38:50+00:00"}, {"type": "passport_received", "date": "2026-12-01", "reported_at": "2026-12-01T13:00:58+00:00"}]}, {"case_id": 102, "destination_country": "France", "filing_city": "Москва", "status": "open", "outcome": null, "last_reported_at": "2026-11-22T16:11:31+00:00", "events": [{"type": "search_started", "date": null, "reported_at": "2026-11-22T16:11:31+00:00"}]}, {"case_id": 103, "destination_country": "France", "filing_city": "Регионы", "status": "in_progress", "outcome": null, "last_reported_at": "2026-11-28T12:20:11+00:00", "events": [{"type": "passport_ready", "date": "2026-11-26", "reported_at": "2026-11-28T12:20:11+00:00"}]}, {"case_id": 123, "destination_country": "France", "filing_city": "Москва", "status": "closed", "outcome": "approved", "last_reported_at": "2026-11-17T13:40:31+00:00", "events": [{"type": "submitted", "date": "2026-10-30", "reported_at": "2026-11-17T13:40:31+00:00"}, {"type": "passport_ready", "date": "2026-11-13", "reported_at": "2026-11-17T13:40:31+00:00"}, {"type": "approved", "date": null, "reported_at": "2026-11-17T13:40:31+00:00"}, {"type": "passport_received", "date": "2026-11-17", "reported_at": "2026-11-17T13:40:31+00:00"}]}, {"case_id": 125, "destination_country": "France", "filing_city": "Санкт-Петербург", "status": "in_progress", "outcome": null, "last_reported_at": "2026-12-02T19:14:40+00:00", "events": [{"type": "booked", "date": null, "reported_at": "2026-12-02T19:14:40+00:00"}]}, {"case_id": 127, "destination_country": "France", "filing_city": null, "status": "closed", "outcome": "refused", "last_reported_at": "2026-12-03T10:17:36+00:00", "events": [{"type": "refused", "date": "2026-12-03", "reported_at": "2026-12-03T10:17:36+00:00"}]}, {"case_id": 130, "destination_country": "France", "filing_city": null, "status": "closed", "outcome": "approved", "last_reported_at": "2026-12-02T19:56:38+00:00", "events": [{"type": "approved", "date": null, "reported_at": "2026-12-02T19:56:38+00:00"}, {"type": "passport_received", "date": null, "reported_at": "2026-12-02T19:56:38+00:00"}]}, {"case_id": 131, "destination_country": "France", "filing_city": "Регионы", "status": "closed", "outcome": "refused", "last_reported_at": "2026-12-02T10:35:05+00:00", "events": [{"type": "submitted", "date": null, "reported_at": "2026-12-02T10:35:05+00:00"}, {"type": "refused", "date": null, "reported_at": "2026-12-02T10:35:05+00:00"}]}, {"case_id": 132, "destination_country": "France", "filing_city": "Москва", "status": "closed", "outcome": "approved", "last_reported_at": "2026-11-23T18:04:13+00:00", "events": [{"type": "search_started", "date": "2026-09-01", "reported_at": "2026-11-23T17:35:20+00:00"}, {"type": "submitted", "date": "2026-11-06", "reported_at": "2026-11-23T17:35:20+00:00"}, {"type": "approved", "date": "2026-11-19", "reported_at": "2026-11-23T17:35:20+00:00"}, {"type": "passport_received", "date": "2026-11-23", "reported_at": "2026-11-23T17:35:20+00:00"}, {"type": "passport_received", "date": "2026-11-23", "reported_at": "2026-11-23T18:04:13+00:00"}]}, {"case_id": 136, "destination_country": "France", "filing_city": "Санкт-Петербург", "status": "closed", "outcome": "approved", "last_reported_at": "2026-12-02T09:44:29+00:00", "events": [{"type": "booked", "date": "2026-11-18", "reported_at": "2026-12-02T09:16:38+00:00"}, {"type": "submitted", "date": "2026-11-20", "reported_at": "2026-12-02T09:16:38+00:00"}, {"type": "search_started", "date": null, "reported_at": "2026-12-02T09:16:38+00:00"}, {"type": "approved", "date": "2026-12-02", "reported_at": "2026-12-02T09:16:38+00:00"}, {"type": "passport_ready", "date": null, "reported_at": "2026-12-02T09:44:29+00:00"}]}, {"case_id": 138, "destination_country": "France", "filing_city": null, "status": "in_progress", "outcome": null, "last_reported_at": "2026-12-01T16:37:43+00:00", "events": [{"type": "booked", "date": "2026-12-01", "reported_at": "2026-12-01T16:37:43+00:00"}]}, {"case_id": 140, "destination_country": "France", "filing_city": null, "status": "in_progress", "outcome": null, "last_reported_at": "2026-12-03T23:00:51+00:00", "events": [{"type": "booked", "date": null, "reported_at": "2026-12-03T23:00:51+00:00"}]}, {"case_id": 142, "destination_country": "France", "filing_city": null, "status": "closed", "outcome": "approved", "last_reported_at": "2026-12-04T22:36:37+00:00", "events": [{"type": "approved", "date": "2026-10-10", "reported_at": "2026-12-04T22:36:37+00:00"}]}, {"case_id": 145, "destination_country": "France", "filing_city": "Москва", "status": "closed", "outcome": "approved", "last_reported_at": "2026-12-04T09:14:28+00:00", "events": [{"type": "submitted", "date": "2026-11-20", "reported_at": "2026-12-04T09:14:28+00:00"}, {"type": "approved", "date": "2026-11-23", "reported_at": "2026-12-04T09:14:28+00:00"}, {"type": "search_started", "date": null, "reported_at": "2026-12-04T09:14:28+00:00"}, {"type": "passport_ready", "date": null, "reported_at": "2026-12-04T09:14:28+00:00"}, {"type": "passport_received", "date": "2026-12-04", "reported_at": "2026-12-04T09:14:28+00:00"}]}, {"case_id": 147, "destination_country": "France", "filing_city": null, "status": "in_progress", "outcome": null, "last_reported_at": "2026-12-03T12:27:36+00:00", "events": [{"type": "submitted", "date": null, "reported_at": "2026-12-03T12:27:36+00:00"}]}, {"case_id": 153, "destination_country": "France", "filing_city": null, "status": "closed", "outcome": "approved", "last_reported_at": "2026-12-11T23:24:30+00:00", "events": [{"type": "submitted", "date": "2025-12-29", "reported_at": "2026-12-05T17:15:13+00:00"}, {"type": "submitted", "date": "2025-12-29", "reported_at": "2026-12-05T17:20:15+00:00"}, {"type": "approved", "date": "2026-02-08", "reported_at": "2026-12-05T17:15:13+00:00"}, {"type": "passport_ready", "date": "2026-02-08", "reported_at": "2026-12-05T17:20:15+00:00"}, {"type": "passport_received", "date": null, "reported_at": "2026-12-05T17:15:13+00:00"}, {"type": "approved", "date": null, "reported_at": "2026-12-11T23:24:30+00:00"}]}, {"case_id": 154, "destination_country": "France", "filing_city": "Москва", "status": "closed", "outcome": "approved", "last_reported_at": "2026-12-08T11:14:22+00:00", "events": [{"type": "passport_received", "date": "2026-11-23", "reported_at": "2026-12-04T14:04:45+00:00"}, {"type": "submitted", "date": "2026-11-23", "reported_at": "2026-12-08T11:14:22+00:00"}, {"type": "approved", "date": "2026-12-04", "reported_at": "2026-12-08T11:14:22+00:00"}, {"type": "passport_received", "date": "2026-12-08", "reported_at": "2026-12-08T11:14:22+00:00"}]}, {"case_id": 161, "destination_country": "France", "filing_city": "Москва", "status": "closed", "outcome": "approved", "last_reported_at": "2026-12-08T07:53:28+00:00", "events": [{"type": "submitted", "date": "2026-11-20", "reported_at": "2026-12-08T07:53:28+00:00"}, {"type": "passport_ready", "date": "2026-12-04", "reported_at": "2026-12-08T07:53:28+00:00"}, {"type": "passport_received", "date": "2026-12-07", "reported_at": "2026-12-08T07:53:28+00:00"}, {"type": "approved", "date": null, "reported_at": "2026-12-08T07:53:28+00:00"}]}, {"case_id": 163, "destination_country": "France", "filing_city": null, "status": "in_progress", "outcome": null, "last_reported_at": "2026-12-08T12:10:06+00:00", "events": [{"type": "booked", "date": null, "reported_at": "2026-12-08T12:10:06+00:00"}]}, {"case_id": 172, "destination_country": "France", "filing_city": null, "status": "closed", "outcome": "approved", "last_reported_at": "2026-12-09T18:14:04+00:00", "events": [{"type": "submitted", "date": "2026-11-24", "reported_at": "2026-12-09T18:14:04+00:00"}, {"type": "passport_ready", "date": "2026-12-08", "reported_at": "2026-12-09T18:14:04+00:00"}, {"type": "approved", "date": null, "reported_at": "2026-12-09T18:14:04+00:00"}]}, {"case_id": 173, "destination_country": "France", "filing_city": null, "status": "closed", "outcome": "approved", "last_reported_at": "2026-12-09T07:39:51+00:00", "events": [{"type": "submitted", "date": null, "reported_at": "2026-12-09T07:39:51+00:00"}, {"type": "approved", "date": null, "reported_at": "2026-12-09T07:39:51+00:00"}]}, {"case_id": 177, "destination_country": "France", "filing_city": null, "status": "in_progress", "outcome": null, "last_reported_at": "2026-12-08T12:21:38+00:00", "events": [{"type": "booked", "date": null, "reported_at": "2026-12-08T12:21:38+00:00"}]}, {"case_id": 178, "destination_country": "France", "filing_city": null, "status": "closed", "outcome": "approved", "last_reported_at": "2026-12-10T18:57:45+00:00", "events": [{"type": "submitted", "date": "2025-11-24", "reported_at": "2026-12-10T18:57:45+00:00"}, {"type": "approved", "date": null, "reported_at": "2026-12-10T18:57:45+00:00"}]}, {"case_id": 181, "destination_country": "France", "filing_city": "Москва", "status": "closed", "outcome": "approved", "last_reported_at": "2026-12-11T09:39:58+00:00", "events": [{"type": "submitted", "date": "2025-11-26", "reported_at": "2026-12-11T09:39:58+00:00"}, {"type": "approved", "date": "2025-12-10", "reported_at": "2026-12-11T09:39:58+00:00"}, {"type": "passport_ready", "date": "2025-12-10", "reported_at": "2026-12-11T09:39:58+00:00"}, {"type": "passport_received", "date": "2025-12-11", "reported_at": "2026-12-11T09:39:58+00:00"}]}, {"case_id": 182, "destination_country": "France", "filing_city": "Москва", "status": "closed", "outcome": "approved", "last_reported_at": "2026-12-10T10:27:02+00:00", "events": [{"type": "submitted", "date": "2025-11-25", "reported_at": "2026-12-10T10:27:02+00:00"}, {"type": "approved", "date": "2025-12-08", "reported_at": "2026-12-10T10:27:02+00:00"}, {"type": "passport_received", "date": "2025-12-09", "reported_at": "2026-12-10T10:27:02+00:00"}]}, {"case_id": 187, "destination_country": "France", "filing_city": null, "status": "closed", "outcome": "approved", "last_reported_at": "2026-12-11T23:06:11+00:00", "events": [{"type": "approved", "date": null, "reported_at": "2026-12-11T23:06:11+00:00"}]}, {"case_id": 188, "destination_country": "France", "filing_city": "Регионы", "status": "closed", "outcome": "approved", "last_reported_at": "2026-12-11T12:32:54+00:00", "events": [{"type": "submitted", "date": "2026-11-16", "reported_at": "2026-12-11T12:32:54+00:00"}, {"type": "passport_ready", "date": "2026-12-02", "reported_at": "2026-12-11T12:32:54+00:00"}, {"type": "search_started", "date": null, "reported_at": "2026-12-11T12:32:54+00:00"}, {"type": "approved", "date": null, "reported_at": "2026-12-11T12:32:54+00:00"}]}, {"case_id": 193, "destination_country": "France", "filing_city": null, "status": "in_progress", "outcome": null, "last_reported_at": "2026-12-11T22:57:40+00:00", "events": [{"type": "booked", "date": null, "reported_at": "2026-12-11T22:57:40+00:00"}, {"type": "submitted", "date": null, "reported_at": "2026-12-11T22:57:40+00:00"}]}, {"case_id": 197, "destination_country": "France", "filing_city": null, "status": "closed", "outcome": "approved", "last_reported_at": "2026-12-11T11:11:34+00:00", "events": [{"type": "approved", "date": null, "reported_at": "2026-12-11T11:11:34+00:00"}]}]}</script>
+<script>
+const data = JSON.parse(document.getElementById("demo-data").textContent);
+const city = document.getElementById("city");
+const questions = document.getElementById("questions");
+const format = new Intl.NumberFormat("ru");
+const eventLabels = {submitted:"подача",approved:"одобрение",refused:"отказ",passport_ready:"паспорт готов",passport_received:"паспорт получен",booked:"запись",search_started:"начало поиска",withdrawn:"отзыв"};
+function cardsForCity(selected) {
+  return data.cards.filter(card => selected === "Все города" || (card.filing_city || "Не указан") === selected);
+}
+function describeCard(card) {
+  const events = card.events.filter(event => eventLabels[event.type]).map(event => [eventLabels[event.type], event.date].filter(Boolean).join(" "));
+  return "Кейс #" + card.case_id + " · " + (card.filing_city || "город не указан") + " · " + events.join("; ");
+}
+const archive = data.cards;
+function aggregate(cards) {
+  const days = [];
+  for (const card of cards) {
+    const start = card.events.find(e => e.type === "submitted" && e.date);
+    const end = card.events.find(e => ["approved", "refused", "passport_ready"].includes(e.type) && e.date);
+    if (start && end && end.date >= start.date) {
+      days.push((Date.parse(end.date) - Date.parse(start.date)) / 86400000);
+    }
+  }
+  days.sort((a,b) => a-b);
+  const mid = Math.floor(days.length/2);
+  return {
+    cases: cards.length,
+    approved: cards.filter(c => c.outcome === "approved").length,
+    refused: cards.filter(c => c.outcome === "refused").length,
+    dated: days.length,
+    median: days.length ? (days[mid] + days[Math.floor((days.length-1)/2)])/2 : null
+  };
+}
+window.updateFeed = function(feed) {
+  data.cards = [...feed.cards, ...archive];
+  for (const label of Object.keys(data.stats)) data.stats[label] = aggregate(cardsForCity(label));
+  document.getElementById("feed-status").textContent = "Обновлено " + new Date(feed.checked).toLocaleString("ru") +
+      " · архив и " + feed.cards.length + " новых сообщений с двумя датами с 13.12.2026. Возможны повторы заявителей.";
+  updateStats();
+};
+function updateStats() {
+  const stat = data.stats[city.value];
+  const list = document.getElementById("case-list");
+  list.replaceChildren();
+  for (const card of cardsForCity(city.value)) {
+    const row = document.createElement("li");
+    row.id = "case-" + card.case_id;
+    row.textContent = describeCard(card);
+    list.append(row);
+  }
+  document.getElementById("cases").textContent = stat.cases;
+  document.getElementById("decisions").textContent = stat.approved + " / " + stat.refused;
+  document.getElementById("median").textContent = stat.median === null ? "—" : format.format(stat.median) + " дн.";
+  document.getElementById("summary").textContent = stat.dated
+    ? "Медиана от подачи до решения или готовности паспорта по " + stat.dated + " кейсам с датами. Выборка из чатов."
+    : "В этом срезе нет кейсов с датами подачи и решения или готовности паспорта.";
+}
+function showQuestion(index) {
+  const item = data.questions[index];
+  document.getElementById("question").textContent = item.question;
+  document.getElementById("answer").textContent = item.answer;
+  document.getElementById("source").href = item.source;
+  Array.from(questions.children).forEach((button, i) => button.setAttribute("aria-pressed", i === index));
+}
+for (const label of Object.keys(data.stats)) city.add(new Option(label === "Не указан" ? "Не указан в кейсе" : label, label));
+city.addEventListener("change", updateStats);
+data.questions.forEach((item, index) => {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.textContent = item.label;
+  button.addEventListener("click", () => showQuestion(index));
+  questions.append(button);
+});
+updateStats();
+showQuestion(0);
+
+const messages = document.getElementById("messages");
+const promptInput = document.getElementById("prompt");
+const send = document.getElementById("send");
+const suggestions = document.getElementById("suggestions");
+const modelStatus = document.getElementById("model-status");
+document.getElementById("import-file").onclick = () => window.webkit.messageHandlers.importFeed.postMessage("select");
+const bridge = window.webkit?.messageHandlers?.model;
+let ready = false;
+let pending = null;
+
+function addMessage(text, user = false) {
+  const block = document.createElement("div");
+  block.className = user ? "message user" : "message";
+  const paragraph = document.createElement("p");
+  paragraph.textContent = text;
+  block.append(paragraph);
+  messages.append(block);
+  messages.scrollTop = messages.scrollHeight;
+  return block;
+}
+
+const scope = /итали|испани|германи|греци|британи|португали|великобритан|сша|канад/;
+const forecast = /слот|откро[юе]т[ся]* запись|когда (будет|появится) запись|мой шанс|шанс на визу|шанс одобр|мне одобр|одобрят ли|гаранти|дадут ли мне/;
+const examples = /кейс|истори|пример(?!н)|у кого|кто (?:получ|забрал|подал)|кому (?:дали|одобр|отказ)|покажи (?:отказ|одобр|заявител)|были ли случаи|опыт заявител/;
+const caseTopic = /случаи|telegram|телеграм|по чат|сколько (?:дней |времени )?жда|сколько (?:(?:примерно|обычно) )?(?:рассматри|дела|выда)|срок[а-я]* (?:рассмотр|получен|оформлен)|медиан|сколько (?:дней )?занима|одобрени|отказ/;
+
+function getContext(question) {
+  const query = question.toLowerCase().replaceAll("ё", "е");
+  if (scope.test(query)) return {missing: "Сейчас база демо покрывает Францию. По другим странам данных здесь нет."};
+  if (forecast.test(query)) return {missing: "Недостаточно данных для прогноза. Срез чатов не показывает время открытия новых слотов и не позволяет предсказать индивидуальное решение."};
+  if (/неявн.*отказ|молчани|без ответа|нет решения|не пришло решени/.test(query)) {
+    return {missing: "Сведений о последствиях отсутствия ответа консульства в базе нет."};
+  }
+  if (/заранее|за сколько.*(?:пода|отнес)|(?:месяц|недел).*уже можно|раньше всего|самый ранний/.test(query)) {
+    return {missing: "В базе нет подтверждения, за какой срок до поездки открывается подача."};
+  }
+  if (/привив|собак|питомц|животн/.test(query)) return {missing: "Условия провоза животных и вакцинации в базе отсутствуют."};
+  if (/шенгенск[а-я]* сбор|консульск[а-я]* сбор|визов[а-я]* сбор/.test(query) && !/сервисн/.test(query)) {
+    return {missing: "В проверенном наборе есть размер сервисного сбора VFS. По сумме консульского сбора данных в этой демоверсии нет."};
+  }
+
+  if (/обжал|апелляц/.test(query) || (/отказ/.test(query) && /причин|почему|что делать|как быть|повторн|оспор|после отказа|при отказе/.test(query))) {
+    return {missing: "В базе есть случаи отказов, но нет подтверждённых сведений о причинах, обжаловании и повторной подаче."};
+  }
+  if ((caseTopic.test(query) || examples.test(query)) && !/официал|по правилам|консульств/.test(query)) {
+    if (/за\s+(?:последн|недел|год|\d)|сегодн|вчера|в январ|в феврал|в март|в апрел/.test(query)) {
+      return {missing: "Разбивки по произвольным периодам пока нет. Период указан над статистикой."};
+    }
+    const selected = /петербург|спб|питер/.test(query) ? "Санкт-Петербург"
+      : /москв|мск/.test(query) ? "Москва"
+      : /регион/.test(query) ? "Регионы" : city.value;
+    const stat = data.stats[selected];
+    if (examples.test(query)) {
+      if (/билет|отел|страхов|приглаш|мультивиз|зарплат|работ|ребен|детьм|курьер|спонсор|первую визу/.test(query)) {
+        return {missing: "В карточках есть город, этапы, даты и исход. Для таких условий данных нет."};
+      }
+      const outcome = /отказ/.test(query) ? "refused" : /одобр|дали визу/.test(query) ? "approved" : "";
+      return {evidence: "__cases__", city: selected, outcome, sources: ["#case-panel"]};
+    }
+    const duration = stat.median === null
+      ? "Нет кейсов с обеими датами для расчёта медианы."
+      : "Медиана от подачи до решения или готовности паспорта: " + format.format(stat.median) + " дней по " + stat.dated + " кейсам с датами.";
+    return {
+      sources: ["#case-panel"],
+      directAnswer: "Город подачи: " + selected + ". Всего " + stat.cases + " кейсов, " + stat.approved + " одобрений, " + stat.refused + " отказов. " + duration + " Это выборка сообщений, а не официальная статистика и не прогноз.",
+    };
+  }
+  return {evidence: "__retrieve__", sources: []};
+}
+
+window.receiveSources = function (json) {
+  const rows = JSON.parse(json);
+  if (!rows?.length) {
+    window.showLocalAnswer(rows ? "В базе по Франции не нашлось подтверждения. Уточните вопрос." : "Ошибка локального поиска. Проверьте индекс.", true);
+    return;
+  }
+  if (rows[0].case_id !== undefined) {
+    pending.cases = rows.map(row => row.case_id);
+    const lines = rows.map(row => "Кейс #" + row.case_id + " · " + row.text);
+    window.showLocalAnswer("Примеры из Telegram · до 5 совпадений\n" + lines.join("\n"), false);
+    return;
+  }
+  pending.sources = rows.map(row => row.url);
+  pending.fragment = rows.map(row => row.text).join("\n");
+  pending.message.firstChild.textContent = "Qwen формулирует ответ по найденному источнику…";
+  bridge.postMessage({question: pending.question, evidence: pending.fragment});
+};
+
+function ask(text) {
+  const question = text.trim();
+  if (!question || !ready || pending) return;
+  addMessage(question, true);
+  promptInput.value = "";
+  const context = getContext(question);
+  if (context.missing) {
+    addMessage(context.missing);
+    return;
+  }
+  pending = {question, message: addMessage(context.city ? "Ищу истории заявителей…" : "Поиск по материалам France-Visas…"), sources: context.sources, cases: context.cases || []};
+  send.disabled = true;
+  if (context.directAnswer) {
+    window.showLocalAnswer(context.directAnswer, false);
+    return;
+  }
+  bridge.postMessage({question, evidence: context.evidence, city: context.city || "", outcome: context.outcome || ""});
+}
+
+window.setLocalModelStatus = function (isReady, label) {
+  ready = isReady;
+  modelStatus.textContent = label;
+  send.disabled = !ready || Boolean(pending);
+  for (const button of suggestions.children) button.disabled = !ready;
+};
+
+function needsSourceText(answer, fragment) {
+  const numbers = answer.match(/\d+/g) || [];
+  const allowed = fragment.match(/\d+/g) || [];
+  return numbers.some(value => !allowed.includes(value)) || (allowed.length > 0 && !numbers.length);
+}
+
+window.showLocalAnswer = function (answer, isError) {
+  if (!pending) return;
+  const {message, sources, cases, fragment} = pending;
+  pending = null;
+  message.remove();
+  if (fragment && (isError || needsSourceText(answer, fragment))) {
+    answer = fragment;
+    isError = false;
+  }
+  const response = addMessage(answer);
+  if (fragment && fragment !== answer) {
+    const details = document.createElement("details");
+    const title = document.createElement("summary");
+    title.textContent = "Основание ответа · пересказ France-Visas";
+    details.append(title, document.createTextNode(fragment));
+    response.append(details);
+  }
+  if (!isError) {
+    if (cases.length) {
+      const evidence = document.createElement("p");
+      evidence.textContent = "Найденные источники: " + cases.map(id => "кейс #" + id).join(", ");
+      response.append(evidence);
+    }
+    for (const source of sources) {
+      const link = document.createElement("a");
+      link.href = source;
+      link.textContent = source.startsWith("#") ? "Источник · французский срез кейсов" : "Источник · France-Visas ↗";
+      response.append(link);
+    }
+  }
+  messages.scrollTop = messages.scrollHeight;
+  send.disabled = !ready;
+};
+
+for (const question of ["Сколько стоит сервисный сбор VFS?", "Может ли муж подать за меня?", "Сколько ждали визу в Москве?", "Покажи кейсы отказов", "Когда откроются слоты?"]) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.textContent = question;
+  button.disabled = true;
+  button.addEventListener("click", () => ask(question));
+  suggestions.append(button);
+}
+
+document.getElementById("ask-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  ask(promptInput.value);
+});
+
+if (!bridge) {
+  window.setLocalModelStatus(false, "Для чата открой приложение «Визави»");
+}
+</script>
+</body>
+</html>
