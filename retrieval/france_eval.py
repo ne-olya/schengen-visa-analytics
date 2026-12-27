@@ -97,19 +97,20 @@ def evaluate(q, route, rows, ids):
         sent = [ids[r["text"]] for r in france.search(query, ranked=ranked)]
     elapsed = (perf_counter() - start) * 1000
     refused = "missing" in route or ("evidence" in route and not sent)
-    if route.get("evidence") and (route["evidence"] == "__cases__") != (
-        q["source_type"] == "telegram"
-    ):
-        raise ValueError(f"Unexpected route for {q['id']}")
+    # Different corpora can share numeric IDs. A wrong route cannot earn credit.
+    wrong_route = bool(route.get("evidence")) and (
+        (route["evidence"] == "__cases__") != (q["source_type"] == "telegram")
+    )
     return dict(
         **q,
         route=route,
         top5=ranking[:5],
         sent=sent,
+        wrong_route=wrong_route,
         refused=refused,
         candidates=len(ranking),
         ms=elapsed,
-        **metrics(q["expected"], ranking),
+        **metrics(q["expected"], [] if wrong_route else ranking),
     )
 
 
@@ -120,13 +121,15 @@ def summary(results):
         positive=len(pos),
         negative=len(neg),
         abstention=mean(r["refused"] for r in neg),
-        supported=mean(bool(set(r["sent"]) & set(r["expected"])) for r in pos),
+        supported=mean(
+            not r.get("wrong_route") and bool(set(r["sent"]) & set(r["expected"])) for r in pos
+        ),
         **{k: mean(r[k] for r in pos) for k in ("recall", "rr5", "rr", "hit", "precision", "ms")},
     )
 
 
-def run():
-    items = questions("france")
+def run(split="france"):
+    items = questions(split)
     contexts = routes(items)
     _, _, docs = snapshot()
     ids = {body: i for i, (_, body) in enumerate(docs, 1)}
@@ -158,6 +161,9 @@ def run():
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--server", action="store_true")
+    parser.add_argument(
+        "--split", choices=("france", "france_holdout", "france_control"), default="france"
+    )
     args = parser.parse_args()
     with tempfile.TemporaryDirectory() as tmp:
         runtime = Path(tmp)
@@ -173,4 +179,4 @@ if __name__ == "__main__":
             patch.object(france, "INDEX", runtime / "france.json"),
             patch.object(france, "encode", server_encode if args.server else cli),
         ):
-            print(json.dumps(run(), ensure_ascii=False, indent=2))
+            print(json.dumps(run(args.split), ensure_ascii=False, indent=2))
