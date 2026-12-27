@@ -117,3 +117,66 @@ def test_wrong_route_does_not_match_same_number(monkeypatch):
     result = evaluate(query, {"evidence": "__retrieve__"}, [], {"body": 1})
     assert result["sent"] == [1] and result["wrong_route"]
     assert result["recall"] == 0 and not result["refused"]
+
+
+@pytest.mark.parametrize(
+    "phrase",
+    [
+        "записи в сообщении пока нет",
+        "запись не указана",
+        "не было записи",
+        "записи в истории так и нет",
+    ],
+)
+def test_local_negation(phrase):
+    assert accepts("подача есть, но " + phrase, submitted=None)
+    assert not accepts("подача есть, но " + phrase, submitted=None, booked=None)
+
+
+def test_details_require_full_stems():
+    rows = [(2, 1, 0, "url", "Перечень документов для подачи")]
+    assert not france.search("Нужны переводы документов?", ranked=rows)
+    assert not france.search("Разрешена онлайн подача?", ranked=rows)
+    rows.append((1, 1, 0, "url", "Перевод документов обязателен"))
+    assert france.search("Нужны переводы документов?", ranked=rows)[0]["text"] == rows[1][-1]
+
+
+@pytest.mark.skipif(not which("node"), reason="demo router needs Node")
+def test_case_validity_is_not_processing_time():
+    result = routes(
+        [
+            {"question": q}
+            for q in (
+                "У кого визу выдали на полгода?",
+                "У кого визу выдали через неделю после подачи?",
+            )
+        ]
+    )
+    assert "missing" in result[0]
+    assert result[1]["evidence"] == "__cases__" and result[1]["outcome"] == "approved"
+
+
+def test_validation_set():
+    _, data, docs = snapshot()
+    cards = {c["case_id"] for c in data["cards"]}
+    items = questions("france_validation")
+    previous = [
+        q for split in ("france", "france_control", "france_holdout") for q in questions(split)
+    ]
+    for field in ("id", "question"):
+        values = {q[field] for q in items}
+        assert len(values) == len(items) == 30
+        assert values.isdisjoint(q[field] for q in previous)
+    for kind in ("official", "telegram"):
+        subset = [q for q in items if q["source_type"] == kind]
+        assert len(subset) == 15
+        assert sum(q["answer"] for q in subset) == 10
+        for q in subset:
+            gold = q["expected"]
+            assert q["answer"] == bool(gold) and len(set(gold)) == len(gold)
+            assert q["country"] == "Франция" and q["criterion"]
+            if kind == "telegram":
+                assert set(gold) <= cards
+            else:
+                assert all(1 <= i <= len(docs) for i in gold)
+                assert [docs[i - 1][0] for i in gold] == q["sources"]

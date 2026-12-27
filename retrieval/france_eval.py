@@ -162,7 +162,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--server", action="store_true")
     parser.add_argument(
-        "--split", choices=("france", "france_holdout", "france_control"), default="france"
+        "--split",
+        choices=("france", "france_holdout", "france_control", "france_validation"),
+        default="france",
     )
     args = parser.parse_args()
     with tempfile.TemporaryDirectory() as tmp:

@@ -222,7 +222,8 @@ function getContext(question) {
   if (/обжал|апелляц/.test(query) || (/отказ/.test(query) && /причин|почему|что делать|как быть|повторн|оспор|после отказа|при отказе/.test(query))) {
     return {missing: "В базе есть случаи отказов, но нет подтверждённых сведений о причинах, обжаловании и повторной подаче."};
   }
-  const wantsCases = examples.test(query) && /случа|кейс|истори|заявител|пода|отказ|одобр|запис|забрал|готовност|получ|в чате|телеграм|дали визу|решени|паспорт/.test(query);
+  const visaOutcome = /(?:дал[аи]|выдал[аи]|получил[аи]?|одобрил[аи]?) (?:[а-я]+ )?виз[уа]|виз[уа] (?:дал|выдал|получ|одобр)/.test(query);
+  const wantsCases = examples.test(query) && (visaOutcome || /случа|кейс|истори|заявител|пода|отказ|одобр|запис|забрал|готовност|получ|в чате|телеграм|дали визу|решени|паспорт/.test(query));
   const fees = /сбор|сервис|тариф|(?:оплат|платеж).*vfs/.test(query);
   if (!fees && (wantsCases || caseTopic.test(query)) && !/официал|по правилам/.test(query) && (wantsCases || !/консульств/.test(query))) {
     if (!wantsCases && /за\s+(?:последн|недел|год|\d)|сегодн|вчера|в январ|в феврал|в март|в апрел/.test(query)) {
@@ -234,11 +235,14 @@ function getContext(question) {
     const selected = filingCity(query);
     const stat = data.stats[selected];
     if (wantsCases) {
-      if (/дозапрос|дополнител[а-я]* документ|донести|собеседован|билет|(?:^|[^а-я])отел|страхов|приглаш|мультивиз|зарплат|работ|ребен|детьм|курьер|спонсор|первую визу/.test(query)) {
+      // Cards contain process events, not the validity or terms of a visa.
+      const visaTerms = /кратност|многократ|однократ|срок действия|длительност[ьи] виз|годов[ау]|[а-я0-9-]+(?:летн|месячн|годов)/.test(query)
+        || (/виз/.test(query) && /(?:^|[^а-я])на (?:\d+ |[а-я]+ )?(?:год|лет|месяц|полгода|недел|дн)/.test(query));
+      if (visaTerms || /дозапрос|дополнител[а-я]* документ|донести|собеседован|билет|(?:^|[^а-я])отел|страхов|приглаш|мультивиз|зарплат|работ|ребен|детьм|курьер|спонсор|первую визу/.test(query)) {
         return {missing: "В карточках есть город, этапы, даты и исход. Для таких условий данных нет."};
       }
-      const outcome = /(?:без|нет|не было) (?:отказ|одобр)/.test(query) ? ""
-        : /отказ/.test(query) ? "refused" : /одобр|дали визу/.test(query) ? "approved" : "";
+      const outcome = /(?:без|нет|не было|не) (?:отказ|одобр)/.test(query) ? ""
+        : /отказ/.test(query) ? "refused" : visaOutcome || /одобр/.test(query) ? "approved" : "";
       return {evidence: "__cases__", city: selected, outcome, sources: ["#case-panel"]};
     }
     const duration = stat.median === null

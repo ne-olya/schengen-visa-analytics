@@ -169,17 +169,27 @@ def endpoints(text, events):
     return SUBMIT, next((k for k in (DECISION, YES, NO, READY, RECEIVE) if k in events), DECISION)
 
 
+def negated_event(before, after):
+    """Keep negation local to one event, without crossing another clause."""
+    prefix = r"\b(?:без|нет|не было|не|не удалось|отсутствует|не указана?) (?:самой |самого )?$"
+    suffix = (
+        r"^(?: (?:в (?:этой )?(?:карточке|истории|анкете|записи|сообщении|чате|описании)"
+        r"|пока|так и|еще|там|уже|вообще)){0,3} "
+        r"(?:нет|не было|отсутству\w*|не (?:отмечен|указан|зафиксирован|состоял|был|упомянут)\w*)\b"
+    )
+    return bool(re.search(prefix, before) or re.match(suffix, after))
+
+
 def case_filter(question, city, outcome):
     text = normalize(question)
     mentions = list(EVENT.finditer(text))
     absent = set()
     required = set()
     for e in mentions:
-        neg = re.search(
-            r"(?:\bбез|\bнет|не было|не|не удалось) (?:самой |самого )?$", text[: e.start()]
-        )
-        neg = neg or re.match(r"(?: в истории)?(?: пока| еще)? нет\b", text[e.end() :])
-        (absent if neg else required).add(e.lastgroup)
+        missing = negated_event(text[: e.start()], text[e.end() :])
+        (absent if missing else required).add(e.lastgroup)
+    if outcome in absent:
+        outcome = ""
     unknown = re.search(
         r"без (?:известного )?(?:исхода|результата)|(?:исход|результат).*не (?:указан|известен)",
         text,
@@ -200,7 +210,8 @@ def case_filter(question, city, outcome):
             (e.lastgroup for e in mentions if e.start() >= dated.end()), mentions[-1].lastgroup
         )
     unsupported = re.search(
-        r"дозапрос|дополнительн\w* документ|донести|собеседован|причин\w* отказ", text
+        r"кратност|срок действия виз|длительность виз|дозапрос|дополнительн\w* документ|донести|собеседован|причин\w* отказ",
+        text,
     )
 
     def matches(card):
@@ -307,8 +318,10 @@ UNSUPPORTED = re.compile(
 
 # Specific attributes need explicit textual evidence, not just a topic hit.
 DETAILS = re.compile(
-    r"\b(?:линз|цвет|очк|оправ|одежд|головн|разрешени[ея] сним|скид|льгот|рассроч|"
-    r"пенсионер|студент|инвалид|комисс|франшиз|график|выходн\w* дн|перевод|апостил)\w*"
+    r"\b(линз|цвет|очк|оправ|одежд|головн|разрешени[ея] сним|скид|льгот|рассроч|"
+    r"пенсионер|студент|инвалид|комисс|франшиз|график|выходн\w* дн|перевод|апостил|заверен|легализац|"
+    r"скан|курьер|почт|электронн|онлайн|дистанционн|e-mail|email|факс|загруз|пересыл|пересл|"
+    r"оригинал|копи(?=[яиюей])|свидетельств|распечата|нотариальн|авиабилет|спонсор)\w*\b"
 )
 
 
@@ -329,11 +342,15 @@ def context(question, ranked):
     if not ranked or UNSUPPORTED.search(query):
         return []
     aspects = [proof for pattern, proof in ASPECTS if re.search(pattern, query)]
-    details = [m[0][:4] for m in DETAILS.finditer(query)]
+    details = {m[1] for m in DETAILS.finditer(query)}
+    # Preserve the entire lexical stem. Inflections of the same word may vary.
     remaining = set(aspects)
     result = []
     for score, lexical, _, url, answer in ranked[:5]:
-        if any(detail not in normalize(answer) for detail in details):
+        if any(
+            not re.search(r"\b" + re.escape(detail) + r"\w*\b", normalize(answer))
+            for detail in details
+        ):
             continue
         if not aspects:
             return [{"url": url, "text": answer}] if lexical >= 0.65 and score >= 0 else []
