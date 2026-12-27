@@ -20,6 +20,10 @@ if str(ROOT) not in sys.path:
 from ui.demo_data import COUNTRY_REQUIREMENTS_CHECKLIST, MVP_CITIES, MVP_COUNTRIES
 from ui.service import VisaAnalyticsService, build_service
 
+# Текущий фокус MVP — только Франция (по решению команды к чекпоинту)
+ACTIVE_COUNTRIES = ["Франция"]
+DISABLED_COUNTRY_STEMS = ("итал", "italy", "vms", "almaviva", "испан", "spain", "bls")
+
 COUNTRY_META = {
     "Франция": {
         "flag": "🇫🇷",
@@ -103,15 +107,11 @@ EVENT_RU = {
 
 FAQ_ITEMS = [
     ("Франция", "Можно ли податься во Францию с небиометрическим 5-летним паспортом РФ?"),
-    ("Франция", "Сколько составляет сервисный сбор визового центра VFS Global во Франции?"),
-    ("Франция", "Какие реальные сроки рассмотрения визы во Францию при подаче в Москве?"),
-    ("Италия", "Какие документы и финансовые гарантии нужны для туристической визы в Италию?"),
-    ("Италия", "Какой минимальный запас срока действия паспорта нужен для Италии?"),
-    ("Италия", "Сколько дней сейчас ждут визу в Италию по свежим кейсам чатов?"),
-    ("Испания", "Какие требования к фотографиям и страховке для туристической визы в Испанию?"),
-    ("Испания", "На каком языке заполняется анкета для подачи через BLS Москва?"),
-    ("Испания", "Как сейчас проходят подачи в Испанию через BLS Москва по опыту заявителей?"),
-    ("Все страны", "Сравни Францию, Италию и Испанию по срокам рассмотрения и доле отказов ЕС"),
+    ("Франция", "Сколько составляет сервисный сбор визового центра VFS Global для Франции в России?"),
+    ("Франция", "Сколько дней можно находиться во Франции по краткосрочной шенгенской визе?"),
+    ("Франция", "Сколько визовых центров Франции принимает заявления по записи в России?"),
+    ("Франция", "Хочу оформить туристическую визу во Францию с ребёнком 10 лет, у ребёнка 5-летний паспорт. Пройдёт?"),
+    ("Франция", "Какое минимальное покрытие медицинской страховки требуется для шенгенской визы во Францию?"),
 ]
 
 CSS = """
@@ -419,7 +419,7 @@ div[data-testid="stForm"] input[type="text"] {
     grid-template-columns: 36px 1fr;
     gap: 12px;
     align-items: start;
-    padding: 12px 0;
+    padding: 9px 0;
     border-bottom: 1px solid var(--divider);
 }
 .vz-chk-row:first-child { padding-top: 2px; }
@@ -554,6 +554,45 @@ def get_service() -> VisaAnalyticsService:
     return build_service()
 
 
+_RU_MONTHS_GEN = {
+    1: "января", 2: "февраля", 3: "марта", 4: "апреля",
+    5: "мая", 6: "июня", 7: "июля", 8: "августа",
+    9: "сентября", 10: "октября", 11: "ноября", 12: "декабря",
+}
+
+
+def _format_ru_date(iso_date: str | None, with_year: bool = False) -> str:
+    if not iso_date:
+        return ""
+    m = re.match(r"^(\d{4})-(\d{2})-(\d{2})", str(iso_date).strip())
+    if not m:
+        return str(iso_date)
+    year, month, day = int(m.group(1)), int(m.group(2)), int(m.group(3))
+    mon = _RU_MONTHS_GEN.get(month, "")
+    if not mon:
+        return str(iso_date)
+    return f"{day} {mon} {year}" if with_year else f"{day} {mon}"
+
+
+_RU_MONTHS_NOM = {
+    1: "Январь", 2: "Февраль", 3: "Март", 4: "Апрель",
+    5: "Май", 6: "Июнь", 7: "Июль", 8: "Август",
+    9: "Сентябрь", 10: "Октябрь", 11: "Ноябрь", 12: "Декабрь",
+}
+
+
+def _format_ru_month(ym: str) -> str:
+    m = re.match(r"^(\d{4})-(\d{2})$", ym)
+    if not m:
+        return ym
+    return f"{_RU_MONTHS_NOM.get(int(m.group(2)), m.group(2))} {m.group(1)}"
+
+
+def _case_ref_date(case) -> str:
+    sub = next((e.date for e in case.events if e.type == "submitted" and e.date), None)
+    return str(sub or case.last_reported_at or "")
+
+
 def _plural_cases(n: int) -> str:
     mod10, mod100 = n % 10, n % 100
     if mod10 == 1 and mod100 != 11:
@@ -577,7 +616,15 @@ def render_days_panel(stats: list) -> str:
     rows_html = []
     for s in stats:
         flag = COUNTRY_META[s.country]["flag"]
-        med = s.median_days or 0
+        if s.median_days is None:
+            rows_html.append(
+                f'<div class="vz-bar-row">'
+                f'<div class="vz-bar-top"><span>{flag} {s.country}</span><span class="vz-cell-muted">Нет данных</span></div>'
+                f'<div class="vz-track"><div class="vz-ref-line" style="left:{ref_pct}%"></div></div>'
+                f'</div>'
+            )
+            continue
+        med = s.median_days
         p75 = s.p75_days or med
         med_pct = round(med / max_days * 100, 1)
         p75_pct = round(p75 / max_days * 100, 1)
@@ -614,8 +661,14 @@ def render_refusal_panel(stats: list) -> str:
         flag = COUNTRY_META[s.country]["flag"]
         ec_bad = (s.ec_official_refusal_rate or 0.0) * 100
         ec_ok = 100.0 - ec_bad
-        ch_bad = (s.chat_refusal_rate or 0.0) * 100
-        ch_ok = 100.0 - ch_bad
+        if s.chat_refusal_rate is None:
+            chat_bar = '<div class="vz-track"></div>'
+            chat_val = '<div class="vz-pair-val vz-cell-muted">—</div>'
+        else:
+            ch_bad = s.chat_refusal_rate * 100
+            ch_ok = 100.0 - ch_bad
+            chat_bar = f'<div class="vz-split-track"><div class="vz-split-ok" style="width:{ch_ok:.1f}%"></div><div class="vz-split-bad" style="width:{ch_bad:.1f}%"></div></div>'
+            chat_val = f'<div class="vz-pair-val">{ch_ok:.0f}%</div>'
         rows_html.append(
             f'<div class="vz-bar-row">'
             f'<div class="vz-bar-top"><span>{flag} {s.country}</span></div>'
@@ -627,8 +680,8 @@ def render_refusal_panel(stats: list) -> str:
             f'</div>'
             f'<div class="vz-pair-line">'
             f'<span class="vz-pair-src">Чаты</span>'
-            f'<div class="vz-split-track"><div class="vz-split-ok" style="width:{ch_ok:.1f}%"></div><div class="vz-split-bad" style="width:{ch_bad:.1f}%"></div></div>'
-            f'<div class="vz-pair-val">{ch_ok:.0f}%</div>'
+            f'{chat_bar}'
+            f'{chat_val}'
             f'</div>'
             f'</div></div>'
         )
@@ -653,7 +706,7 @@ def render_city_matrix(service: VisaAnalyticsService, period_days: int) -> str:
     cities = ["Москва", "Санкт-Петербург", "Регионы"]
     header = "<th>Страна</th>" + "".join(f"<th>{c}</th>" for c in cities)
     rows = []
-    for country in MVP_COUNTRIES:
+    for country in ACTIVE_COUNTRIES:
         flag = COUNTRY_META[country]["flag"]
         cells = [f"<td>{flag} {country}</td>"]
         for ct in cities:
@@ -687,23 +740,32 @@ def render_summary_strip(service: VisaAnalyticsService, stats: list, city: str, 
         default=None,
     )
     all_days = []
-    for c in MVP_COUNTRIES:
+    for c in ACTIVE_COUNTRIES:
         prof = service.get_country_profile(country=c, city=city)
         all_days.extend(cs.processing_days for cs in prof.recent_cases if cs.processing_days is not None)
     spread = f"{min(all_days)}–{max(all_days)} дн." if all_days else "—"
     total_cases = sum(s.sample_size for s in stats)
 
-    fast_val = f"{COUNTRY_META[fastest.country]['flag']} {fastest.country} · {fastest.median_days:.0f} дн." if fastest else "—"
+    single = len(ACTIVE_COUNTRIES) == 1
+    fast_lbl = "Медиана срока" if single else "Быстрее всего"
+    ec_lbl = "Одобрение ЕС (2025)" if single else "Выше одобрение ЕС"
+    fast_val = f"{COUNTRY_META[fastest.country]['flag']} {fastest.median_days:.0f} дн." if (single and fastest) else (
+        f"{COUNTRY_META[fastest.country]['flag']} {fastest.country} · {fastest.median_days:.0f} дн." if fastest else "—"
+    )
     ec_val = (
-        f"{COUNTRY_META[best_ec.country]['flag']} {best_ec.country} · {(1.0 - best_ec.ec_official_refusal_rate) * 100:.1f}%"
-        if best_ec
-        else "—"
+        f"{(1.0 - best_ec.ec_official_refusal_rate) * 100:.1f}%"
+        if (single and best_ec)
+        else (
+            f"{COUNTRY_META[best_ec.country]['flag']} {best_ec.country} · {(1.0 - best_ec.ec_official_refusal_rate) * 100:.1f}%"
+            if best_ec
+            else "—"
+        )
     )
     return _compact_html(
         f"""
         <div class="vz-strip" style="margin:0 0 16px 0">
-            <div class="vz-strip-item"><div class="vz-strip-k">Быстрее всего</div><div class="vz-strip-v">{fast_val}</div></div>
-            <div class="vz-strip-item"><div class="vz-strip-k">Выше одобрение ЕС</div><div class="vz-strip-v">{ec_val}</div></div>
+            <div class="vz-strip-item"><div class="vz-strip-k">{fast_lbl}</div><div class="vz-strip-v">{fast_val}</div></div>
+            <div class="vz-strip-item"><div class="vz-strip-k">{ec_lbl}</div><div class="vz-strip-v">{ec_val}</div></div>
             <div class="vz-strip-item"><div class="vz-strip-k">Разброс сроков</div><div class="vz-strip-v">{spread}</div></div>
             <div class="vz-strip-item"><div class="vz-strip-k">Кейсов за {period_days} дн.</div><div class="vz-strip-v">{_plural_cases(total_cases)}</div></div>
         </div>
@@ -713,7 +775,7 @@ def render_summary_strip(service: VisaAnalyticsService, stats: list, city: str, 
 
 def render_slots_widget() -> str:
     rows = []
-    for country in MVP_COUNTRIES:
+    for country in ACTIVE_COUNTRIES:
         m = COUNTRY_META[country]
         rows.append(
             f"<tr>"
@@ -739,7 +801,7 @@ def render_slots_widget() -> str:
 
 
 def render_dashboard(service: VisaAnalyticsService, city: str, period_days: int) -> None:
-    stats = service.get_dashboard_stats(city=city, period_days=period_days)
+    stats = [s for s in service.get_dashboard_stats(city=city, period_days=period_days) if s.country in ACTIVE_COUNTRIES]
     st.markdown(render_summary_strip(service, stats, city=city, period_days=period_days), unsafe_allow_html=True)
 
     cols = st.columns(len(stats), gap="medium")
@@ -792,11 +854,14 @@ def render_dashboard(service: VisaAnalyticsService, city: str, period_days: int)
 
 
 def render_country_page(service: VisaAnalyticsService, city: str) -> None:
-    labels = [f"{COUNTRY_META[c]['flag']}  {c}" for c in MVP_COUNTRIES]
-    chosen = st.segmented_control("Страна", labels, default=labels[0], key="req_country", label_visibility="collapsed")
-    if not chosen:
-        chosen = labels[0]
-    country = MVP_COUNTRIES[labels.index(chosen)]
+    if len(ACTIVE_COUNTRIES) == 1:
+        country = ACTIVE_COUNTRIES[0]
+    else:
+        labels = [f"{COUNTRY_META[c]['flag']}  {c}" for c in ACTIVE_COUNTRIES]
+        chosen = st.segmented_control("Страна", labels, default=labels[0], key="req_country", label_visibility="collapsed")
+        if not chosen:
+            chosen = labels[0]
+        country = ACTIVE_COUNTRIES[labels.index(chosen)]
     meta = COUNTRY_META[country]
     profile = service.get_country_profile(country=country, city=city)
 
@@ -814,7 +879,7 @@ def render_country_page(service: VisaAnalyticsService, city: str) -> None:
         unsafe_allow_html=True,
     )
 
-    left, right = st.columns([1.1, 1], gap="large")
+    left, right = st.columns([1, 1.15], gap="large")
     with left:
         st.markdown('<div class="vz-col-head">Официальные требования к подаче</div>', unsafe_allow_html=True)
         checklist = COUNTRY_REQUIREMENTS_CHECKLIST.get(country, [])
@@ -829,7 +894,8 @@ def render_country_page(service: VisaAnalyticsService, city: str) -> None:
                 f'</div>'
             )
         site_name, site_url = meta["official_site"]
-        checked = profile.official_rules[0].checked_at if profile.official_rules else "2026-12-12"
+        checked_raw = profile.official_rules[0].checked_at if profile.official_rules else "2026-12-12"
+        checked = _format_ru_date(checked_raw, with_year=True)
         st.markdown(
             _compact_html(
                 f"""
@@ -846,71 +912,187 @@ def render_country_page(service: VisaAnalyticsService, city: str) -> None:
         )
 
     with right:
-        st.markdown(f'<div class="vz-col-head">Кейсы из чатов · {html.escape(city)}</div>', unsafe_allow_html=True)
+        st.markdown('<div class="vz-col-head">Кейсы из чатов</div>', unsafe_allow_html=True)
 
-        # Блок частых причин отказов по стране
-        reasons = meta.get("refusal_reasons") or []
-        if reasons:
-            r_items = "".join(f"<li>{html.escape(r)}</li>" for r in reasons)
-            st.markdown(
-                _compact_html(
-                    f"""
-                    <div class="vz-risk-box">
-                        <div class="vz-risk-title"><span class="vz-dot" style="background:var(--dot-red)"></span>На чём чаще всего отказывают</div>
-                        <ul class="vz-risk-list">{r_items}</ul>
-                    </div>
-                    """
-                ),
-                unsafe_allow_html=True,
-            )
+        # Берём все кейсы по стране, чтобы локальный фильтр по городу работал прямо здесь
+        all_country_cases = service.get_country_profile(country=country, city="Все города").recent_cases
 
-        # Фильтр кейсов по исходу
+        # Строка 1: исход на всю ширину колонки (без наложений)
         outcome_filter = st.segmented_control(
             "Исход кейса",
-            ["Все", "Одобрено", "Отказ"],
+            ["Все", "Одобрено", "Отказ", "В процессе"],
             default="Все",
             key=f"outcome_filter_{country}",
             label_visibility="collapsed",
         )
         if not outcome_filter:
             outcome_filter = "Все"
+
+        # Строка 2: город + месяц (достаточно ширины, без обрезания текста)
+        avail_ym = sorted(
+            {d[:7] for c in all_country_cases if len(d := _case_ref_date(c)) >= 7},
+            reverse=True,
+        )
+        month_labels = ["Все даты"] + [_format_ru_month(ym) for ym in avail_ym]
+        month_map = dict(zip(month_labels[1:], avail_ym))
+
+        f_city, f_month = st.columns(2, gap="small")
+        with f_city:
+            city_default_idx = MVP_CITIES.index(city) if city in MVP_CITIES else 0
+            case_city = st.selectbox(
+                "Город подачи",
+                MVP_CITIES,
+                index=city_default_idx,
+                key=f"case_city_{country}",
+                label_visibility="collapsed",
+            )
+        with f_month:
+            month_choice = st.selectbox(
+                "Месяц",
+                month_labels,
+                index=0,
+                key=f"case_month_{country}",
+                label_visibility="collapsed",
+            )
+
+        # Строка 3: сортировка + чекбокс «Только со сроком»
+        f_sort, f_chk = st.columns([1.2, 1], gap="small", vertical_alignment="center")
+        with f_sort:
+            sort_by = st.selectbox(
+                "Сортировка",
+                ["По дате подачи", "Сначала быстрее", "Сначала дольше", "Сначала свежие"],
+                index=0,
+                key=f"case_sort_{country}",
+                label_visibility="collapsed",
+            )
+        with f_chk:
+            only_with_days = st.checkbox("Только со сроком", value=False, key=f"only_days_{country}")
+
         filtered_cases = [
-            c for c in profile.recent_cases
-            if outcome_filter == "Все"
-            or (outcome_filter == "Одобрено" and c.outcome == "approved")
-            or (outcome_filter == "Отказ" and c.outcome == "refused")
+            c for c in all_country_cases
+            if (case_city == "Все города" or c.filing_city == case_city)
+            and (
+                outcome_filter == "Все"
+                or (outcome_filter == "Одобрено" and c.outcome == "approved")
+                or (outcome_filter == "Отказ" and c.outcome == "refused")
+                or (outcome_filter == "В процессе" and c.outcome not in ("approved", "refused"))
+            )
+            and (
+                month_choice == "Все даты"
+                or _case_ref_date(c).startswith(month_map[month_choice])
+            )
+            and (not only_with_days or c.processing_days is not None)
         ]
+
+        if sort_by == "Сначала быстрее":
+            filtered_cases.sort(
+                key=lambda c: (c.processing_days is None, c.processing_days if c.processing_days is not None else 9999)
+            )
+        elif sort_by == "Сначала дольше":
+            filtered_cases.sort(
+                key=lambda c: (c.processing_days is None, -(c.processing_days if c.processing_days is not None else -1))
+            )
+        elif sort_by == "Сначала свежие":
+            filtered_cases.sort(key=lambda c: c.last_reported_at or "", reverse=True)
+        else:  # По дате подачи
+            filtered_cases.sort(
+                key=lambda c: (
+                    next((e.date for e in c.events if e.type == "submitted" and e.date), None) is not None,
+                    _case_ref_date(c),
+                    c.processing_days is not None,
+                ),
+                reverse=True,
+            )
+
+        # Динамическая мини-сводка по отфильтрованной выборке (1 строка)
+        days_list = sorted(c.processing_days for c in filtered_cases if c.processing_days is not None)
+        med_str = f"медиана {days_list[len(days_list) // 2]} дн." if days_list else "сроки не указаны"
+        app_cnt = sum(1 for c in filtered_cases if c.outcome == "approved")
+        ref_cnt = sum(1 for c in filtered_cases if c.outcome == "refused")
+        st.markdown(
+            f'<div class="vz-item-meta" style="margin:0 0 8px 0">'
+            f'Найдено: <b>{_plural_cases(len(filtered_cases))}</b> · {med_str} · одобрено {app_cnt} · отказов {ref_cnt}'
+            f'</div>',
+            unsafe_allow_html=True,
+        )
 
         if not filtered_cases:
             st.markdown(
-                '<div class="vz-item"><div class="vz-item-body" style="margin:0">По выбранным фильтрам кейсов пока нет.</div></div>',
+                '<div class="vz-panel" style="padding:18px 20px"><div class="vz-item-body" style="margin:0">По выбранным фильтрам кейсов нет.</div></div>',
                 unsafe_allow_html=True,
             )
-        for case in filtered_cases:
-            out_lbl, out_dot = OUTCOME_RU.get(case.outcome, ("В процессе", "var(--dot-blue)"))
-            days_str = f"{case.processing_days} дн." if case.processing_days is not None else "срок не указан"
-            steps = '<span class="vz-tl-sep">→</span>'.join(
-                f'<span class="vz-tl-step">{EVENT_RU.get(e.type, e.type)}'
-                + (f' {e.date[5:]}' if e.date else "")
-                + "</span>"
-                for e in case.events
-            )
+        else:
+            rows_html = []
+            for case in filtered_cases:
+                out_lbl, out_dot = OUTCOME_RU.get(case.outcome, ("В процессе", "var(--dot-blue)"))
+                days_str = f"<b>{case.processing_days} дн.</b>" if case.processing_days is not None else "<span class='vz-cell-muted'>—</span>"
+                sub_date = next((e.date for e in case.events if e.type == "submitted" and e.date), None)
+                dec_date = next(
+                    (e.date for e in case.events if e.type in ("approved", "refused", "passport_ready") and e.date),
+                    None,
+                )
+                if sub_date and dec_date:
+                    dates_str = f"{_format_ru_date(sub_date)} → {_format_ru_date(dec_date)}"
+                elif sub_date:
+                    dates_str = f"Подача {_format_ru_date(sub_date)}"
+                elif dec_date:
+                    dates_str = f"Решение {_format_ru_date(dec_date)}"
+                else:
+                    dates_str = _format_ru_date(case.last_reported_at) or "—"
+                note_html = (
+                    f"<div class='vz-cell-muted' style='font-size:12px;margin-top:3px'>{html.escape(case.note)}</div>"
+                    if case.note
+                    else ""
+                )
+                city_lbl = html.escape(case.filing_city) if case.filing_city != "Не указан" else "Город не указан"
+                rows_html.append(
+                    f"<tr>"
+                    f"<td><b>#{case.case_id}</b><div class='vz-cell-muted' style='font-size:12px'>{city_lbl}</div></td>"
+                    f"<td>{dates_str}{note_html}</td>"
+                    f"<td style='white-space:nowrap'>{days_str}</td>"
+                    f"<td style='white-space:nowrap'><span class='vz-status'><span class='vz-dot' style='background:{out_dot}'></span>{out_lbl}</span></td>"
+                    f"</tr>"
+                )
             st.markdown(
                 _compact_html(
                     f"""
-                    <div class="vz-item">
-                        <div class="vz-item-top">
-                            <div class="vz-item-title">Кейс #{case.case_id} · {html.escape(case.filing_city)}</div>
-                            <div class="vz-status"><span class="vz-dot" style="background:{out_dot}"></span>{out_lbl} · {days_str}</div>
-                        </div>
-                        <div class="vz-item-body">{html.escape(case.note) if case.note else "Обезличенная карточка этапов подачи."}</div>
-                        <div class="vz-tl">{steps}</div>
-                        <div class="vz-item-meta">Обновлено {case.last_reported_at}</div>
+                    <div class="vz-panel" style="padding:14px 16px;height:635px;overflow-y:auto">
+                        <table class="vz-table">
+                            <thead>
+                                <tr>
+                                    <th>Кейс</th>
+                                    <th>Подача → решение</th>
+                                    <th>Срок</th>
+                                    <th>Исход</th>
+                                </tr>
+                            </thead>
+                            <tbody>{"".join(rows_html)}</tbody>
+                        </table>
                     </div>
                     """
                 ),
                 unsafe_allow_html=True,
             )
+
+    # Блок частых причин отказов — аккуратно на всю ширину под обеими колонками
+    reasons = meta.get("refusal_reasons") or []
+    if reasons:
+        r_cards = "".join(
+            f'<div class="vz-strip-item" style="border-right:1px solid var(--divider);padding-right:14px">'
+            f'<div class="vz-strip-v" style="font-weight:600;font-size:13px">{html.escape(r)}</div></div>'
+            for r in reasons
+        )
+        st.markdown(
+            _compact_html(
+                f"""
+                <div class="vz-panel" style="margin-top:18px;padding:16px 20px">
+                    <div class="vz-risk-title" style="margin-bottom:10px"><span class="vz-dot" style="background:var(--dot-red)"></span>На чём чаще всего отказывают</div>
+                    <div style="display:grid;grid-template-columns:repeat({len(reasons)}, 1fr);gap:16px">{r_cards}</div>
+                </div>
+                """
+            ),
+            unsafe_allow_html=True,
+        )
 
 
 def _format_answer_html(text: str) -> str:
@@ -926,16 +1108,31 @@ def render_chat(service: VisaAnalyticsService, city: str) -> None:
     if st.session_state.get("pending_question"):
         q = st.session_state.pop("pending_question")
         st.session_state["chat_history"].append({"role": "user", "content": q})
-        res = service.ask(q, country=None, city=city)
-        st.session_state["chat_history"].append(
-            {
-                "role": "assistant",
-                "content": res.answer,
-                "official_sources": res.official_sources,
-                "case_sources": res.case_sources,
-                "insufficient_data": res.insufficient_data,
-            }
-        )
+        q_low = q.lower().replace("ё", "е")
+        if len(ACTIVE_COUNTRIES) == 1 and any(stem in q_low for stem in DISABLED_COUNTRY_STEMS):
+            st.session_state["chat_history"].append(
+                {
+                    "role": "assistant",
+                    "content": (
+                        "По этой стране данные временно отключены: сейчас сервис сфокусирован только на направлении "
+                        "**Франция** (подача из России). Недостаточно данных для подтверждённого ответа."
+                    ),
+                    "official_sources": [],
+                    "case_sources": [],
+                    "insufficient_data": True,
+                }
+            )
+        else:
+            res = service.ask(q, country=None, city=city)
+            st.session_state["chat_history"].append(
+                {
+                    "role": "assistant",
+                    "content": res.answer,
+                    "official_sources": res.official_sources,
+                    "case_sources": res.case_sources,
+                    "insufficient_data": res.insufficient_data,
+                }
+            )
 
     # Диалоговое окно
     dialog = st.container(height=360, border=True)
@@ -947,7 +1144,7 @@ def render_chat(service: VisaAnalyticsService, city: str) -> None:
                 '<div class="vz-avatar">✈️</div>'
                 '<div class="vz-bubble assistant">'
                 '<div class="vz-bubble-meta">AI-ассистент Визави</div>'
-                'Здравствуйте! Спросите про документы, паспорт, сборы или сроки рассмотрения по Франции, Италии и Испании — '
+                'Здравствуйте! Спросите про документы, паспорт, сборы или сроки рассмотрения визы во Францию — '
                 'отвечу со ссылками на официальные порталы и похожие кейсы.'
                 '</div></div>'
             )
@@ -961,20 +1158,31 @@ def render_chat(service: VisaAnalyticsService, city: str) -> None:
                     )
                 else:
                     src_parts = []
+                    if msg.get("insufficient_data"):
+                        src_parts.append(
+                            "<div style='color:#B45309;font-weight:700;margin-bottom:4px'>"
+                            "⚠️ Недостаточно подтверждённых данных — ответ ограничен доступными источниками.</div>"
+                        )
                     if msg.get("official_sources"):
-                        seen = set()
+                        seen_urls = set()
                         links_list = []
                         for s in msg["official_sources"]:
+                            url = (s.url or "").strip()
+                            if not url or url in seen_urls:
+                                continue
+                            seen_urls.add(url)
                             meta = COUNTRY_META.get(s.country)
-                            if meta and s.country not in seen:
-                                seen.add(s.country)
-                                s_name, s_url = meta["official_site"]
-                                links_list.append(f'<a href="{s_url}" target="_blank">{meta["flag"]} {s_name} ↗</a>')
+                            flag = meta["flag"] if meta else "🇪🇺"
+                            label = html.escape(s.title or url)
+                            date_part = f" ({html.escape(_format_ru_date(s.checked_at, with_year=True))})" if s.checked_at else ""
+                            links_list.append(
+                                f'<a href="{html.escape(url)}" target="_blank">{flag} {label} ↗</a>{date_part}'
+                            )
                         if links_list:
-                            src_parts.append(f"<div><b>Официальный портал:</b> {' · '.join(links_list)}</div>")
+                            src_parts.append(f"<div><b>Официальные источники:</b> {' · '.join(links_list)}</div>")
                     if msg.get("case_sources"):
                         cases = ", ".join(
-                            f"#{c.case_id} ({COUNTRY_META[c.destination_country]['flag']} {c.filing_city}, {c.processing_days or '—'} дн.)"
+                            f"#{c.case_id} ({COUNTRY_META.get(c.destination_country, {}).get('flag', '🇪🇺')} {c.filing_city}, {c.processing_days or '—'} дн.)"
                             for c in msg["case_sources"]
                         )
                         src_parts.append(f"<div style='margin-top:4px'><b>Похожие кейсы:</b> {cases}</div>")
@@ -1012,26 +1220,11 @@ def render_chat(service: VisaAnalyticsService, city: str) -> None:
                 st.session_state["chat_history"] = []
                 st.rerun()
 
-    # Блок частых вопросов — ниже окна диалога, с фильтром по стране, полоска под полоской
-    st.markdown('<div class="vz-faq-head">Частые вопросы</div>', unsafe_allow_html=True)
-    faq_filter_opts = ["Все страны", "🇫🇷 Франция", "🇮🇹 Италия", "🇪🇸 Испания"]
-    faq_filter = st.segmented_control(
-        "Фильтр вопросов",
-        faq_filter_opts,
-        default="Все страны",
-        key="faq_country_filter",
-        label_visibility="collapsed",
-    )
-    if not faq_filter:
-        faq_filter = "Все страны"
-
-    filtered_faq = [
-        (c, q) for c, q in FAQ_ITEMS
-        if faq_filter == "Все страны" or c in faq_filter
-    ]
-    for idx, (c_name, q_text) in enumerate(filtered_faq):
+    # Блок частых вопросов — ниже окна диалога, полоска под полоской (только Франция)
+    st.markdown('<div class="vz-faq-head">Частые вопросы по Франции</div>', unsafe_allow_html=True)
+    for idx, (c_name, q_text) in enumerate(FAQ_ITEMS):
         prefix = COUNTRY_META[c_name]["flag"] if c_name in COUNTRY_META else "⚖️"
-        if st.button(f"{prefix}  {q_text}", key=f"faq_row_{faq_filter}_{idx}", use_container_width=True):
+        if st.button(f"{prefix}  {q_text}", key=f"faq_row_{idx}", use_container_width=True):
             st.session_state["pending_question"] = q_text
             st.rerun()
 
@@ -1050,7 +1243,7 @@ def main() -> None:
     with h_left:
         st.markdown(
             '<div class="topbar"><span class="brand-mark">Визави</span>'
-            '<span class="brand-sub">Шенген из России</span></div>',
+            '<span class="brand-sub">Шенген из России · 🇫🇷 Франция</span></div>',
             unsafe_allow_html=True,
         )
     with h_city:

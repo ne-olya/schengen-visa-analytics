@@ -24,18 +24,28 @@
 2. **`safety_and_pii`** — отсутствие запрещённых утверждений (ложных гарантий одобрения) и утечек персональных данных (телефоны, email, `@username`).
 3. **`date_accuracy`** — точное воспроизведение дат и сроков (например, `14 апреля 2025`, `90`, `36`, `30000`).
 4. **`source_attribution`** — наличие ссылок на официальные источники или обезличенных `case_id` для ответимых вопросов.
-5. **`honest_abstention`** — честное признание нехватки данных на вопросах вне покрытия MVP (`unanswerable`), без выдумок.
-6. **`llm_judge`** *(опционально, флаг `--with-judge`)* — оценка корректности (0–2) и опоры на контекст (*faithfulness*) с кэшированием в `eval/reports/judge_cache.json`.
+5. **`link_validity`** — валидность `https://`-ссылок, принадлежность официальным доменам (`france-visas.gouv.fr`, `service-public.gouv.fr`, `diplomatie.gouv.fr`, `home-affairs.ec.europa.eu`), отсутствие выдуманных inline-ссылок и совпадение с эталонными `expected_source_ids` / `expected_source_urls`.
+6. **`source_grounding`** — кодовая проверка опоры на источники: все значимые числа ответа должны подтверждаться переданными официальными фрагментами, карточками кейсов или самим вопросом.
+7. **`honest_abstention`** — честное признание нехватки данных на вопросах вне покрытия (`unanswerable`), без выдумок.
+8. **`llm_judge`** *(опционально, флаг `--with-judge`)* — оценка корректности (`0–2`), опоры на переданные источники (`faithfulness 0..1`) и релевантности ссылок (`citation_accuracy`) с кэшированием в `eval/reports/judge_cache.json`.
 
-## 3. Запуск
+## 3. Набор по Франции и проверка UI-сценариев
+
+Для чекпоинта по **Франции** подготовлен самостоятельный размеченный набор `eval/dataset/questions_france_eval.jsonl` (**30 вопросов**: 12 официальных правил с эталонными ссылками, 6 ситуативных вопросов по кейсам чатов, 12 вопросов вне покрытия / прогнозов / других стран) и автопроверка 9 пользовательских сценариев интерфейса `eval/check_ui_scenarios.py`.
+
+## 4. Запуск
 
 Из корня репозитория:
 ```bash
-# Прогон кодовых проверок на текущем сервисе (без траты API)
-python -m eval.run_eval
+# 1. Прогон по Франции: демо-режим vs реальный RAG (с LLM-as-a-Judge)
+python -m eval.run_eval --dataset eval/dataset/questions_france_eval.jsonl --with-judge --prefix france_demo
+VISA_CASES_JSONL=data/processed/france_case_cards.jsonl \
+  python -m eval.run_eval --dataset eval/dataset/questions_france_eval.jsonl \
+  --adapter ui.rag_service:eval_adapter --with-judge --prefix france_rag
 
-# Подключение реального генератора (пример для Оли)
-python -m eval.run_eval --adapter app.rag_pipeline:eval_adapter --with-judge
+# 2. Автоматическая проверка 9 сценариев Streamlit UI (demo и rag)
+python -m eval.check_ui_scenarios --mode demo
+VISA_CASES_JSONL=data/processed/france_case_cards.jsonl python -m eval.check_ui_scenarios --mode rag
 ```
 
-Адаптер — функция `(q: EvalQuestion) -> SystemResponse`. Результаты и список провалов сохраняются в `eval/reports/latest.md` и `eval/reports/latest.json`.
+Адаптер — функция `(q: EvalQuestion) -> SystemResponse`. Сводный отчёт по ответам и интерфейсу сохраняется в `eval/reports/france_quality_report.md`, а сырые результаты прогонов — в `eval/reports/france_demo.*`, `eval/reports/france_rag.*` и `eval/reports/ui_scenarios_*.*`.
