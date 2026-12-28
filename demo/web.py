@@ -11,13 +11,15 @@ import webbrowser
 from typing import Literal
 
 from fastapi import FastAPI, HTTPException
-from fastapi.responses import HTMLResponse
+from fastapi.responses import HTMLResponse, PlainTextResponse
 from pydantic import BaseModel, ConfigDict, Field
 
 try:
     from . import france
+    from .quality import panel, REPORTS
 except ImportError:
     import france
+    from quality import panel, REPORTS
 
 ROOT = Path(__file__).resolve().parent
 MODEL = ROOT / "build/Vizavi.app/Contents/MacOS/Vizavi"
@@ -63,9 +65,17 @@ def home():
         html = prefix + 'id="demo-data">' + json.dumps(data, ensure_ascii=False).replace("<", "\\u003c") + '</script>' + suffix
         html = html.replace("Архив 12.11–12.12.2026", "Снимок обработки 28.12.2026 · Франция · возможны ошибки извлечения")
     name = generation_model()
+    html = html.replace('</main>', panel() + '</main>')
     return HTMLResponse(html.replace("Локальная Qwen · веб-версия", name + " · веб-версия"), headers={
         "Cache-Control": "no-store", "X-Frame-Options": "DENY", "Referrer-Policy": "no-referrer"
     })
+
+
+@app.get("/quality/{report}", response_class=PlainTextResponse)
+def quality_report(report: str):
+    if report not in REPORTS:
+        raise HTTPException(404, "Отчёт не найден")
+    return PlainTextResponse(REPORTS[report].read_text(), headers={"Cache-Control": "no-store"})
 
 
 @app.get("/health")

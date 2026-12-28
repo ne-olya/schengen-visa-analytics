@@ -35,7 +35,7 @@ python demo/export_snapshot.py --pg-restore /opt/homebrew/opt/libpq/bin/pg_resto
 
 ## Проверки
 
-- Общие тесты: 83 passed, 1 skipped.
+- Общие тесты: 84 passed, 1 skipped.
 - Девять сценариев Streamlit demo: 9/9; это отдельный интерфейс Катерины,
   не оценка ответов локальной Qwen.
 - Поиск: `demo/reports/retrieval-frozen.json` — 60 вопросов на старых 55
@@ -63,3 +63,7 @@ python demo/export_snapshot.py --pg-restore /opt/homebrew/opt/libpq/bin/pg_resto
 
 Проверено в браузере: загрузка 196 карточек, фильтр Москвы (65 карточек),
 поиск отказа #519, отказ от прогноза слотов, ответ о сборе VFS со ссылкой.
+
+В веб-интерфейс добавлен блок «Проверка качества» с F1 извлечения,
+Recall@5/MRR поиска, исторической оценкой ответов и ссылками на отчёты.
+Для каждого результата указаны корпус и версия системы.
