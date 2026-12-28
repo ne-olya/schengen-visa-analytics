@@ -39,6 +39,7 @@ class Message:
 class ChatExport:
     source: ChatSource
     messages: list[Message]
+    unsupported_count: int = 0
 
 
 def _positive_id(value: object, field: str) -> int:
@@ -166,6 +167,7 @@ def load_export(path: Path, username: str | None = None) -> ChatExport:
 
     messages = []
     seen_ids = set()
+    unsupported_count = 0
     for row, message in enumerate(raw["messages"], start=1):
         if not isinstance(message, dict):
             raise ExportError(f"message at row {row}: expected an object")
@@ -174,9 +176,15 @@ def load_export(path: Path, username: str | None = None) -> ChatExport:
             raise ExportError(f"duplicate message id {message_id}")
         seen_ids.add(message_id)
 
+        # Telegram Desktop emits ID-only placeholders for unavailable messages.
+        # They have no text, timestamp or reply metadata to import.
+        if message.get("type") == "unsupported" and set(message) == {"id", "type"}:
+            unsupported_count += 1
+            continue
+
         try:
             messages.append(_load_message(message, message_id, chat_id))
         except ExportError as exc:
             raise ExportError(f"message {message_id}: {exc}") from exc
 
-    return ChatExport(ChatSource(chat_id, chat_type, title, username), messages)
+    return ChatExport(ChatSource(chat_id, chat_type, title, username), messages, unsupported_count)

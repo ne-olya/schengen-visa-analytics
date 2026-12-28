@@ -35,6 +35,20 @@ class TelegramExportTest(TestCase):
         self.assertEqual(window["messages"][0]["published_at"], "2026-12-13T01:30:00+05:00")
         self.assertEqual(window["missing_parent_id"], 10)
 
+    def test_keeps_reply_to_unsupported_placeholder_as_missing_parent(self) -> None:
+        raw = self.export(
+            {"id": 24, "type": "unsupported"},
+            {"id": 25, "date_unixtime": "1797107400", "reply_to_message_id": 24, "text": "Текст"},
+        )
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "result.json"
+            path.write_text(json.dumps(raw), encoding="utf-8")
+            export = load_export(path)
+
+        self.assertEqual(export.unsupported_count, 1)
+        self.assertEqual([message.message_id for message in export.messages], [25])
+        self.assertEqual(build_window(export.messages)["missing_parent_id"], 24)
+
     def test_rejects_duplicate_message_ids(self) -> None:
         message = {"id": 25, "date_unixtime": "1797107400", "text": "Текст"}
         with TemporaryDirectory() as directory:

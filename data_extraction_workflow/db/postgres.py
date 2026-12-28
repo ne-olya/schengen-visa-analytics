@@ -34,19 +34,32 @@ UPSERT_MESSAGE = """
         text = EXCLUDED.text,
         content_kind = EXCLUDED.content_kind,
         reply_to_message_id = EXCLUDED.reply_to_message_id,
-        local_utc_offset_minutes = EXCLUDED.local_utc_offset_minutes,
-        processing_status = 'pending',
-        processed_at = NULL,
-        queued_at = now()
+        local_utc_offset_minutes = CASE
+            WHEN stored.published_at IS DISTINCT FROM EXCLUDED.published_at THEN EXCLUDED.local_utc_offset_minutes
+            ELSE COALESCE(stored.local_utc_offset_minutes, EXCLUDED.local_utc_offset_minutes)
+        END,
+        (processing_status, processed_at, queued_at) = (
+            SELECT CASE WHEN needs_processing THEN 'pending' ELSE stored.processing_status END,
+                   CASE WHEN needs_processing THEN NULL ELSE stored.processed_at END,
+                   CASE WHEN needs_processing THEN now() ELSE stored.queued_at END
+            FROM (SELECT ROW(
+                stored.author_key, stored.author_kind, stored.published_at, stored.text,
+                stored.content_kind, stored.reply_to_message_id
+            ) IS DISTINCT FROM ROW(
+                EXCLUDED.author_key, EXCLUDED.author_kind, EXCLUDED.published_at, EXCLUDED.text,
+                EXCLUDED.content_kind, EXCLUDED.reply_to_message_id
+            ) OR (stored.local_utc_offset_minutes IS NULL AND EXCLUDED.local_utc_offset_minutes IS NOT NULL)
+            AS needs_processing) AS change
+        )
     WHERE COALESCE(EXCLUDED.edited_at, EXCLUDED.published_at)
           >= COALESCE(stored.edited_at, stored.published_at)
-      AND ROW(
+      AND (ROW(
           stored.author_key, stored.author_kind, stored.published_at, stored.edited_at,
-          stored.text, stored.content_kind, stored.reply_to_message_id, stored.local_utc_offset_minutes
+          stored.text, stored.content_kind, stored.reply_to_message_id
       ) IS DISTINCT FROM ROW(
           EXCLUDED.author_key, EXCLUDED.author_kind, EXCLUDED.published_at, EXCLUDED.edited_at,
-          EXCLUDED.text, EXCLUDED.content_kind, EXCLUDED.reply_to_message_id, EXCLUDED.local_utc_offset_minutes
-      )
+          EXCLUDED.text, EXCLUDED.content_kind, EXCLUDED.reply_to_message_id
+      ) OR (stored.local_utc_offset_minutes IS NULL AND EXCLUDED.local_utc_offset_minutes IS NOT NULL))
 """
 
 REPLY_CHAIN = """

@@ -1,10 +1,13 @@
 from datetime import UTC, datetime
+from types import SimpleNamespace
 from unittest import TestCase
+from unittest.mock import Mock
 
 from data_extraction_workflow.db.cases import validate
 from data_extraction_workflow.pipeline.contracts import PROMPT_V2, PROMPT_VERSION
 from data_extraction_workflow.pipeline.openrouter import make_payload, reserve
 from data_extraction_workflow.pipeline.report import routing_metrics
+from data_extraction_workflow.pipeline.run import Corpus
 from data_extraction_workflow.telegram.desktop_export import Message
 
 
@@ -92,3 +95,31 @@ class ExtractionContractTests(TestCase):
         self.assertEqual(result["events"], [
             {**self.event, "quote": self.message.text},
         ])
+
+    def test_accepts_an_unambiguous_singleton_with_a_misnamed_window(self):
+        corpus = Corpus.__new__(Corpus)
+        corpus.by_chat = {1: {55: self.message}}
+        corpus.cases = {}
+        reply = SimpleNamespace(results=[{"window_id": "wrong", "action": "skip", "events": []}])
+        connection = Mock()
+
+        results, cases = corpus.commit_model(connection, "qwen", [(1, 55)], [self.window], reply)
+
+        self.assertFalse(cases)
+        self.assertEqual(results[0]["message_id"], 55)
+        self.assertEqual(results[0]["action"], "skip")
+        connection.execute.assert_called_once()
+
+    def test_rejects_ambiguous_window_ids_in_a_batch(self):
+        corpus = Corpus.__new__(Corpus)
+        windows = [self.window, {**self.window, "window_id": "w1"}]
+        reply = SimpleNamespace(results=[{"window_id": "w0", "action": "skip"}])
+        connection = Mock()
+
+        results, cases = corpus.commit_model(connection, "qwen", [(1, 55), (1, 56)], windows, reply)
+
+        self.assertIsNone(results)
+        self.assertFalse(cases)
+        self.assertTrue(reply.retry)
+        self.assertEqual(reply.error, "window_id_mismatch")
+        connection.execute.assert_not_called()

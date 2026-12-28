@@ -144,6 +144,10 @@ class Corpus:
             values = [r for r in reply.results if isinstance(r, dict) and isinstance(r.get("window_id"), str)]
             raw = {r["window_id"]: r for r in values}
             expected = {w["window_id"] for w in windows}
+            if len(windows) == len(reply.results) == 1 and isinstance(reply.results[0], dict):
+                # A single object can only refer to the one submitted focus.
+                raw = {windows[0]["window_id"]: reply.results[0]}
+                values = reply.results
             if len(values) != len(raw) or raw.keys() != expected:
                 reply.error, reply.retry = "window_id_mismatch", True
                 return None, []
@@ -251,7 +255,8 @@ def _run_locked(connection, *, run_id, budget, workers, qwen_only):
             # One probe batch per endpoint before allowing concurrent paid calls.
             active_limit = lanes if handled < lanes else workers * lanes
             while corpus.ready and not stopped and len(pending) + lanes <= active_limit:
-                if pending and len(corpus.ready) < BATCH_SIZE:
+                # A thin reply frontier still needs independent requests in flight.
+                if len(corpus.ready) < BATCH_SIZE and len(pending) >= min(active_limit, 4 * lanes):
                     break
                 picked = [heapq.heappop(corpus.ready) for _ in range(min(BATCH_SIZE, len(corpus.ready)))]
                 while True:
@@ -288,7 +293,12 @@ def _run_locked(connection, *, run_id, budget, workers, qwen_only):
                     ledger.close(work.call_id, work.reserved, response, results)
                 if response.error:
                     errors += 1
-                    if response.retry and work.attempts < MAX_ATTEMPTS and not stopped:
+                    if response.error == "window_id_mismatch" and len(work.refs) > 1 and not stopped:
+                        # Keep completed dependencies. Retry ambiguous batches with one focus each.
+                        for key, window in zip(work.refs, work.windows, strict=True):
+                            single = [{**window, "window_id": "w0"}]
+                            submit(Work(work.stage, [key], single, make_payload(work.stage, single)))
+                    elif response.retry and work.attempts < MAX_ATTEMPTS and not stopped:
                         sleep(max(response.pause, min(2, 0.3 * work.attempts)) if response.pause < 4 else 4)
                         submit(work)
                     else:

@@ -1,5 +1,4 @@
 [telegram]
-# Replace these placeholders with the actual public chat handles.
-chats = ["@your_france_chat", "@your_italy_chat", "@your_spain_chat"]
+chats = ["@visa_france_chat", "@uk_visa_chat"]
 initial_days = 30
-timezone = "Europe/Moscow"
+timezone = "Asia/Almaty"
