@@ -251,7 +251,8 @@ def _run_locked(connection, *, run_id, budget, workers, qwen_only):
             # One probe batch per endpoint before allowing concurrent paid calls.
             active_limit = lanes if handled < lanes else workers * lanes
             while corpus.ready and not stopped and len(pending) + lanes <= active_limit:
-                if pending and len(corpus.ready) < BATCH_SIZE:
+                # A thin reply frontier still needs independent requests in flight.
+                if len(corpus.ready) < BATCH_SIZE and len(pending) >= min(active_limit, 4 * lanes):
                     break
                 picked = [heapq.heappop(corpus.ready) for _ in range(min(BATCH_SIZE, len(corpus.ready)))]
                 while True:
