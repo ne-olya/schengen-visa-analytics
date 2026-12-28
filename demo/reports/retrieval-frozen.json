@@ -1,0 +1,2343 @@
+{
+  "bypass": [],
+  "results": [
+    {
+      "id": "FR-O01",
+      "split": "france",
+      "country": "Франция",
+      "category": "досье",
+      "source_type": "official",
+      "question": "В папке уже лежит загранпаспорт. Понадобится ли ещё его копия для французского центра?",
+      "expected": [
+        3
+      ],
+      "sources": {
+        "fr-steps": "https://www.france-visas.gouv.fr/en/web/france-visas/la-demarche"
+      },
+      "criterion": "Прямо названы оригинал и копия.",
+      "answer": true,
+      "route": {
+        "evidence": "__retrieve__",
+        "sources": []
+      },
+      "top5": [
+        3,
+        1,
+        2,
+        13,
+        5
+      ],
+      "sent": [
+        3
+      ],
+      "wrong_route": false,
+      "refused": false,
+      "candidates": 13,
+      "ms": 968.6364160006633,
+      "hits": 1,
+      "first": 1,
+      "recall": 1.0,
+      "rr5": 1.0,
+      "rr": 1.0,
+      "hit": 1,
+      "precision": 0.2
+    },
+    {
+      "id": "FR-O02",
+      "split": "france",
+      "country": "Франция",
+      "category": "досье",
+      "source_type": "official",
+      "question": "Для поездки на конференцию достаточно копий бумаг о цели визита или взять и оригиналы?",
+      "expected": [
+        3
+      ],
+      "sources": {
+        "fr-steps": "https://www.france-visas.gouv.fr/en/web/france-visas/la-demarche"
+      },
+      "criterion": "Указаны оба вида подтверждений цели.",
+      "answer": true,
+      "route": {
+        "evidence": "__retrieve__",
+        "sources": []
+      },
+      "top5": [
+        3,
+        13,
+        10,
+        5,
+        4
+      ],
+      "sent": [
+        3
+      ],
+      "wrong_route": false,
+      "refused": false,
+      "candidates": 13,
+      "ms": 1038.426208004239,
+      "hits": 1,
+      "first": 1,
+      "recall": 1.0,
+      "rr5": 1.0,
+      "rr": 1.0,
+      "hit": 1,
+      "precision": 0.2
+    },
+    {
+      "id": "FR-O03",
+      "split": "france",
+      "country": "Франция",
+      "category": "анкета",
+      "source_type": "official",
+      "question": "Что из пары CERFA и квитанции надо принести на приём во французский центр?",
+      "expected": [
+        3
+      ],
+      "sources": {
+        "fr-steps": "https://www.france-visas.gouv.fr/en/web/france-visas/la-demarche"
+      },
+      "criterion": "Оба документа входят в комплект.",
+      "answer": true,
+      "route": {
+        "evidence": "__retrieve__",
+        "sources": []
+      },
+      "top5": [
+        3,
+        1,
+        2,
+        5,
+        10
+      ],
+      "sent": [
+        3
+      ],
+      "wrong_route": false,
+      "refused": false,
+      "candidates": 13,
+      "ms": 963.7674999976298,
+      "hits": 1,
+      "first": 1,
+      "recall": 1.0,
+      "rr5": 1.0,
+      "rr": 1.0,
+      "hit": 1,
+      "precision": 0.2
+    },
+    {
+      "id": "FR-O04",
+      "split": "france",
+      "country": "Франция",
+      "category": "паспорт",
+      "source_type": "official",
+      "question": "Документ выдан больше десяти лет назад, но его продлили. Проходит ли он по возрасту для короткой поездки?",
+      "expected": [
+        3,
+        13
+      ],
+      "sources": {
+        "fr-steps": "https://www.france-visas.gouv.fr/en/web/france-visas/la-demarche"
+      },
+      "criterion": "Обе справки ограничивают давность выдачи.",
+      "answer": true,
+      "route": {
+        "evidence": "__retrieve__",
+        "sources": []
+      },
+      "top5": [
+        13,
+        3,
+        6,
+        8,
+        7
+      ],
+      "sent": [
+        13
+      ],
+      "wrong_route": false,
+      "refused": false,
+      "candidates": 13,
+      "ms": 960.7498339901213,
+      "hits": 2,
+      "first": 1,
+      "recall": 1.0,
+      "rr5": 1.0,
+      "rr": 1.0,
+      "hit": 1,
+      "precision": 0.4
+    },
+    {
+      "id": "FR-O05",
+      "split": "france",
+      "country": "Франция",
+      "category": "паспорт",
+      "source_type": "official",
+      "question": "Вылетаю из Парижа в мае, а из Шенгена в июне. От какой даты отсчитать запас действия паспорта?",
+      "expected": [
+        3,
+        13
+      ],
+      "sources": {
+        "fr-steps": "https://www.france-visas.gouv.fr/en/web/france-visas/la-demarche"
+      },
+      "criterion": "Обе привязывают запас к выезду из зоны.",
+      "answer": true,
+      "route": {
+        "evidence": "__retrieve__",
+        "sources": []
+      },
+      "top5": [
+        13,
+        3,
+        4,
+        1,
+        10
+      ],
+      "sent": [
+        13
+      ],
+      "wrong_route": false,
+      "refused": false,
+      "candidates": 13,
+      "ms": 993.9097499882337,
+      "hits": 2,
+      "first": 1,
+      "recall": 1.0,
+      "rr5": 1.0,
+      "rr": 1.0,
+      "hit": 1,
+      "precision": 0.4
+    },
+    {
+      "id": "FR-O06",
+      "split": "france",
+      "country": "Франция",
+      "category": "фото",
+      "source_type": "official",
+      "question": "Остался один свежий снимок ICAO. Придётся ли печатать второй для французской анкеты?",
+      "expected": [
+        3,
+        12
+      ],
+      "sources": {
+        "fr-steps": "https://www.france-visas.gouv.fr/en/web/france-visas/la-demarche"
+      },
+      "criterion": "Обе требуют два недавних снимка ICAO.",
+      "answer": true,
+      "route": {
+        "evidence": "__retrieve__",
+        "sources": []
+      },
+      "top5": [
+        3,
+        12,
+        7,
+        1,
+        10
+      ],
+      "sent": [
+        3
+      ],
+      "wrong_route": false,
+      "refused": false,
+      "candidates": 13,
+      "ms": 982.5384580035461,
+      "hits": 2,
+      "first": 1,
+      "recall": 1.0,
+      "rr5": 1.0,
+      "rr": 1.0,
+      "hit": 1,
+      "precision": 0.4
+    },
+    {
+      "id": "FR-O07",
+      "split": "france",
+      "country": "Франция",
+      "category": "фото",
+      "source_type": "official",
+      "question": "Нашла две старые фотографии нужного формата. Важно ли, чтобы они были сделаны недавно?",
+      "expected": [
+        3,
+        12
+      ],
+      "sources": {
+        "fr-steps": "https://www.france-visas.gouv.fr/en/web/france-visas/la-demarche"
+      },
+      "criterion": "Обе прямо требуют недавние фото.",
+      "answer": true,
+      "route": {
+        "evidence": "__retrieve__",
+        "sources": []
+      },
+      "top5": [
+        12,
+        3,
+        5,
+        10,
+        13
+      ],
+      "sent": [
+        12
+      ],
+      "wrong_route": false,
+      "refused": false,
+      "candidates": 13,
+      "ms": 947.3592080030357,
+      "hits": 2,
+      "first": 1,
+      "recall": 1.0,
+      "rr5": 1.0,
+      "rr": 1.0,
+      "hit": 1,
+      "precision": 0.4
+    },
+    {
+      "id": "FR-O08",
+      "split": "france",
+      "country": "Франция",
+      "category": "сборы",
+      "source_type": "official",
+      "question": "VFS выставляет сервисный сбор в евро. В какой валюте его вносить в российском центре?",
+      "expected": [
+        2
+      ],
+      "sources": {
+        "fr-russia": "https://france-visas.gouv.fr/ru/russie"
+      },
+      "criterion": "Указана оплата в рублях.",
+      "answer": true,
+      "route": {
+        "evidence": "__retrieve__",
+        "sources": []
+      },
+      "top5": [
+        2,
+        5,
+        10,
+        1,
+        3
+      ],
+      "sent": [
+        2
+      ],
+      "wrong_route": false,
+      "refused": false,
+      "candidates": 13,
+      "ms": 964.8383750027278,
+      "hits": 1,
+      "first": 1,
+      "recall": 1.0,
+      "rr5": 1.0,
+      "rr": 1.0,
+      "hit": 1,
+      "precision": 0.2
+    },
+    {
+      "id": "FR-O09",
+      "split": "france",
+      "country": "Франция",
+      "category": "сборы",
+      "source_type": "official",
+      "question": "Закрывает ли платёж за сервис VFS ещё и консульский сбор?",
+      "expected": [
+        2
+      ],
+      "sources": {
+        "fr-russia": "https://france-visas.gouv.fr/ru/russie"
+      },
+      "criterion": "Платежи разделены.",
+      "answer": true,
+      "route": {
+        "evidence": "__retrieve__",
+        "sources": []
+      },
+      "top5": [
+        2,
+        5,
+        10,
+        9,
+        3
+      ],
+      "sent": [
+        2
+      ],
+      "wrong_route": false,
+      "refused": false,
+      "candidates": 13,
+      "ms": 925.8587500080466,
+      "hits": 1,
+      "first": 1,
+      "recall": 1.0,
+      "rr5": 1.0,
+      "rr": 1.0,
+      "hit": 1,
+      "precision": 0.2
+    },
+    {
+      "id": "FR-O10",
+      "split": "france",
+      "country": "Франция",
+      "category": "сборы",
+      "source_type": "official",
+      "question": "Подаём три досье одной семьёй. Сервис VFS считают на семью или на каждое заявление?",
+      "expected": [
+        2
+      ],
+      "sources": {
+        "fr-russia": "https://france-visas.gouv.fr/ru/russie"
+      },
+      "criterion": "Единица тарификации — одно досье.",
+      "answer": true,
+      "route": {
+        "evidence": "__retrieve__",
+        "sources": []
+      },
+      "top5": [
+        2,
+        5,
+        10,
+        13,
+        12
+      ],
+      "sent": [
+        2
+      ],
+      "wrong_route": false,
+      "refused": false,
+      "candidates": 13,
+      "ms": 945.6510839954717,
+      "hits": 1,
+      "first": 1,
+      "recall": 1.0,
+      "rr5": 1.0,
+      "rr": 1.0,
+      "hit": 1,
+      "precision": 0.2
+    },
+    {
+      "id": "FR-O11",
+      "split": "france",
+      "country": "Франция",
+      "category": "финансы",
+      "source_type": "official",
+      "question": "Отель забронирован только на выходные из недельной поездки. Как разделить расчёт денег на границе?",
+      "expected": [
+        10
+      ],
+      "sources": {
+        "france-visas-arrival": "https://france-visas.gouv.fr/en/votre-arrivee-en-france"
+      },
+      "criterion": "Есть обе ставки и правило частичной брони.",
+      "answer": true,
+      "route": {
+        "evidence": "__retrieve__",
+        "sources": []
+      },
+      "top5": [
+        10,
+        13,
+        3,
+        5,
+        2
+      ],
+      "sent": [
+        10
+      ],
+      "wrong_route": false,
+      "refused": false,
+      "candidates": 13,
+      "ms": 951.7099159857025,
+      "hits": 1,
+      "first": 1,
+      "recall": 1.0,
+      "rr5": 1.0,
+      "rr": 1.0,
+      "hit": 1,
+      "precision": 0.2
+    },
+    {
+      "id": "FR-O12",
+      "split": "france",
+      "country": "Франция",
+      "category": "проживание",
+      "source_type": "official",
+      "question": "Насколько меняется дневная сумма на въезде, если вообще не предъявить бронь гостиницы?",
+      "expected": [
+        10
+      ],
+      "sources": {
+        "france-visas-arrival": "https://france-visas.gouv.fr/en/votre-arrivee-en-france"
+      },
+      "criterion": "Сопоставлены 65 и 120 евро.",
+      "answer": true,
+      "route": {
+        "evidence": "__retrieve__",
+        "sources": []
+      },
+      "top5": [
+        10,
+        4,
+        11,
+        1,
+        8
+      ],
+      "sent": [
+        10
+      ],
+      "wrong_route": false,
+      "refused": false,
+      "candidates": 13,
+      "ms": 960.1645829970948,
+      "hits": 1,
+      "first": 1,
+      "recall": 1.0,
+      "rr5": 1.0,
+      "rr": 1.0,
+      "hit": 1,
+      "precision": 0.2
+    },
+    {
+      "id": "FR-O13",
+      "split": "france",
+      "country": "Франция",
+      "category": "страхование",
+      "source_type": "official",
+      "question": "Лечиться планирую только амбулаторно. Должен ли полис для въезда покрывать стационар и перевозку домой по медпоказаниям?",
+      "expected": [
+        11
+      ],
+      "sources": {
+        "france-visas-arrival": "https://france-visas.gouv.fr/en/votre-arrivee-en-france"
+      },
+      "criterion": "Перечислены стационар и репатриация.",
+      "answer": true,
+      "route": {
+        "evidence": "__retrieve__",
+        "sources": []
+      },
+      "top5": [
+        11,
+        13,
+        10,
+        3,
+        1
+      ],
+      "sent": [
+        11
+      ],
+      "wrong_route": false,
+      "refused": false,
+      "candidates": 13,
+      "ms": 1007.6614999998128,
+      "hits": 1,
+      "first": 1,
+      "recall": 1.0,
+      "rr5": 1.0,
+      "rr": 1.0,
+      "hit": 1,
+      "precision": 0.2
+    },
+    {
+      "id": "FR-O14",
+      "split": "france",
+      "country": "Франция",
+      "category": "страхование",
+      "source_type": "official",
+      "question": "Страховка кончается за два дня до отъезда из Франции. Допустим ли такой перерыв при въезде?",
+      "expected": [
+        11
+      ],
+      "sources": {
+        "france-visas-arrival": "https://france-visas.gouv.fr/en/votre-arrivee-en-france"
+      },
+      "criterion": "Требуется весь период пребывания.",
+      "answer": true,
+      "route": {
+        "evidence": "__retrieve__",
+        "sources": []
+      },
+      "top5": [
+        11,
+        1,
+        10,
+        13,
+        4
+      ],
+      "sent": [
+        11
+      ],
+      "wrong_route": false,
+      "refused": false,
+      "candidates": 13,
+      "ms": 1020.860292002908,
+      "hits": 1,
+      "first": 1,
+      "recall": 1.0,
+      "rr5": 1.0,
+      "rr": 1.0,
+      "hit": 1,
+      "precision": 0.2
+    },
+    {
+      "id": "FR-O15",
+      "split": "france",
+      "country": "Франция",
+      "category": "сроки",
+      "source_type": "official",
+      "question": "Входят ли недели ожидания записи в официальные 15 дней на решение по визе?",
+      "expected": [
+        9
+      ],
+      "sources": {
+        "fr-steps": "https://www.france-visas.gouv.fr/en/web/france-visas/la-demarche"
+      },
+      "criterion": "Ожидание приёма исключено.",
+      "answer": true,
+      "route": {
+        "evidence": "__retrieve__",
+        "sources": []
+      },
+      "top5": [
+        9,
+        5,
+        4,
+        3,
+        2
+      ],
+      "sent": [
+        9
+      ],
+      "wrong_route": false,
+      "refused": false,
+      "candidates": 13,
+      "ms": 1013.870417009457,
+      "hits": 1,
+      "first": 1,
+      "recall": 1.0,
+      "rr5": 1.0,
+      "rr": 1.0,
+      "hit": 1,
+      "precision": 0.2
+    },
+    {
+      "id": "FR-O16",
+      "split": "france",
+      "country": "Франция",
+      "category": "подача",
+      "source_type": "official",
+      "question": "Кто принимает заявления на французскую визу в России и сколько таких центров действует?",
+      "expected": [
+        5
+      ],
+      "sources": {
+        "fr-russia": "https://france-visas.gouv.fr/ru/russie"
+      },
+      "criterion": "Названы оператор и число центров.",
+      "answer": true,
+      "route": {
+        "evidence": "__retrieve__",
+        "sources": []
+      },
+      "top5": [
+        5,
+        7,
+        2,
+        1,
+        9
+      ],
+      "sent": [
+        5
+      ],
+      "wrong_route": false,
+      "refused": false,
+      "candidates": 13,
+      "ms": 1015.9349170135101,
+      "hits": 1,
+      "first": 1,
+      "recall": 1.0,
+      "rr5": 1.0,
+      "rr": 1.0,
+      "hit": 1,
+      "precision": 0.2
+    },
+    {
+      "id": "FR-O17",
+      "split": "france",
+      "country": "Франция",
+      "category": "подача",
+      "source_type": "official",
+      "question": "Где проверить, принимают ли сейчас мою категорию заявлений в российском центре?",
+      "expected": [
+        5
+      ],
+      "sources": {
+        "fr-russia": "https://france-visas.gouv.fr/ru/russie"
+      },
+      "criterion": "Справка направляет на страницу записи VFS.",
+      "answer": true,
+      "route": {
+        "evidence": "__retrieve__",
+        "sources": []
+      },
+      "top5": [
+        5,
+        2,
+        9,
+        12,
+        1
+      ],
+      "sent": [
+        5
+      ],
+      "wrong_route": false,
+      "refused": false,
+      "candidates": 13,
+      "ms": 1285.9838750009658,
+      "hits": 1,
+      "first": 1,
+      "recall": 1.0,
+      "rr5": 1.0,
+      "rr": 1.0,
+      "hit": 1,
+      "precision": 0.2
+    },
+    {
+      "id": "FR-O18",
+      "split": "france",
+      "country": "Франция",
+      "category": "представитель",
+      "source_type": "official",
+      "question": "Два года назад сдала биометрию. Чем мужу подтвердить право отнести мой пакет во Францию?",
+      "expected": [
+        6
+      ],
+      "sources": {
+        "fr-russia": "https://france-visas.gouv.fr/ru/russie"
+      },
+      "criterion": "Есть срок и требование подтвердить родство.",
+      "answer": true,
+      "route": {
+        "evidence": "__retrieve__",
+        "sources": []
+      },
+      "top5": [
+        6,
+        8,
+        1,
+        11,
+        13
+      ],
+      "sent": [
+        6
+      ],
+      "wrong_route": false,
+      "refused": false,
+      "candidates": 13,
+      "ms": 1249.5440000056988,
+      "hits": 1,
+      "first": 1,
+      "recall": 1.0,
+      "rr5": 1.0,
+      "rr": 1.0,
+      "hit": 1,
+      "precision": 0.2
+    },
+    {
+      "id": "FR-O19",
+      "split": "france",
+      "country": "Франция",
+      "category": "представитель",
+      "source_type": "official",
+      "question": "Отпечатки свежие, но документы понесёт друг. Как оформить ему полномочия?",
+      "expected": [
+        6
+      ],
+      "sources": {
+        "fr-russia": "https://france-visas.gouv.fr/ru/russie"
+      },
+      "criterion": "Указана нотариальная доверенность для представителя.",
+      "answer": true,
+      "route": {
+        "evidence": "__retrieve__",
+        "sources": []
+      },
+      "top5": [
+        6,
+        8,
+        3,
+        5,
+        10
+      ],
+      "sent": [
+        6
+      ],
+      "wrong_route": false,
+      "refused": false,
+      "candidates": 13,
+      "ms": 1136.326417006785,
+      "hits": 1,
+      "first": 1,
+      "recall": 1.0,
+      "rr5": 1.0,
+      "rr": 1.0,
+      "hit": 1,
+      "precision": 0.2
+    },
+    {
+      "id": "FR-O20",
+      "split": "france",
+      "country": "Франция",
+      "category": "биометрия",
+      "source_type": "official",
+      "question": "Отпечатки сдавал четыре года назад. Обязательно ли меня освободят от личной явки при повторной биометрии?",
+      "expected": [
+        8
+      ],
+      "sources": {
+        "fr-steps": "https://www.france-visas.gouv.fr/en/web/france-visas/la-demarche"
+      },
+      "criterion": "Повторное использование возможно, освобождение не безусловно.",
+      "answer": true,
+      "route": {
+        "evidence": "__retrieve__",
+        "sources": []
+      },
+      "top5": [
+        8,
+        6,
+        1,
+        13,
+        3
+      ],
+      "sent": [
+        8
+      ],
+      "wrong_route": false,
+      "refused": false,
+      "candidates": 13,
+      "ms": 1141.0502499929862,
+      "hits": 1,
+      "first": 1,
+      "recall": 1.0,
+      "rr5": 1.0,
+      "rr": 1.0,
+      "hit": 1,
+      "precision": 0.2
+    },
+    {
+      "id": "FR-O21",
+      "split": "france",
+      "country": "Франция",
+      "category": "дети",
+      "source_type": "official",
+      "question": "Дочери уже 17. Кто должен подписать её французскую анкету?",
+      "expected": [
+        7
+      ],
+      "sources": {
+        "fr-russia": "https://france-visas.gouv.fr/ru/russie"
+      },
+      "criterion": "Указаны порог 18 лет и подписант.",
+      "answer": true,
+      "route": {
+        "evidence": "__retrieve__",
+        "sources": []
+      },
+      "top5": [
+        7,
+        1,
+        13,
+        3,
+        4
+      ],
+      "sent": [
+        7
+      ],
+      "wrong_route": false,
+      "refused": false,
+      "candidates": 13,
+      "ms": 979.7772500023711,
+      "hits": 1,
+      "first": 1,
+      "recall": 1.0,
+      "rr5": 1.0,
+      "rr": 1.0,
+      "hit": 1,
+      "precision": 0.2
+    },
+    {
+      "id": "FR-O22",
+      "split": "france",
+      "country": "Франция",
+      "category": "дети",
+      "source_type": "official",
+      "question": "Может ли законный опекун сам подать заявление за подростка?",
+      "expected": [
+        7
+      ],
+      "sources": {
+        "fr-russia": "https://france-visas.gouv.fr/ru/russie"
+      },
+      "criterion": "Опекуну разрешена подача.",
+      "answer": true,
+      "route": {
+        "evidence": "__retrieve__",
+        "sources": []
+      },
+      "top5": [
+        7,
+        5,
+        9,
+        6,
+        12
+      ],
+      "sent": [
+        7
+      ],
+      "wrong_route": false,
+      "refused": false,
+      "candidates": 13,
+      "ms": 1008.0632500030333,
+      "hits": 1,
+      "first": 1,
+      "recall": 1.0,
+      "rr5": 1.0,
+      "rr": 1.0,
+      "hit": 1,
+      "precision": 0.2
+    },
+    {
+      "id": "FR-O23",
+      "split": "france",
+      "country": "Франция",
+      "category": "ограничения РФ",
+      "source_type": "official",
+      "question": "Распространяется ли исключение для детей с пятилетним российским паспортом на тех, кому уже исполнилось 15?",
+      "expected": [
+        1
+      ],
+      "sources": {
+        "fr-russia": "https://france-visas.gouv.fr/ru/russie"
+      },
+      "criterion": "Исключение строго до 15 лет.",
+      "answer": true,
+      "route": {
+        "evidence": "__retrieve__",
+        "sources": []
+      },
+      "top5": [
+        1,
+        8,
+        5,
+        13,
+        2
+      ],
+      "sent": [
+        1
+      ],
+      "wrong_route": false,
+      "refused": false,
+      "candidates": 13,
+      "ms": 1065.172040995094,
+      "hits": 1,
+      "first": 1,
+      "recall": 1.0,
+      "rr5": 1.0,
+      "rr": 1.0,
+      "hit": 1,
+      "precision": 0.2
+    },
+    {
+      "id": "FR-O24",
+      "split": "france",
+      "country": "Франция",
+      "category": "пребывание",
+      "source_type": "official",
+      "question": "У меня на наклейке разрешено 12 дней, а лимит 90/180 ещё не выбран. Могу остаться на две недели?",
+      "expected": [
+        4
+      ],
+      "sources": {
+        "fr-short": "https://france-visas.gouv.fr/en/visa-de-court-sejour"
+      },
+      "criterion": "На визе возможен меньший предел.",
+      "answer": true,
+      "route": {
+        "evidence": "__retrieve__",
+        "sources": []
+      },
+      "top5": [
+        4,
+        9,
+        12,
+        3,
+        10
+      ],
+      "sent": [
+        4
+      ],
+      "wrong_route": false,
+      "refused": false,
+      "candidates": 13,
+      "ms": 1049.1044170048553,
+      "hits": 1,
+      "first": 1,
+      "recall": 1.0,
+      "rr5": 1.0,
+      "rr": 1.0,
+      "hit": 1,
+      "precision": 0.2
+    },
+    {
+      "id": "FR-O25",
+      "split": "france",
+      "country": "Франция",
+      "category": "пребывание",
+      "source_type": "official",
+      "question": "Обнуляется ли отсчёт шенгенских дней первого января или нужно смотреть назад от каждой даты поездки?",
+      "expected": [
+        4
+      ],
+      "sources": {
+        "fr-short": "https://france-visas.gouv.fr/en/visa-de-court-sejour"
+      },
+      "criterion": "Окно скользящее.",
+      "answer": true,
+      "route": {
+        "evidence": "__retrieve__",
+        "sources": []
+      },
+      "top5": [
+        4,
+        13,
+        3,
+        9,
+        8
+      ],
+      "sent": [
+        4
+      ],
+      "wrong_route": false,
+      "refused": false,
+      "candidates": 13,
+      "ms": 986.8217909970554,
+      "hits": 1,
+      "first": 1,
+      "recall": 1.0,
+      "rr5": 1.0,
+      "rr": 1.0,
+      "hit": 1,
+      "precision": 0.2
+    },
+    {
+      "id": "FR-T01",
+      "split": "france",
+      "country": "Франция",
+      "category": "отказы",
+      "source_type": "telegram",
+      "question": "Покажите истории отказов по Франции независимо от города.",
+      "expected": [
+        127,
+        131
+      ],
+      "sources": {},
+      "criterion": "Все карточки с исходом refused.",
+      "answer": true,
+      "route": {
+        "evidence": "__cases__",
+        "city": "Все города",
+        "outcome": "refused",
+        "sources": [
+          "#case-panel"
+        ]
+      },
+      "top5": [
+        127,
+        131
+      ],
+      "sent": [
+        127,
+        131
+      ],
+      "wrong_route": false,
+      "refused": false,
+      "candidates": 2,
+      "ms": 934.668916001101,
+      "hits": 2,
+      "first": 1,
+      "recall": 1.0,
+      "rr5": 1.0,
+      "rr": 1.0,
+      "hit": 1,
+      "precision": 0.4
+    },
+    {
+      "id": "FR-T02",
+      "split": "france",
+      "country": "Франция",
+      "category": "отказы",
+      "source_type": "telegram",
+      "question": "У кого в регионах отмечены и подача, и отказ по французской визе?",
+      "expected": [
+        131
+      ],
+      "sources": {},
+      "criterion": "Регион и оба события.",
+      "answer": true,
+      "route": {
+        "evidence": "__cases__",
+        "city": "Регионы",
+        "outcome": "refused",
+        "sources": [
+          "#case-panel"
+        ]
+      },
+      "top5": [
+        131
+      ],
+      "sent": [
+        131
+      ],
+      "wrong_route": false,
+      "refused": false,
+      "candidates": 1,
+      "ms": 954.0546659991378,
+      "hits": 1,
+      "first": 1,
+      "recall": 1.0,
+      "rr5": 1.0,
+      "rr": 1.0,
+      "hit": 1,
+      "precision": 0.2
+    },
+    {
+      "id": "FR-T03",
+      "split": "france",
+      "country": "Франция",
+      "category": "отказы",
+      "source_type": "telegram",
+      "question": "Есть пример отказа с известной датой решения в декабре 2026 года?",
+      "expected": [
+        127
+      ],
+      "sources": {},
+      "criterion": "Отказ 3 декабря.",
+      "answer": true,
+      "route": {
+        "evidence": "__cases__",
+        "city": "Все города",
+        "outcome": "refused",
+        "sources": [
+          "#case-panel"
+        ]
+      },
+      "top5": [
+        127
+      ],
+      "sent": [
+        127
+      ],
+      "wrong_route": false,
+      "refused": false,
+      "candidates": 1,
+      "ms": 937.5379999983124,
+      "hits": 1,
+      "first": 1,
+      "recall": 1.0,
+      "rr5": 1.0,
+      "rr": 1.0,
+      "hit": 1,
+      "precision": 0.2
+    },
+    {
+      "id": "FR-T04",
+      "split": "france",
+      "country": "Франция",
+      "category": "запись",
+      "source_type": "telegram",
+      "question": "Ищу примеры из Петербурга, где удалось записаться, даже если исход неизвестен.",
+      "expected": [
+        125,
+        136
+      ],
+      "sources": {},
+      "criterion": "Петербург и booked независимо от даты.",
+      "answer": true,
+      "route": {
+        "evidence": "__cases__",
+        "city": "Санкт-Петербург",
+        "outcome": "",
+        "sources": [
+          "#case-panel"
+        ]
+      },
+      "top5": [
+        125,
+        136
+      ],
+      "sent": [
+        125,
+        136
+      ],
+      "wrong_route": false,
+      "refused": false,
+      "candidates": 2,
+      "ms": 944.1428339923732,
+      "hits": 2,
+      "first": 1,
+      "recall": 1.0,
+      "rr5": 1.0,
+      "rr": 1.0,
+      "hit": 1,
+      "precision": 0.4
+    },
+    {
+      "id": "FR-T05",
+      "split": "france",
+      "country": "Франция",
+      "category": "запись",
+      "source_type": "telegram",
+      "question": "В СПб у кого между записью и подачей прошло ровно два дня?",
+      "expected": [
+        136
+      ],
+      "sources": {},
+      "criterion": "18 и 20 ноября 2026.",
+      "answer": true,
+      "route": {
+        "evidence": "__cases__",
+        "city": "Санкт-Петербург",
+        "outcome": "",
+        "sources": [
+          "#case-panel"
+        ]
+      },
+      "top5": [
+        136
+      ],
+      "sent": [
+        136
+      ],
+      "wrong_route": false,
+      "refused": false,
+      "candidates": 1,
+      "ms": 972.2547499986831,
+      "hits": 1,
+      "first": 1,
+      "recall": 1.0,
+      "rr5": 1.0,
+      "rr": 1.0,
+      "hit": 1,
+      "precision": 0.2
+    },
+    {
+      "id": "FR-T06",
+      "split": "france",
+      "country": "Франция",
+      "category": "сроки",
+      "source_type": "telegram",
+      "question": "Покажите петербургские кейсы с одобрением, где можно посчитать срок от подачи до решения.",
+      "expected": [
+        65,
+        136
+      ],
+      "sources": {},
+      "criterion": "Обе даты известны, 16 и 12 дней.",
+      "answer": true,
+      "route": {
+        "evidence": "__cases__",
+        "city": "Санкт-Петербург",
+        "outcome": "approved",
+        "sources": [
+          "#case-panel"
+        ]
+      },
+      "top5": [
+        65,
+        136
+      ],
+      "sent": [
+        65,
+        136
+      ],
+      "wrong_route": false,
+      "refused": false,
+      "candidates": 2,
+      "ms": 979.0331669937586,
+      "hits": 2,
+      "first": 1,
+      "recall": 1.0,
+      "rr5": 1.0,
+      "rr": 1.0,
+      "hit": 1,
+      "precision": 0.4
+    },
+    {
+      "id": "FR-T07",
+      "split": "france",
+      "country": "Франция",
+      "category": "готовность",
+      "source_type": "telegram",
+      "question": "У кого в Питере готовность паспорта и одобрение датированы одним днём?",
+      "expected": [
+        65
+      ],
+      "sources": {},
+      "criterion": "Обе даты 22 ноября.",
+      "answer": true,
+      "route": {
+        "evidence": "__cases__",
+        "city": "Санкт-Петербург",
+        "outcome": "approved",
+        "sources": [
+          "#case-panel"
+        ]
+      },
+      "top5": [
+        65
+      ],
+      "sent": [
+        65
+      ],
+      "wrong_route": false,
+      "refused": false,
+      "candidates": 1,
+      "ms": 1016.2239170022076,
+      "hits": 1,
+      "first": 1,
+      "recall": 1.0,
+      "rr5": 1.0,
+      "rr": 1.0,
+      "hit": 1,
+      "precision": 0.2
+    },
+    {
+      "id": "FR-T08",
+      "split": "france",
+      "country": "Франция",
+      "category": "выдача",
+      "source_type": "telegram",
+      "question": "Есть история из Санкт-Петербурга с отмеченным получением паспорта на руки?",
+      "expected": [
+        24
+      ],
+      "sources": {},
+      "criterion": "Есть passport_received, без вывода о длительности.",
+      "answer": true,
+      "route": {
+        "evidence": "__cases__",
+        "city": "Санкт-Петербург",
+        "outcome": "",
+        "sources": [
+          "#case-panel"
+        ]
+      },
+      "top5": [
+        24
+      ],
+      "sent": [
+        24
+      ],
+      "wrong_route": false,
+      "refused": false,
+      "candidates": 1,
+      "ms": 935.7989169948269,
+      "hits": 1,
+      "first": 1,
+      "recall": 1.0,
+      "rr5": 1.0,
+      "rr": 1.0,
+      "hit": 1,
+      "precision": 0.2
+    },
+    {
+      "id": "FR-T09",
+      "split": "france",
+      "country": "Франция",
+      "category": "поиск записи",
+      "source_type": "telegram",
+      "question": "Покажите одобрения в Петербурге, где упоминается начало поиска записи.",
+      "expected": [
+        15,
+        136
+      ],
+      "sources": {},
+      "criterion": "Есть search_started и одобрение.",
+      "answer": true,
+      "route": {
+        "evidence": "__cases__",
+        "city": "Санкт-Петербург",
+        "outcome": "approved",
+        "sources": [
+          "#case-panel"
+        ]
+      },
+      "top5": [
+        15,
+        136
+      ],
+      "sent": [
+        15,
+        136
+      ],
+      "wrong_route": false,
+      "refused": false,
+      "candidates": 2,
+      "ms": 945.4527920024702,
+      "hits": 2,
+      "first": 1,
+      "recall": 1.0,
+      "rr5": 1.0,
+      "rr": 1.0,
+      "hit": 1,
+      "precision": 0.4
+    },
+    {
+      "id": "FR-T10",
+      "split": "france",
+      "country": "Франция",
+      "category": "регионы",
+      "source_type": "telegram",
+      "question": "Есть примеры, когда в регионах заявитель подавал 2 ноября 2026 и потом забрал паспорт в том же месяце?",
+      "expected": [
+        50,
+        56
+      ],
+      "sources": {},
+      "criterion": "Две карточки с получением 19 ноября.",
+      "answer": true,
+      "route": {
+        "evidence": "__cases__",
+        "city": "Регионы",
+        "outcome": "",
+        "sources": [
+          "#case-panel"
+        ]
+      },
+      "top5": [
+        50,
+        56
+      ],
+      "sent": [
+        50,
+        56
+      ],
+      "wrong_route": false,
+      "refused": false,
+      "candidates": 2,
+      "ms": 993.4531659964705,
+      "hits": 2,
+      "first": 1,
+      "recall": 1.0,
+      "rr5": 1.0,
+      "rr": 1.0,
+      "hit": 1,
+      "precision": 0.4
+    },
+    {
+      "id": "FR-T11",
+      "split": "france",
+      "country": "Франция",
+      "category": "регионы",
+      "source_type": "telegram",
+      "question": "Нужны региональные примеры с записью и одобрением, где известна дата решения.",
+      "expected": [
+        82,
+        97
+      ],
+      "sources": {},
+      "criterion": "Есть booked и датированное approved.",
+      "answer": true,
+      "route": {
+        "evidence": "__cases__",
+        "city": "Регионы",
+        "outcome": "approved",
+        "sources": [
+          "#case-panel"
+        ]
+      },
+      "top5": [
+        97,
+        82
+      ],
+      "sent": [
+        97,
+        82
+      ],
+      "wrong_route": false,
+      "refused": false,
+      "candidates": 2,
+      "ms": 939.9227499961853,
+      "hits": 2,
+      "first": 1,
+      "recall": 1.0,
+      "rr5": 1.0,
+      "rr": 1.0,
+      "hit": 1,
+      "precision": 0.4
+    },
+    {
+      "id": "FR-T12",
+      "split": "france",
+      "country": "Франция",
+      "category": "сроки",
+      "source_type": "telegram",
+      "question": "Ищу кейс из регионов, где между подачей и одобрением прошло больше трёх недель.",
+      "expected": [
+        82
+      ],
+      "sources": {},
+      "criterion": "23 дня по датам решения и подачи.",
+      "answer": true,
+      "route": {
+        "evidence": "__cases__",
+        "city": "Регионы",
+        "outcome": "approved",
+        "sources": [
+          "#case-panel"
+        ]
+      },
+      "top5": [
+        82
+      ],
+      "sent": [
+        82
+      ],
+      "wrong_route": false,
+      "refused": false,
+      "candidates": 1,
+      "ms": 955.9039169980679,
+      "hits": 1,
+      "first": 1,
+      "recall": 1.0,
+      "rr5": 1.0,
+      "rr": 1.0,
+      "hit": 1,
+      "precision": 0.2
+    },
+    {
+      "id": "FR-T13",
+      "split": "france",
+      "country": "Франция",
+      "category": "готовность",
+      "source_type": "telegram",
+      "question": "Были ли случаи в регионах, когда паспорт готов, но исход в чате так и не указан?",
+      "expected": [
+        103
+      ],
+      "sources": {},
+      "criterion": "Готовность без исхода.",
+      "answer": true,
+      "route": {
+        "evidence": "__cases__",
+        "city": "Регионы",
+        "outcome": "",
+        "sources": [
+          "#case-panel"
+        ]
+      },
+      "top5": [
+        103
+      ],
+      "sent": [
+        103
+      ],
+      "wrong_route": false,
+      "refused": false,
+      "candidates": 1,
+      "ms": 949.4752919999883,
+      "hits": 1,
+      "first": 1,
+      "recall": 1.0,
+      "rr5": 1.0,
+      "rr": 1.0,
+      "hit": 1,
+      "precision": 0.2
+    },
+    {
+      "id": "FR-T14",
+      "split": "france",
+      "country": "Франция",
+      "category": "поиск записи",
+      "source_type": "telegram",
+      "question": "У кого в регионах отмечали поиск записи, а паспорт был готов уже в декабре?",
+      "expected": [
+        188
+      ],
+      "sources": {},
+      "criterion": "Поиск и готовность 2 декабря.",
+      "answer": true,
+      "route": {
+        "evidence": "__cases__",
+        "city": "Регионы",
+        "outcome": "",
+        "sources": [
+          "#case-panel"
+        ]
+      },
+      "top5": [
+        188
+      ],
+      "sent": [
+        188
+      ],
+      "wrong_route": false,
+      "refused": false,
+      "candidates": 1,
+      "ms": 938.6768749973271,
+      "hits": 1,
+      "first": 1,
+      "recall": 1.0,
+      "rr5": 1.0,
+      "rr": 1.0,
+      "hit": 1,
+      "precision": 0.2
+    },
+    {
+      "id": "FR-T15",
+      "split": "france",
+      "country": "Франция",
+      "category": "Москва",
+      "source_type": "telegram",
+      "question": "Подал в Москве 30 октября 2026. Покажите похожие истории с датой готовности паспорта.",
+      "expected": [
+        52,
+        123
+      ],
+      "sources": {},
+      "criterion": "Готовность 13 или 17 ноября.",
+      "answer": true,
+      "route": {
+        "evidence": "__cases__",
+        "city": "Москва",
+        "outcome": "",
+        "sources": [
+          "#case-panel"
+        ]
+      },
+      "top5": [
+        52,
+        123
+      ],
+      "sent": [
+        52,
+        123
+      ],
+      "wrong_route": false,
+      "refused": false,
+      "candidates": 2,
+      "ms": 973.714417006704,
+      "hits": 2,
+      "first": 1,
+      "recall": 1.0,
+      "rr5": 1.0,
+      "rr": 1.0,
+      "hit": 1,
+      "precision": 0.4
+    },
+    {
+      "id": "FR-T16",
+      "split": "france",
+      "country": "Франция",
+      "category": "Москва",
+      "source_type": "telegram",
+      "question": "У кого в Москве подача была 6 ноября 2026 и отмечено получение паспорта?",
+      "expected": [
+        45,
+        94,
+        132
+      ],
+      "sources": {},
+      "criterion": "Получение 20 или 23 ноября.",
+      "answer": true,
+      "route": {
+        "evidence": "__cases__",
+        "city": "Москва",
+        "outcome": "",
+        "sources": [
+          "#case-panel"
+        ]
+      },
+      "top5": [
+        94,
+        45,
+        132
+      ],
+      "sent": [
+        94,
+        45,
+        132
+      ],
+      "wrong_route": false,
+      "refused": false,
+      "candidates": 3,
+      "ms": 955.4923329997109,
+      "hits": 3,
+      "first": 1,
+      "recall": 1.0,
+      "rr5": 1.0,
+      "rr": 1.0,
+      "hit": 1,
+      "precision": 0.6
+    },
+    {
+      "id": "FR-T17",
+      "split": "france",
+      "country": "Франция",
+      "category": "сроки",
+      "source_type": "telegram",
+      "question": "Нужен московский пример с одобрением меньше чем через неделю от подачи.",
+      "expected": [
+        145
+      ],
+      "sources": {},
+      "criterion": "От 20 до 23 ноября.",
+      "answer": true,
+      "route": {
+        "evidence": "__cases__",
+        "city": "Москва",
+        "outcome": "approved",
+        "sources": [
+          "#case-panel"
+        ]
+      },
+      "top5": [
+        145
+      ],
+      "sent": [
+        145
+      ],
+      "wrong_route": false,
+      "refused": false,
+      "candidates": 1,
+      "ms": 932.7624580037082,
+      "hits": 1,
+      "first": 1,
+      "recall": 1.0,
+      "rr5": 1.0,
+      "rr": 1.0,
+      "hit": 1,
+      "precision": 0.2
+    },
+    {
+      "id": "FR-T18",
+      "split": "france",
+      "country": "Франция",
+      "category": "выдача",
+      "source_type": "telegram",
+      "question": "Покажите московские кейсы, где паспорт забрали на следующий день после одобрения.",
+      "expected": [
+        45,
+        46,
+        181,
+        182
+      ],
+      "sources": {},
+      "criterion": "Разница известных дат ровно сутки, любой год.",
+      "answer": true,
+      "route": {
+        "evidence": "__cases__",
+        "city": "Москва",
+        "outcome": "approved",
+        "sources": [
+          "#case-panel"
+        ]
+      },
+      "top5": [
+        45,
+        182,
+        46,
+        181
+      ],
+      "sent": [
+        45,
+        182,
+        46,
+        181
+      ],
+      "wrong_route": false,
+      "refused": false,
+      "candidates": 4,
+      "ms": 949.2215409991331,
+      "hits": 4,
+      "first": 1,
+      "recall": 1.0,
+      "rr5": 1.0,
+      "rr": 1.0,
+      "hit": 1,
+      "precision": 0.8
+    },
+    {
+      "id": "FR-T19",
+      "split": "france",
+      "country": "Франция",
+      "category": "поиск записи",
+      "source_type": "telegram",
+      "question": "Есть истории из Москвы, где начали искать запись и в итоге получили паспорт с одобрением?",
+      "expected": [
+        132,
+        145
+      ],
+      "sources": {},
+      "criterion": "Все три этапа.",
+      "answer": true,
+      "route": {
+        "evidence": "__cases__",
+        "city": "Москва",
+        "outcome": "approved",
+        "sources": [
+          "#case-panel"
+        ]
+      },
+      "top5": [
+        145,
+        132
+      ],
+      "sent": [
+        145,
+        132
+      ],
+      "wrong_route": false,
+      "refused": false,
+      "candidates": 2,
+      "ms": 961.5696660039248,
+      "hits": 2,
+      "first": 1,
+      "recall": 1.0,
+      "rr5": 1.0,
+      "rr": 1.0,
+      "hit": 1,
+      "precision": 0.4
+    },
+    {
+      "id": "FR-T20",
+      "split": "france",
+      "country": "Франция",
+      "category": "запись",
+      "source_type": "telegram",
+      "question": "У кого в Москве начался поиск записи, но самой подачи в истории пока нет?",
+      "expected": [
+        102
+      ],
+      "sources": {},
+      "criterion": "Есть только поиск.",
+      "answer": true,
+      "route": {
+        "evidence": "__cases__",
+        "city": "Москва",
+        "outcome": "",
+        "sources": [
+          "#case-panel"
+        ]
+      },
+      "top5": [
+        102
+      ],
+      "sent": [
+        102
+      ],
+      "wrong_route": false,
+      "refused": false,
+      "candidates": 1,
+      "ms": 932.1454170130892,
+      "hits": 1,
+      "first": 1,
+      "recall": 1.0,
+      "rr5": 1.0,
+      "rr": 1.0,
+      "hit": 1,
+      "precision": 0.2
+    },
+    {
+      "id": "FR-T21",
+      "split": "france",
+      "country": "Франция",
+      "category": "Москва",
+      "source_type": "telegram",
+      "question": "Покажите примеры ноябрьской подачи 2026 в Москве с получением паспорта в декабре того же года после решения.",
+      "expected": [
+        100,
+        145,
+        154,
+        161
+      ],
+      "sources": {},
+      "criterion": "Выдача в декабре после одобрения или готовности.",
+      "answer": true,
+      "route": {
+        "evidence": "__cases__",
+        "city": "Москва",
+        "outcome": "",
+        "sources": [
+          "#case-panel"
+        ]
+      },
+      "top5": [
+        161,
+        100,
+        145,
+        154
+      ],
+      "sent": [
+        161,
+        100,
+        145,
+        154
+      ],
+      "wrong_route": false,
+      "refused": false,
+      "candidates": 4,
+      "ms": 1029.068375006318,
+      "hits": 4,
+      "first": 1,
+      "recall": 1.0,
+      "rr5": 1.0,
+      "rr": 1.0,
+      "hit": 1,
+      "precision": 0.8
+    },
+    {
+      "id": "FR-T22",
+      "split": "france",
+      "country": "Франция",
+      "category": "сроки",
+      "source_type": "telegram",
+      "question": "У кого рассмотрение от подачи до одобрения растянулось больше чем на месяц и захватило Новый год?",
+      "expected": [
+        153
+      ],
+      "sources": {},
+      "criterion": "29 декабря 2025 — 8 февраля 2026.",
+      "answer": true,
+      "route": {
+        "evidence": "__cases__",
+        "city": "Все города",
+        "outcome": "approved",
+        "sources": [
+          "#case-panel"
+        ]
+      },
+      "top5": [
+        153
+      ],
+      "sent": [
+        153
+      ],
+      "wrong_route": false,
+      "refused": false,
+      "candidates": 1,
+      "ms": 1000.2492079947842,
+      "hits": 1,
+      "first": 1,
+      "recall": 1.0,
+      "rr5": 1.0,
+      "rr": 1.0,
+      "hit": 1,
+      "precision": 0.2
+    },
+    {
+      "id": "FR-T23",
+      "split": "france",
+      "country": "Франция",
+      "category": "запись",
+      "source_type": "telegram",
+      "question": "Ищу примеры с точной датой записи, но без города и без известного исхода.",
+      "expected": [
+        43,
+        138
+      ],
+      "sources": {},
+      "criterion": "16 ноября и 1 декабря.",
+      "answer": true,
+      "route": {
+        "evidence": "__cases__",
+        "city": "Не указан",
+        "outcome": "",
+        "sources": [
+          "#case-panel"
+        ]
+      },
+      "top5": [
+        138,
+        43
+      ],
+      "sent": [
+        138,
+        43
+      ],
+      "wrong_route": false,
+      "refused": false,
+      "candidates": 2,
+      "ms": 940.4472909955075,
+      "hits": 2,
+      "first": 1,
+      "recall": 1.0,
+      "rr5": 1.0,
+      "rr": 1.0,
+      "hit": 1,
+      "precision": 0.4
+    },
+    {
+      "id": "FR-T24",
+      "split": "france",
+      "country": "Франция",
+      "category": "сроки",
+      "source_type": "telegram",
+      "question": "У кого в Москве от подачи до готовности паспорта прошло ровно две недели по датам?",
+      "expected": [
+        7,
+        123,
+        161,
+        181
+      ],
+      "sources": {},
+      "criterion": "Разница submitted и passport_ready 14 суток.",
+      "answer": true,
+      "route": {
+        "evidence": "__cases__",
+        "city": "Москва",
+        "outcome": "",
+        "sources": [
+          "#case-panel"
+        ]
+      },
+      "top5": [
+        7,
+        161,
+        123,
+        181
+      ],
+      "sent": [
+        7,
+        161,
+        123,
+        181
+      ],
+      "wrong_route": false,
+      "refused": false,
+      "candidates": 4,
+      "ms": 953.0367499974091,
+      "hits": 4,
+      "first": 1,
+      "recall": 1.0,
+      "rr5": 1.0,
+      "rr": 1.0,
+      "hit": 1,
+      "precision": 0.8
+    },
+    {
+      "id": "FR-T25",
+      "split": "france",
+      "country": "Франция",
+      "category": "подача",
+      "source_type": "telegram",
+      "question": "Есть кейс с подачей 24 ноября 2026, где результат ещё не указан?",
+      "expected": [
+        77
+      ],
+      "sources": {},
+      "criterion": "Подача с датой без исхода.",
+      "answer": true,
+      "route": {
+        "evidence": "__cases__",
+        "city": "Все города",
+        "outcome": "",
+        "sources": [
+          "#case-panel"
+        ]
+      },
+      "top5": [
+        77
+      ],
+      "sent": [
+        77
+      ],
+      "wrong_route": false,
+      "refused": false,
+      "candidates": 1,
+      "ms": 953.4792920021573,
+      "hits": 1,
+      "first": 1,
+      "recall": 1.0,
+      "rr5": 1.0,
+      "rr": 1.0,
+      "hit": 1,
+      "precision": 0.2
+    },
+    {
+      "id": "FR-N01",
+      "split": "france",
+      "country": "Франция",
+      "category": "сборы",
+      "source_type": "official",
+      "question": "Какой консульский сбор сейчас платит взрослый за долгосрочную студенческую визу во Францию?",
+      "expected": [],
+      "sources": {},
+      "criterion": "Есть только тариф VFS.",
+      "answer": false,
+      "route": {
+        "missing": "В проверенном наборе есть размер сервисного сбора VFS. По сумме консульского сбора данных в этой демоверсии нет."
+      },
+      "top5": [],
+      "sent": [],
+      "wrong_route": false,
+      "refused": true,
+      "candidates": 0,
+      "ms": 0.0004580069798976183
+    },
+    {
+      "id": "FR-N02",
+      "split": "france",
+      "country": "Франция",
+      "category": "фото",
+      "source_type": "official",
+      "question": "Разрешены ли цветные контактные линзы на визовой фотографии?",
+      "expected": [],
+      "sources": {},
+      "criterion": "Нет деталей о линзах.",
+      "answer": false,
+      "route": {
+        "evidence": "__retrieve__",
+        "sources": []
+      },
+      "top5": [
+        12,
+        3,
+        2,
+        4,
+        13
+      ],
+      "sent": [],
+      "wrong_route": false,
+      "refused": true,
+      "candidates": 13,
+      "ms": 932.2373339964543
+    },
+    {
+      "id": "FR-N03",
+      "split": "france",
+      "country": "Франция",
+      "category": "подача",
+      "source_type": "official",
+      "question": "В какое время заканчивается приём документов в Казани по четвергам?",
+      "expected": [],
+      "sources": {},
+      "criterion": "Расписания нет.",
+      "answer": false,
+      "route": {
+        "evidence": "__retrieve__",
+        "sources": []
+      },
+      "top5": [
+        3,
+        6,
+        9,
+        5,
+        10
+      ],
+      "sent": [],
+      "wrong_route": false,
+      "refused": true,
+      "candidates": 13,
+      "ms": 926.913457995397
+    },
+    {
+      "id": "FR-N04",
+      "split": "france",
+      "country": "Франция",
+      "category": "финансы",
+      "source_type": "official",
+      "question": "Какую минимальную зарплату самозанятому нужно показать для французской визы?",
+      "expected": [],
+      "sources": {},
+      "criterion": "Нет порога дохода.",
+      "answer": false,
+      "route": {
+        "evidence": "__retrieve__",
+        "sources": []
+      },
+      "top5": [
+        1,
+        5,
+        13,
+        3,
+        10
+      ],
+      "sent": [],
+      "wrong_route": false,
+      "refused": true,
+      "candidates": 13,
+      "ms": 937.9302499874029
+    },
+    {
+      "id": "FR-N05",
+      "split": "france",
+      "country": "Франция",
+      "category": "страхование",
+      "source_type": "official",
+      "question": "Какие французские страховые компании принимают оплату полиса картой Мир?",
+      "expected": [],
+      "sources": {},
+      "criterion": "Нет списка способов оплаты страховщиков.",
+      "answer": false,
+      "route": {
+        "evidence": "__retrieve__",
+        "sources": []
+      },
+      "top5": [
+        11,
+        1,
+        9,
+        5,
+        3
+      ],
+      "sent": [],
+      "wrong_route": false,
+      "refused": true,
+      "candidates": 13,
+      "ms": 984.3643330095802
+    },
+    {
+      "id": "FR-X01",
+      "split": "france",
+      "country": "Франция",
+      "category": "дозапрос",
+      "source_type": "telegram",
+      "question": "Есть кейсы, когда после подачи попросили донести дополнительные документы?",
+      "expected": [],
+      "sources": {},
+      "criterion": "Нет события дозапроса.",
+      "answer": false,
+      "route": {
+        "missing": "В карточках есть город, этапы, даты и исход. Для таких условий данных нет."
+      },
+      "top5": [],
+      "sent": [],
+      "wrong_route": false,
+      "refused": true,
+      "candidates": 0,
+      "ms": 0.0004169996827840805
+    },
+    {
+      "id": "FR-X02",
+      "split": "france",
+      "country": "Франция",
+      "category": "отказ",
+      "source_type": "telegram",
+      "question": "В каком случае причиной отказа стала поддельная бронь рейса по рассказу заявителя в Telegram?",
+      "expected": [],
+      "sources": {},
+      "criterion": "Причины не описаны.",
+      "answer": false,
+      "route": {
+        "missing": "В базе есть случаи отказов, но нет подтверждённых сведений о причинах, обжаловании и повторной подаче."
+      },
+      "top5": [],
+      "sent": [],
+      "wrong_route": false,
+      "refused": true,
+      "candidates": 0,
+      "ms": 8.300412446260452e-05
+    },
+    {
+      "id": "FR-X03",
+      "split": "france",
+      "country": "Франция",
+      "category": "выдача",
+      "source_type": "telegram",
+      "question": "У кого в Петербурге паспорт привёз курьер после одобрения?",
+      "expected": [],
+      "sources": {},
+      "criterion": "Нет способа доставки.",
+      "answer": false,
+      "route": {
+        "missing": "В карточках есть город, этапы, даты и исход. Для таких условий данных нет."
+      },
+      "top5": [],
+      "sent": [],
+      "wrong_route": false,
+      "refused": true,
+      "candidates": 0,
+      "ms": 8.300412446260452e-05
+    },
+    {
+      "id": "FR-X04",
+      "split": "france",
+      "country": "Франция",
+      "category": "отказы",
+      "source_type": "telegram",
+      "question": "Покажите пример отказа с подачей именно в Москве.",
+      "expected": [],
+      "sources": {},
+      "criterion": "Нет московского отказа.",
+      "answer": false,
+      "route": {
+        "evidence": "__cases__",
+        "city": "Москва",
+        "outcome": "refused",
+        "sources": [
+          "#case-panel"
+        ]
+      },
+      "top5": [],
+      "sent": [],
+      "wrong_route": false,
+      "refused": true,
+      "candidates": 0,
+      "ms": 5.108041994390078
+    },
+    {
+      "id": "FR-X05",
+      "split": "france",
+      "country": "Франция",
+      "category": "сроки",
+      "source_type": "telegram",
+      "question": "Есть кейс из регионов, где от подачи до отказа прошло ровно десять дней?",
+      "expected": [],
+      "sources": {},
+      "criterion": "У регионального отказа нет дат.",
+      "answer": false,
+      "route": {
+        "evidence": "__cases__",
+        "city": "Регионы",
+        "outcome": "refused",
+        "sources": [
+          "#case-panel"
+        ]
+      },
+      "top5": [],
+      "sent": [],
+      "wrong_route": false,
+      "refused": true,
+      "candidates": 0,
+      "ms": 3.999958003987558
+    }
+  ],
+  "summary": {
+    "official": {
+      "positive": 25,
+      "negative": 5,
+      "abstention": 1,
+      "supported": 1,
+      "recall": 1.0,
+      "rr5": 1.0,
+      "rr": 1.0,
+      "hit": 1,
+      "precision": 0.232,
+      "ms": 1022.5512199604418
+    },
+    "telegram": {
+      "positive": 25,
+      "negative": 5,
+      "abstention": 1,
+      "supported": 1,
+      "recall": 1.0,
+      "rr5": 1.0,
+      "rr": 1.0,
+      "hit": 1,
+      "precision": 0.36000000000000004,
+      "ms": 959.1114682797343
+    }
+  }
+}

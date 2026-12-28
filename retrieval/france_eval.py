@@ -89,7 +89,7 @@ def evaluate(q, route, rows, ids):
     start = perf_counter()
     if route.get("evidence") == "__cases__":
         with patch.object(france, "rank", capture):
-            cases = france.search_cases(query, route["city"], route["outcome"])
+            cases = france.search_cases(query, route["city"], route["outcome"], archive_only=True)
         sent = [c["case_id"] for c in cases]
     elif route.get("evidence") == "__retrieve__":
         ranked = original(query, rows)
@@ -135,7 +135,7 @@ def run(split="france"):
     ids = {body: i for i, (_, body) in enumerate(docs, 1)}
     france.build()
     rows = json.loads(france.INDEX.read_text(encoding="utf8"))
-    france.case_rows()
+    france.case_rows(archive_only=True)
     results = [evaluate(q, r, rows, ids) for q, r in zip(items, contexts, strict=True)]
     direct = []
     for r in results:

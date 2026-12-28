@@ -119,8 +119,11 @@ def describe(card):
 def case_rows(*, archive_only=False):
     html = (ROOT / "vizavi-france-demo.html").read_text()
     cards = json.loads(html.split('id="demo-data">')[1].split('</script>')[0])["cards"]
+    snapshot = ROOT / "data/cases-december.jsonl"
+    if not archive_only and snapshot.exists():
+        cards = [json.loads(line) for line in snapshot.read_text().splitlines() if line.strip()]
     feed = RUNTIME / "france-feed.json"
-    if not archive_only and feed.exists():
+    if not archive_only and not snapshot.exists() and feed.exists():
         cards.extend(json.loads(feed.read_text())["cards"])
     texts = [describe(c) for c in cards]
     with sqlite3.connect(RUNTIME / "cases.sqlite", timeout=60) as db:
