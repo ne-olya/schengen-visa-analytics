@@ -120,7 +120,9 @@ flowchart TD
 
 ## Демо по Франции с локальной моделью
 
-На Apple Silicon демо открывается в приложении `demo/build/Vizavi.app`. Чат использует Qwen 2.5 1.5B Instruct и проверенные фрагменты France-Visas. Статистика взята из обезличенного французского среза. После загрузки весов демо работает офлайн.
+На Apple Silicon демо открывается в приложении `demo/build/Vizavi.app`. Ответы по справкам France-Visas генерирует Qwen3.5-4B в режиме без рассуждений. При отсутствии её весов используется Qwen2.5-1.5B Instruct. Для поиска всегда нужна Qwen2.5-1.5B, поскольку с ней построены оба индекса. Статистика взята из обезличенного французского среза. После загрузки весов демо работает офлайн.
+
+Для генерации скачайте [Qwen3.5-4B Q4_K_M от Unsloth](https://huggingface.co/unsloth/Qwen3.5-4B-GGUF/blob/main/Qwen3.5-4B-Q4_K_M.gguf). Сверьте SHA-256 файла с `00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4` и сохраните его в `demo/runtime/generation-Qwen3.5-4B-Q4_K_M.gguf`. Для ускорения на Apple Silicon положите собранный с Metal исполняемый файл llama-completion под именем `demo/runtime/llama/llama-metal`. При недоступности Metal используется CPU.
 
 Для сборки на другом Mac скачайте [веса Qwen Q4_K_M](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/blob/main/qwen2.5-1.5b-instruct-q4_k_m.gguf) и [llama.cpp для macOS arm64](https://github.com/ggml-org/llama.cpp/releases/tag/b13359). Положите файл весов в `demo/runtime/`, а `llama-completion`, `llama-embedding` и библиотеки из той же папки архива — в `demo/runtime/llama/`. Если в релизе нет `llama-embedding`, соберите эту цель llama.cpp с `LLAMA_BUILD_EXAMPLES=ON`. На Mac с Xcode Command Line Tools из корня проекта выполните
 
@@ -132,6 +134,8 @@ open demo/build/Vizavi.app
 ```
 
 Приложение использует соседние папки `demo/runtime` и `demo/build`. Веса, бинарники и индексы собираются локально. В HTML встроены 55 обезличенных карточек и 4 справки команды, ещё 9 справок находятся в `demo/france.py`. При изменении справок повторите сборку индекса. Для поиска используются BM25 и косинусная близость усреднённых векторов Qwen. Генератор получает одну справку. Сроки и примеры из карточек выводятся программно.
+
+Для сайта на Mac после сборки запустите `demo/Vizavi-Web.command` через Finder. Сервер FastAPI слушает только `127.0.0.1:8000`. Для запуска нужны uv и Python 3.12. После замены модели перезапустите сервер для очистки кэша старой версии. Активную модель можно проверить командой `demo/build/Vizavi.app/Contents/MacOS/Vizavi --model-name`.
 
 Для повторения проверки по Франции нужны Python 3.11+ и Node.js. Запустите `python3 demo/evaluate.py > /tmp/vizavi-eval.jsonl` после сборки. Каждый результат включает идентификатор вопроса, маршрут и ответ. Для оценки на архиве используйте сборку без дополнительных импортов.
 

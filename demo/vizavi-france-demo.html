@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; form-action 'none'; base-uri 'none'">
 <title>Визави · Франция</title>
 <style>
 :root { color-scheme:light; --ink:#142921; --muted:#4e665c; --green:#245344; --paper:#f5f5ec; --line:#d6ded1; }
@@ -47,6 +47,8 @@ button:disabled { opacity:.5; cursor:default; }
 a { color:var(--green); text-underline-offset:3px; }
 @media(max-width:600px) {
  main { width:calc(100% - 24px); }
+ header { flex-wrap:wrap; gap:4px; }
+ .metric strong { overflow-wrap:anywhere; }
  .hero,.panel { padding:18px; }
  .panel-head { display:block; }
  label { display:block; margin-top:12px; white-space:normal; }
@@ -70,8 +72,8 @@ a { color:var(--green); text-underline-offset:3px; }
 <div class="metric"><span>Медианный срок</span><strong id="median"></strong></div>
 </div>
 <p class="note" id="summary"></p>
-<button id="import-file">Импортировать result.json</button>
-<span id="import-note" role="status" class="note">Из чата @visa_france_chat · нужны даты подачи и решения или готовности паспорта в одном сообщении.</span>
+<button hidden id="import-file">Импортировать result.json</button>
+<span hidden id="import-note" role="status" class="note">Из чата @visa_france_chat · нужны даты подачи и решения или готовности паспорта в одном сообщении.</span>
 <details><summary>Обезличенные истории заявителей</summary><ul id="case-list"></ul></details>
 </section>
 <section class="panel" aria-labelledby="chat-title">
@@ -177,6 +179,11 @@ const suggestions = document.getElementById("suggestions");
 const modelStatus = document.getElementById("model-status");
 document.getElementById("import-file").onclick = () => window.webkit.messageHandlers.importFeed.postMessage("select");
 const bridge = window.webkit?.messageHandlers?.model;
+const webMode = ["http:", "https:"].includes(location.protocol);
+if (bridge && !webMode) {
+  document.getElementById("import-file").hidden = false;
+  document.getElementById("import-note").hidden = false;
+}
 let ready = false;
 let pending = null;
 
@@ -256,8 +263,32 @@ function getContext(question) {
   return {evidence: "__retrieve__", sources: []};
 }
 
-window.receiveSources = function (json) {
-  const rows = JSON.parse(json);
+async function askServer(question, context) {
+  try {
+    const response = await fetch("/api/ask", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({
+        question, kind: context.city ? "cases" : "official",
+        city: context.city || "Все города", outcome: context.outcome || ""
+      }),
+      signal: AbortSignal.timeout(110000)
+    });
+    if (response.status === 429) {
+      window.showLocalAnswer("Модель занята. Повторите вопрос через несколько секунд.", true);
+      return;
+    }
+    if (!response.ok) throw new Error("Request failed");
+    const result = await response.json();
+    showSources(result.rows, result.answer);
+  } catch {
+    window.showLocalAnswer("Не удалось получить ответ от сервера. Повторите вопрос позже.", true);
+  }
+}
+
+window.receiveSources = json => showSources(JSON.parse(json));
+
+function showSources(rows, answer) {
   if (!rows?.length) {
     window.showLocalAnswer(rows ? "В базе по Франции не нашлось подтверждения. Уточните вопрос." : "Ошибка локального поиска. Проверьте индекс.", true);
     return;
@@ -270,6 +301,10 @@ window.receiveSources = function (json) {
   }
   pending.sources = rows.map(row => row.url);
   pending.fragment = rows.map(row => row.text).join("\n");
+  if (webMode) {
+    window.showLocalAnswer(answer || pending.fragment, false);
+    return;
+  }
   pending.message.firstChild.textContent = "Qwen формулирует ответ по найденному источнику…";
   bridge.postMessage({question: pending.question, evidence: pending.fragment});
 };
@@ -284,10 +319,14 @@ function ask(text) {
     addMessage(context.missing);
     return;
   }
-  pending = {question, message: addMessage(context.city ? "Ищу истории заявителей…" : "Поиск по материалам France-Visas…"), sources: context.sources, cases: context.cases || []};
+  pending = {question, message: addMessage(context.city ? "Ищу истории заявителей…" : "Ищу источник и готовлю ответ…"), sources: context.sources, cases: context.cases || []};
   send.disabled = true;
   if (context.directAnswer) {
     window.showLocalAnswer(context.directAnswer, false);
+    return;
+  }
+  if (webMode) {
+    askServer(question, context);
     return;
   }
   bridge.postMessage({question, evidence: context.evidence, city: context.city || "", outcome: context.outcome || ""});
@@ -354,7 +393,9 @@ document.getElementById("ask-form").addEventListener("submit", (event) => {
   ask(promptInput.value);
 });
 
-if (!bridge) {
+if (webMode) {
+  window.setLocalModelStatus(true, "Локальная Qwen · веб-версия");
+} else if (!bridge) {
   window.setLocalModelStatus(false, "Для чата открой приложение «Визави»");
 }
 </script>

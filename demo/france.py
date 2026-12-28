@@ -40,7 +40,7 @@ EXTRA = [
 ]
 
 def encode(lines):
-    command = [str(RUNTIME / "llama/llama-embedding"), "-m", str(next(RUNTIME.glob("qwen*.gguf"))),
+    command = [str(RUNTIME / "llama/llama-embedding"), "-m", str(RUNTIME / "qwen2.5-1.5b-instruct-q4_k_m.gguf"),
                "--pooling", "mean", "--embd-output-format", "array", "-ngl", "0", "-t", "4",
                "--no-escape", "-p", "\n".join(lines)]
     result = subprocess.run(command, capture_output=True, check=True, timeout=45)
@@ -116,11 +116,11 @@ def describe(card):
     return " · ".join(fields)
 
 
-def case_rows():
+def case_rows(*, archive_only=False):
     html = (ROOT / "vizavi-france-demo.html").read_text()
     cards = json.loads(html.split('id="demo-data">')[1].split('</script>')[0])["cards"]
     feed = RUNTIME / "france-feed.json"
-    if feed.exists():
+    if not archive_only and feed.exists():
         cards.extend(json.loads(feed.read_text())["cards"])
     texts = [describe(c) for c in cards]
     with sqlite3.connect(RUNTIME / "cases.sqlite", timeout=60) as db:
@@ -135,9 +135,10 @@ def case_rows():
     return [((c["case_id"], "", text), cache[text], c) for c, text in zip(cards, texts)]
 
 
-def search_cases(question, city, outcome):
+def search_cases(question, city, outcome, *, archive_only=False):
     matches = filters["case_filter"](question, city, outcome)
-    rows = [(row, vector) for row, vector, card in case_rows() if matches(card)]
+    rows = [(row, vector) for row, vector, card in case_rows(archive_only=archive_only) if matches(card)]
+
     return [dict(case_id=cid, text=text) for _, _, _, cid, text in rank(question, rows)[:5]]
 
 
