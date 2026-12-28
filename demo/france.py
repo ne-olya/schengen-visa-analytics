@@ -2,14 +2,17 @@
 import json
 import math
 import re
+import runpy
+import sqlite3
 import subprocess
 import sys
-import sqlite3
+from collections import Counter
 from datetime import date
 from pathlib import Path
-from collections import Counter
 
 ROOT = Path(__file__).resolve().parent
+# Swift starts Python with -I, so the script directory is not on sys.path.
+filters = runpy.run_path(str(ROOT / "france_filters.py"))
 RUNTIME = ROOT / "runtime"
 INDEX = RUNTIME / "france.json"
 RU = "https://france-visas.gouv.fr/ru/russie"
@@ -81,18 +84,16 @@ def rank(question, rows):
         cosine = sum(a*b for a,b in zip(vector, embedding))
         score = bm25 + 8 * (cosine - 0.85)
         ranked.append((score, bm25, cosine, url, answer))
-    return sorted(ranked, key=lambda row: row[0], reverse=True)
+    ranked.sort(key=lambda row: row[0], reverse=True)
+    if ranked and isinstance(ranked[0][3], str) and ranked[0][3].startswith("https://"):
+        filters["rerank"](question, ranked)
+    return ranked
 
 
 def search(question, *, ranked=None):
-    # General document checklists do not establish specific employment or bank requirements.
-    query = question.lower().replace("ё", "е")
-    if re.search(r"справк|работодател|самозанят|зарплат|выписк|остаток|остатк|на счет|банк|доход", query):
-        return []
     if ranked is None:
         ranked = rank(question, json.loads(INDEX.read_text()))
-    return [dict(url=url, text=answer) for score, lexical, similarity, url, answer in ranked[:1]
-            if score >= ranked[0][0]*0.64 and lexical >= 0.65]
+    return filters["context"](question, ranked)
 
 
 EVENTS = {"submitted": "подача", "approved": "одобрение", "refused": "отказ",
@@ -135,27 +136,8 @@ def case_rows():
 
 
 def search_cases(question, city, outcome):
-    query = question.lower()
-    required = set()
-    if re.search("забрал|получили паспорт|получение паспорта|выдач", query):
-        required.add("passport_received")
-    if re.search("готовност|паспорт готов", query):
-        required.add("passport_ready")
-    if re.search("запис", query):
-        required.add("booked")
-    if re.search("подач|подал", query):
-        required.add("submitted")
-    rows = []
-    for row, vector, card in case_rows():
-        if city != "Все города" and city != (card["filing_city"] or "Не указан"):
-            continue
-        if outcome and card["outcome"] != outcome:
-            continue
-        if re.search("срок|дней|ждал|рассмотр", query) and "от подачи до решения" not in row[2]:
-            continue
-        if not required.issubset({e["type"] for e in card["events"]}):
-            continue
-        rows.append((row, vector))
+    matches = filters["case_filter"](question, city, outcome)
+    rows = [(row, vector) for row, vector, card in case_rows() if matches(card)]
     return [dict(case_id=cid, text=text) for _, _, _, cid, text in rank(question, rows)[:5]]
 
 
