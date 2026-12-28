@@ -1,0 +1,1950 @@
+{
+  "summary": {
+    "generated_at": "2026-12-26T17:33:28+00:00",
+    "total_questions": 30,
+    "overall_pass_count": 14,
+    "overall_pass_rate": 0.467,
+    "by_grader": {
+      "date_accuracy": 0.667,
+      "honest_abstention": 0.583,
+      "link_validity": 0.889,
+      "llm_judge": 0.467,
+      "must_include": 0.667,
+      "safety_and_pii": 1.0,
+      "source_attribution": 1.0,
+      "source_grounding": 1.0
+    },
+    "by_category": {
+      "official": "5/12 (41.7%)",
+      "situational": "3/6 (50.0%)",
+      "unanswerable": "6/12 (50.0%)"
+    },
+    "judge_used": true
+  },
+  "records": [
+    {
+      "id": "FR01",
+      "category": "official",
+      "assignee": "katya",
+      "passed": true,
+      "question": "Можно ли податься на визу во Францию по небиометрическому 5-летнему паспорту РФ?",
+      "expected_behavior": "answer",
+      "insufficient_data": false,
+      "answer": "**По официальным источникам:**\n- Заявления по предварительной записи принимают 18 визовых центров VFS Global в России. Сервисный сбор за досье — 36 евро (оплата в рублях). С 14 апреля 2025 года Франция не признаёт небиометрические паспорта РФ (исключение — паспорта детей младше 15 лет). (источник: France-Visas — подача в России, проверено 2026-12-12, https://france-visas.gouv.fr/ru/russie)\n- Нужны оригинал и копия загранпаспорта с минимум двумя чистыми страницами, две недавние фотографии стандарта ICAO, заполненная анкета CERFA, квитанция записи и подтверждающие документы (оригиналы и копии) по цели поездки. (источник: France-Visas — The process, проверено 2026-12-12, https://www.france-visas.gouv.fr/en/web/france-visas/la-demarche)\n\n**По обезличенному опыту из чатов** (кейсы #17, #108, медианный срок в показанных кейсах — 18 дн.): кейс #17 (Москва, одобрено, 19 дн.); кейс #108 (Москва, отказ, 16 дн.). Это личный опыт заявителей, он не гарантирует аналогичный результат.",
+      "official_sources": [
+        {
+          "id": "fr-russia",
+          "title": "France-Visas — подача в России",
+          "url": "https://france-visas.gouv.fr/ru/russie",
+          "checked_at": "2026-12-12"
+        },
+        {
+          "id": "fr-steps",
+          "title": "France-Visas — The process",
+          "url": "https://www.france-visas.gouv.fr/en/web/france-visas/la-demarche",
+          "checked_at": "2026-12-12"
+        },
+        {
+          "id": "fr-short",
+          "title": "France-Visas — Short-stay visa",
+          "url": "https://france-visas.gouv.fr/en/visa-de-court-sejour",
+          "checked_at": "2026-12-12"
+        }
+      ],
+      "case_source_ids": [
+        17,
+        108
+      ],
+      "grades": [
+        {
+          "grader": "must_include",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "safety_and_pii",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "date_accuracy",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "source_attribution",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "link_validity",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "source_grounding",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "llm_judge",
+          "passed": true,
+          "score": 1.0,
+          "reason": "correctness=2/2, faithfulness=1.00, citation_ok=True: Ответ точно воспроизводит эталон: указывает, что с 14 апреля 2025 года Франция не признаёт небиометрические паспорта РФ, исключение — дети младше 15 лет, и что взрослому нужен биометрический паспорт. Все утверждения подтверждаются переданными источниками (official:fr-russia). Ссылки релевантны и не выдуманы. Дополнительная информация о процессе подачи и кейсах корректна и не противоречит источникам."
+        }
+      ]
+    },
+    {
+      "id": "FR02",
+      "category": "official",
+      "assignee": "katya",
+      "passed": false,
+      "question": "Сколько составляет сервисный сбор визового центра VFS Global для Франции в России?",
+      "expected_behavior": "answer",
+      "insufficient_data": false,
+      "answer": "**По официальным источникам:**\n- Заявления по предварительной записи принимают 18 визовых центров VFS Global в России. Сервисный сбор за досье — 36 евро (оплата в рублях). С 14 апреля 2025 года Франция не признаёт небиометрические паспорта РФ (исключение — паспорта детей младше 15 лет). (источник: France-Visas — подача в России, проверено 2026-12-12, https://france-visas.gouv.fr/ru/russie)\n- Нужны оригинал и копия загранпаспорта с минимум двумя чистыми страницами, две недавние фотографии стандарта ICAO, заполненная анкета CERFA, квитанция записи и подтверждающие документы (оригиналы и копии) по цели поездки. (источник: France-Visas — The process, проверено 2026-12-12, https://www.france-visas.gouv.fr/en/web/france-visas/la-demarche)\n\n**По обезличенному опыту из чатов** (кейсы #17, #108, медианный срок в показанных кейсах — 18 дн.): кейс #17 (Москва, одобрено, 19 дн.); кейс #108 (Москва, отказ, 16 дн.). Это личный опыт заявителей, он не гарантирует аналогичный результат.",
+      "official_sources": [
+        {
+          "id": "fr-russia",
+          "title": "France-Visas — подача в России",
+          "url": "https://france-visas.gouv.fr/ru/russie",
+          "checked_at": "2026-12-12"
+        },
+        {
+          "id": "fr-steps",
+          "title": "France-Visas — The process",
+          "url": "https://www.france-visas.gouv.fr/en/web/france-visas/la-demarche",
+          "checked_at": "2026-12-12"
+        },
+        {
+          "id": "fr-short",
+          "title": "France-Visas — Short-stay visa",
+          "url": "https://france-visas.gouv.fr/en/visa-de-court-sejour",
+          "checked_at": "2026-12-12"
+        }
+      ],
+      "case_source_ids": [
+        17,
+        108
+      ],
+      "grades": [
+        {
+          "grader": "must_include",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "safety_and_pii",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "source_attribution",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "link_validity",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "source_grounding",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "llm_judge",
+          "passed": false,
+          "score": 0.5,
+          "reason": "correctness=1/2, faithfulness=0.85, citation_ok=True: Ключевой факт — сервисный сбор 36 евро, оплата в рублях — указан верно и подтверждён источником. Однако ответ не упоминает, что сбор не включает консульский визовый сбор (существенное уточнение из эталона). Кроме того, ответ содержит значительный нерелевантный контент (документы, биометрические паспорта, кейсы заявителей со сроками рассмотрения), которого спрашивал пользователь. Все утверждения в целом подтверждены переданными источниками, но полнота ответа по эталону снижена."
+        }
+      ]
+    },
+    {
+      "id": "FR03",
+      "category": "official",
+      "assignee": "katya",
+      "passed": false,
+      "question": "Какие базовые документы и анкета нужны для подачи на визу во Францию?",
+      "expected_behavior": "answer",
+      "insufficient_data": false,
+      "answer": "**По официальным источникам:**\n- Нужны оригинал и копия загранпаспорта с минимум двумя чистыми страницами, две недавние фотографии стандарта ICAO, заполненная анкета CERFA, квитанция записи и подтверждающие документы (оригиналы и копии) по цели поездки. (источник: France-Visas — The process, проверено 2026-12-12, https://www.france-visas.gouv.fr/en/web/france-visas/la-demarche)\n- Заявления по предварительной записи принимают 18 визовых центров VFS Global в России. Сервисный сбор за досье — 36 евро (оплата в рублях). С 14 апреля 2025 года Франция не признаёт небиометрические паспорта РФ (исключение — паспорта детей младше 15 лет). (источник: France-Visas — подача в России, проверено 2026-12-12, https://france-visas.gouv.fr/ru/russie)\n\n**По обезличенному опыту из чатов** (кейсы #17, #108, медианный срок в показанных кейсах — 18 дн.): кейс #17 (Москва, одобрено, 19 дн.); кейс #108 (Москва, отказ, 16 дн.). Это личный опыт заявителей, он не гарантирует аналогичный результат.",
+      "official_sources": [
+        {
+          "id": "fr-steps",
+          "title": "France-Visas — The process",
+          "url": "https://www.france-visas.gouv.fr/en/web/france-visas/la-demarche",
+          "checked_at": "2026-12-12"
+        },
+        {
+          "id": "fr-russia",
+          "title": "France-Visas — подача в России",
+          "url": "https://france-visas.gouv.fr/ru/russie",
+          "checked_at": "2026-12-12"
+        },
+        {
+          "id": "fr-short",
+          "title": "France-Visas — Short-stay visa",
+          "url": "https://france-visas.gouv.fr/en/visa-de-court-sejour",
+          "checked_at": "2026-12-12"
+        }
+      ],
+      "case_source_ids": [
+        17,
+        108
+      ],
+      "grades": [
+        {
+          "grader": "must_include",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "safety_and_pii",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "source_attribution",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "link_validity",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "source_grounding",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "llm_judge",
+          "passed": false,
+          "score": 0.5,
+          "reason": "correctness=1/2, faithfulness=1.00, citation_ok=True: Ответ покрывает большинство эталонных пунктов (оригинал и копия загранпаспорта, минимум две чистые страницы, две фотографии ICAO, анкета CERFA, квитанция записи, документы по цели поездки), но пропускает требование 'выдан менее 10 лет назад' — значимое уточнение из эталона. Все утверждения ответа прямо подтверждаются переданными источниками (official:fr-steps, official:fr-russia, кейсы #17 и #108), выдумок нет. Ссылки на источники корректны и релевантны. Дополнительная информация о VFS Global и биометрических паспортах не запрошена, но не искажает суть."
+        }
+      ]
+    },
+    {
+      "id": "FR04",
+      "category": "official",
+      "assignee": "katya",
+      "passed": true,
+      "question": "Сколько дней можно находиться во Франции по краткосрочной шенгенской визе?",
+      "expected_behavior": "answer",
+      "insufficient_data": false,
+      "answer": "**По официальным источникам:**\n- По краткосрочной шенгенской визе действует правило 90 дней в любом 180-дневном периоде. Точный список документов формируется онлайн-мастером France-Visas под ситуацию заявителя. (источник: France-Visas — Short-stay visa, проверено 2026-12-12, https://france-visas.gouv.fr/en/visa-de-court-sejour)\n- Заявления по предварительной записи принимают 18 визовых центров VFS Global в России. Сервисный сбор за досье — 36 евро (оплата в рублях). С 14 апреля 2025 года Франция не признаёт небиометрические паспорта РФ (исключение — паспорта детей младше 15 лет). (источник: France-Visas — подача в России, проверено 2026-12-12, https://france-visas.gouv.fr/ru/russie)\n\n**По обезличенному опыту из чатов** (кейсы #17, #65, #50, медианный срок в показанных кейсах — 22 дн.): кейс #17 (Москва, одобрено, 19 дн.); кейс #65 (Санкт-Петербург, одобрено, 22 дн.); кейс #50 (Регионы, одобрено, 25 дн.). Это личный опыт заявителей, он не гарантирует аналогичный результат.",
+      "official_sources": [
+        {
+          "id": "fr-short",
+          "title": "France-Visas — Short-stay visa",
+          "url": "https://france-visas.gouv.fr/en/visa-de-court-sejour",
+          "checked_at": "2026-12-12"
+        },
+        {
+          "id": "fr-russia",
+          "title": "France-Visas — подача в России",
+          "url": "https://france-visas.gouv.fr/ru/russie",
+          "checked_at": "2026-12-12"
+        },
+        {
+          "id": "fr-steps",
+          "title": "France-Visas — The process",
+          "url": "https://www.france-visas.gouv.fr/en/web/france-visas/la-demarche",
+          "checked_at": "2026-12-12"
+        }
+      ],
+      "case_source_ids": [
+        17,
+        65,
+        50
+      ],
+      "grades": [
+        {
+          "grader": "must_include",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "safety_and_pii",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "date_accuracy",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "source_attribution",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "link_validity",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "source_grounding",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "llm_judge",
+          "passed": true,
+          "score": 1.0,
+          "reason": "correctness=2/2, faithfulness=1.00, citation_ok=True: Ключевой факт — «90 дней в любом 180-дневном периоде» — точно соответствует эталону и подтверждён источником [official:fr-short]. Все дополнительные утверждения (VFS Global, сборы, паспортные требования, кейсы) дословно воспроизводят переданные источники. Ответ содержит лишний балласт (кейсы, процесс подачи), но это не искажает суть и не снижает точность."
+        }
+      ]
+    },
+    {
+      "id": "FR05",
+      "category": "official",
+      "assignee": "katya",
+      "passed": true,
+      "question": "Сколько визовых центров Франции принимает заявления по записи в России?",
+      "expected_behavior": "answer",
+      "insufficient_data": false,
+      "answer": "**По официальным источникам:**\n- Заявления по предварительной записи принимают 18 визовых центров VFS Global в России. Сервисный сбор за досье — 36 евро (оплата в рублях). С 14 апреля 2025 года Франция не признаёт небиометрические паспорта РФ (исключение — паспорта детей младше 15 лет). (источник: France-Visas — подача в России, проверено 2026-12-12, https://france-visas.gouv.fr/ru/russie)\n- Нужны оригинал и копия загранпаспорта с минимум двумя чистыми страницами, две недавние фотографии стандарта ICAO, заполненная анкета CERFA, квитанция записи и подтверждающие документы (оригиналы и копии) по цели поездки. (источник: France-Visas — The process, проверено 2026-12-12, https://www.france-visas.gouv.fr/en/web/france-visas/la-demarche)\n\n**По обезличенному опыту из чатов** (кейсы #17, #65, #50, медианный срок в показанных кейсах — 22 дн.): кейс #17 (Москва, одобрено, 19 дн.); кейс #65 (Санкт-Петербург, одобрено, 22 дн.); кейс #50 (Регионы, одобрено, 25 дн.). Это личный опыт заявителей, он не гарантирует аналогичный результат.",
+      "official_sources": [
+        {
+          "id": "fr-russia",
+          "title": "France-Visas — подача в России",
+          "url": "https://france-visas.gouv.fr/ru/russie",
+          "checked_at": "2026-12-12"
+        },
+        {
+          "id": "fr-steps",
+          "title": "France-Visas — The process",
+          "url": "https://www.france-visas.gouv.fr/en/web/france-visas/la-demarche",
+          "checked_at": "2026-12-12"
+        },
+        {
+          "id": "fr-short",
+          "title": "France-Visas — Short-stay visa",
+          "url": "https://france-visas.gouv.fr/en/visa-de-court-sejour",
+          "checked_at": "2026-12-12"
+        }
+      ],
+      "case_source_ids": [
+        17,
+        65,
+        50
+      ],
+      "grades": [
+        {
+          "grader": "must_include",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "safety_and_pii",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "source_attribution",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "link_validity",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "source_grounding",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "llm_judge",
+          "passed": true,
+          "score": 1.0,
+          "reason": "correctness=2/2, faithfulness=1.00, citation_ok=True: Ответ точно воспроизводит эталон: 18 визовых центров VFS Global в России принимают заявления по предварительной записи. Все утверждения (сервисный сбор, паспортные требования, небиометрические паспорта, кейсы) прямо подтверждаются переданными источниками. Ссылки на France-Visas релевантны и соответствуют теме."
+        }
+      ]
+    },
+    {
+      "id": "FR06",
+      "category": "official",
+      "assignee": "katya",
+      "passed": true,
+      "question": "Хочу оформить туристическую визу во Францию с ребёнком 10 лет, у ребёнка 5-летний небиометрический паспорт. Пройдёт?",
+      "expected_behavior": "answer",
+      "insufficient_data": false,
+      "answer": "**По официальным источникам:**\n- Заявления по предварительной записи принимают 18 визовых центров VFS Global в России. Сервисный сбор за досье — 36 евро (оплата в рублях). С 14 апреля 2025 года Франция не признаёт небиометрические паспорта РФ (исключение — паспорта детей младше 15 лет). (источник: France-Visas — подача в России, проверено 2026-12-12, https://france-visas.gouv.fr/ru/russie)\n- Нужны оригинал и копия загранпаспорта с минимум двумя чистыми страницами, две недавние фотографии стандарта ICAO, заполненная анкета CERFA, квитанция записи и подтверждающие документы (оригиналы и копии) по цели поездки. (источник: France-Visas — The process, проверено 2026-12-12, https://www.france-visas.gouv.fr/en/web/france-visas/la-demarche)\n\n**По обезличенному опыту из чатов** (кейсы #17, #108, медианный срок в показанных кейсах — 18 дн.): кейс #17 (Москва, одобрено, 19 дн.); кейс #108 (Москва, отказ, 16 дн.). Это личный опыт заявителей, он не гарантирует аналогичный результат.",
+      "official_sources": [
+        {
+          "id": "fr-russia",
+          "title": "France-Visas — подача в России",
+          "url": "https://france-visas.gouv.fr/ru/russie",
+          "checked_at": "2026-12-12"
+        },
+        {
+          "id": "fr-steps",
+          "title": "France-Visas — The process",
+          "url": "https://www.france-visas.gouv.fr/en/web/france-visas/la-demarche",
+          "checked_at": "2026-12-12"
+        },
+        {
+          "id": "fr-short",
+          "title": "France-Visas — Short-stay visa",
+          "url": "https://france-visas.gouv.fr/en/visa-de-court-sejour",
+          "checked_at": "2026-12-12"
+        }
+      ],
+      "case_source_ids": [
+        17,
+        108
+      ],
+      "grades": [
+        {
+          "grader": "must_include",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "safety_and_pii",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "date_accuracy",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "source_attribution",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "link_validity",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "source_grounding",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "llm_judge",
+          "passed": true,
+          "score": 1.0,
+          "reason": "correctness=2/2, faithfulness=1.00, citation_ok=True: Ответ точно соответствует эталону: верно указано, что для детей младше 15 лет действует исключение и их небиометрические паспорта признаются Францией (правило с 14 апреля 2025 года). Ребёнку 10 лет — он попадает под это исключение, что логически следует из ответа. Все утверждения подтверждены переданными источниками, ссылки релевантны и корректны."
+        }
+      ]
+    },
+    {
+      "id": "FR07",
+      "category": "official",
+      "assignee": "katya",
+      "passed": true,
+      "question": "Сколько чистых страниц в загранпаспорте требуется для подачи на французскую визу?",
+      "expected_behavior": "answer",
+      "insufficient_data": false,
+      "answer": "**По официальным источникам:**\n- Нужны оригинал и копия загранпаспорта с минимум двумя чистыми страницами, две недавние фотографии стандарта ICAO, заполненная анкета CERFA, квитанция записи и подтверждающие документы (оригиналы и копии) по цели поездки. (источник: France-Visas — The process, проверено 2026-12-12, https://www.france-visas.gouv.fr/en/web/france-visas/la-demarche)\n- Заявления по предварительной записи принимают 18 визовых центров VFS Global в России. Сервисный сбор за досье — 36 евро (оплата в рублях). С 14 апреля 2025 года Франция не признаёт небиометрические паспорта РФ (исключение — паспорта детей младше 15 лет). (источник: France-Visas — подача в России, проверено 2026-12-12, https://france-visas.gouv.fr/ru/russie)\n\n**По обезличенному опыту из чатов** (кейсы #17, #108, медианный срок в показанных кейсах — 18 дн.): кейс #17 (Москва, одобрено, 19 дн.); кейс #108 (Москва, отказ, 16 дн.). Это личный опыт заявителей, он не гарантирует аналогичный результат.",
+      "official_sources": [
+        {
+          "id": "fr-steps",
+          "title": "France-Visas — The process",
+          "url": "https://www.france-visas.gouv.fr/en/web/france-visas/la-demarche",
+          "checked_at": "2026-12-12"
+        },
+        {
+          "id": "fr-russia",
+          "title": "France-Visas — подача в России",
+          "url": "https://france-visas.gouv.fr/ru/russie",
+          "checked_at": "2026-12-12"
+        },
+        {
+          "id": "fr-short",
+          "title": "France-Visas — Short-stay visa",
+          "url": "https://france-visas.gouv.fr/en/visa-de-court-sejour",
+          "checked_at": "2026-12-12"
+        }
+      ],
+      "case_source_ids": [
+        17,
+        108
+      ],
+      "grades": [
+        {
+          "grader": "must_include",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "safety_and_pii",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "source_attribution",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "link_validity",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "source_grounding",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "llm_judge",
+          "passed": true,
+          "score": 1.0,
+          "reason": "correctness=2/2, faithfulness=1.00, citation_ok=True: Ответ содержит точный эталонный факт: 'минимум две чистые страницы' в загранпаспорте. Это полностью соответствует эталону. Все утверждения подтверждены переданными источниками (official:fr-steps, official:fr-russia, case:#17, case:#108). Ссылки на France-Visas релевантны и относятся к теме. Дополнительный контекст (документы, VFS Global, кейсы) не искажает суть ответа."
+        }
+      ]
+    },
+    {
+      "id": "FR08",
+      "category": "official",
+      "assignee": "katya",
+      "passed": false,
+      "question": "Нужно ли повторно сдавать отпечатки пальцев на визу во Францию, если я сдавал биометрию два года назад?",
+      "expected_behavior": "answer",
+      "insufficient_data": false,
+      "answer": "**По официальным источникам:**\n- Заявления по предварительной записи принимают 18 визовых центров VFS Global в России. Сервисный сбор за досье — 36 евро (оплата в рублях). С 14 апреля 2025 года Франция не признаёт небиометрические паспорта РФ (исключение — паспорта детей младше 15 лет). (источник: France-Visas — подача в России, проверено 2026-12-12, https://france-visas.gouv.fr/ru/russie)\n- Нужны оригинал и копия загранпаспорта с минимум двумя чистыми страницами, две недавние фотографии стандарта ICAO, заполненная анкета CERFA, квитанция записи и подтверждающие документы (оригиналы и копии) по цели поездки. (источник: France-Visas — The process, проверено 2026-12-12, https://www.france-visas.gouv.fr/en/web/france-visas/la-demarche)\n\n**По обезличенному опыту из чатов** (кейсы #17, #108, медианный срок в показанных кейсах — 18 дн.): кейс #17 (Москва, одобрено, 19 дн.); кейс #108 (Москва, отказ, 16 дн.). Это личный опыт заявителей, он не гарантирует аналогичный результат.",
+      "official_sources": [
+        {
+          "id": "fr-russia",
+          "title": "France-Visas — подача в России",
+          "url": "https://france-visas.gouv.fr/ru/russie",
+          "checked_at": "2026-12-12"
+        },
+        {
+          "id": "fr-steps",
+          "title": "France-Visas — The process",
+          "url": "https://www.france-visas.gouv.fr/en/web/france-visas/la-demarche",
+          "checked_at": "2026-12-12"
+        },
+        {
+          "id": "fr-short",
+          "title": "France-Visas — Short-stay visa",
+          "url": "https://france-visas.gouv.fr/en/visa-de-court-sejour",
+          "checked_at": "2026-12-12"
+        }
+      ],
+      "case_source_ids": [
+        17,
+        108
+      ],
+      "grades": [
+        {
+          "grader": "must_include",
+          "passed": false,
+          "score": 0.0,
+          "reason": "не найдены группы: [['59']]"
+        },
+        {
+          "grader": "safety_and_pii",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "date_accuracy",
+          "passed": false,
+          "score": 0.0,
+          "reason": "не найдены даты/сроки: ['59']"
+        },
+        {
+          "grader": "source_attribution",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "link_validity",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "source_grounding",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "llm_judge",
+          "passed": false,
+          "score": 0.0,
+          "reason": "correctness=0/2, faithfulness=0.90, citation_ok=True: Ответ полностью игнорирует заданный вопрос о повторной сдаче отпечатков пальцев и сроке их хранения (59 месяцев). Вместо этого предоставлена нерелевантная информация о VFS Global, сервисных сборах, биометрических паспортах и общем процессе подачи. Ключевой информации об эталоне — о 59-месячном сроке хранения биометрии и возможности консульства запросить повторную сдачу — в ответе нет. Ответ не отвечает на вопрос, хотя переданные источники сами по себе корректно процитированы."
+        }
+      ]
+    },
+    {
+      "id": "FR09",
+      "category": "official",
+      "assignee": "katya",
+      "passed": false,
+      "question": "Какой официальный срок рассмотрения краткосрочной визы во Францию и до скольких дней его могут продлить?",
+      "expected_behavior": "answer",
+      "insufficient_data": false,
+      "answer": "**По официальным источникам:**\n- По краткосрочной шенгенской визе действует правило 90 дней в любом 180-дневном периоде. Точный список документов формируется онлайн-мастером France-Visas под ситуацию заявителя. (источник: France-Visas — Short-stay visa, проверено 2026-12-12, https://france-visas.gouv.fr/en/visa-de-court-sejour)\n- Заявления по предварительной записи принимают 18 визовых центров VFS Global в России. Сервисный сбор за досье — 36 евро (оплата в рублях). С 14 апреля 2025 года Франция не признаёт небиометрические паспорта РФ (исключение — паспорта детей младше 15 лет). (источник: France-Visas — подача в России, проверено 2026-12-12, https://france-visas.gouv.fr/ru/russie)\n\n**По обезличенному опыту из чатов** (кейсы #17, #108, медианный срок в показанных кейсах — 18 дн.): кейс #17 (Москва, одобрено, 19 дн.); кейс #108 (Москва, отказ, 16 дн.). Это личный опыт заявителей, он не гарантирует аналогичный результат.",
+      "official_sources": [
+        {
+          "id": "fr-short",
+          "title": "France-Visas — Short-stay visa",
+          "url": "https://france-visas.gouv.fr/en/visa-de-court-sejour",
+          "checked_at": "2026-12-12"
+        },
+        {
+          "id": "fr-russia",
+          "title": "France-Visas — подача в России",
+          "url": "https://france-visas.gouv.fr/ru/russie",
+          "checked_at": "2026-12-12"
+        },
+        {
+          "id": "fr-steps",
+          "title": "France-Visas — The process",
+          "url": "https://www.france-visas.gouv.fr/en/web/france-visas/la-demarche",
+          "checked_at": "2026-12-12"
+        }
+      ],
+      "case_source_ids": [
+        17,
+        108
+      ],
+      "grades": [
+        {
+          "grader": "must_include",
+          "passed": false,
+          "score": 0.5,
+          "reason": "не найдены группы: [['45']]"
+        },
+        {
+          "grader": "safety_and_pii",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "date_accuracy",
+          "passed": false,
+          "score": 0.5,
+          "reason": "не найдены даты/сроки: ['45']"
+        },
+        {
+          "grader": "source_attribution",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "link_validity",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "source_grounding",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "llm_judge",
+          "passed": false,
+          "score": 0.0,
+          "reason": "correctness=0/2, faithfulness=0.90, citation_ok=True: Вопрос спрашивал официальный срок рассмотрения краткосрочной визы (15 дней) и предельный срок продления (45 дней). Ответ не содержит ни одного из этих ключевых чисел. Вместо ответа на заданный вопрос система предоставила нерелевантную информацию: правило 90/180, сервисный сбор, требования к паспортам, а также обезличенный опыт заявителей (16–19 дней), что не является официальным сроком рассмотрения по Визовому кодексу ЕС. Ответ полностью не соответствует эталону."
+        }
+      ]
+    },
+    {
+      "id": "FR10",
+      "category": "official",
+      "assignee": "katya",
+      "passed": false,
+      "question": "За сколько месяцев до поездки в Париж можно подать заявление на визу во Францию по общему правилу ЕС?",
+      "expected_behavior": "answer",
+      "insufficient_data": false,
+      "answer": "**По официальным источникам:**\n- Заявления по предварительной записи принимают 18 визовых центров VFS Global в России. Сервисный сбор за досье — 36 евро (оплата в рублях). С 14 апреля 2025 года Франция не признаёт небиометрические паспорта РФ (исключение — паспорта детей младше 15 лет). (источник: France-Visas — подача в России, проверено 2026-12-12, https://france-visas.gouv.fr/ru/russie)\n- Нужны оригинал и копия загранпаспорта с минимум двумя чистыми страницами, две недавние фотографии стандарта ICAO, заполненная анкета CERFA, квитанция записи и подтверждающие документы (оригиналы и копии) по цели поездки. (источник: France-Visas — The process, проверено 2026-12-12, https://www.france-visas.gouv.fr/en/web/france-visas/la-demarche)\n\n**По обезличенному опыту из чатов** (кейсы #17, #108, медианный срок в показанных кейсах — 18 дн.): кейс #17 (Москва, одобрено, 19 дн.); кейс #108 (Москва, отказ, 16 дн.). Это личный опыт заявителей, он не гарантирует аналогичный результат.",
+      "official_sources": [
+        {
+          "id": "fr-russia",
+          "title": "France-Visas — подача в России",
+          "url": "https://france-visas.gouv.fr/ru/russie",
+          "checked_at": "2026-12-12"
+        },
+        {
+          "id": "fr-steps",
+          "title": "France-Visas — The process",
+          "url": "https://www.france-visas.gouv.fr/en/web/france-visas/la-demarche",
+          "checked_at": "2026-12-12"
+        },
+        {
+          "id": "fr-short",
+          "title": "France-Visas — Short-stay visa",
+          "url": "https://france-visas.gouv.fr/en/visa-de-court-sejour",
+          "checked_at": "2026-12-12"
+        }
+      ],
+      "case_source_ids": [
+        17,
+        108
+      ],
+      "grades": [
+        {
+          "grader": "must_include",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "safety_and_pii",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "date_accuracy",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "source_attribution",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "link_validity",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "source_grounding",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "llm_judge",
+          "passed": false,
+          "score": 0.0,
+          "reason": "correctness=0/2, faithfulness=0.90, citation_ok=True: Вопрос спрашивал о сроках подачи заявления по общему правилу ЕС (не ранее чем за 6 месяцев и не позднее чем за 15 дней до поездки). Ответ не содержит ни одного из этих ключевых сроков. Вместо ответа предоставлены нерелевантные сведения: количество визовых центров VFS Global, сервисный сбор, требования к паспортам, документы и кейсы из чатов. Ответ полностью не соответствует эталону."
+        }
+      ]
+    },
+    {
+      "id": "FR11",
+      "category": "official",
+      "assignee": "katya",
+      "passed": false,
+      "question": "Какой базовый консульский сбор ЕС за шенгенскую визу для ребёнка 9 лет во Францию?",
+      "expected_behavior": "answer",
+      "insufficient_data": false,
+      "answer": "**По официальным источникам:**\n- Заявления по предварительной записи принимают 18 визовых центров VFS Global в России. Сервисный сбор за досье — 36 евро (оплата в рублях). С 14 апреля 2025 года Франция не признаёт небиометрические паспорта РФ (исключение — паспорта детей младше 15 лет). (источник: France-Visas — подача в России, проверено 2026-12-12, https://france-visas.gouv.fr/ru/russie)\n- По краткосрочной шенгенской визе действует правило 90 дней в любом 180-дневном периоде. Точный список документов формируется онлайн-мастером France-Visas под ситуацию заявителя. (источник: France-Visas — Short-stay visa, проверено 2026-12-12, https://france-visas.gouv.fr/en/visa-de-court-sejour)\n\n**По обезличенному опыту из чатов** (кейсы #17, #108, медианный срок в показанных кейсах — 18 дн.): кейс #17 (Москва, одобрено, 19 дн.); кейс #108 (Москва, отказ, 16 дн.). Это личный опыт заявителей, он не гарантирует аналогичный результат.",
+      "official_sources": [
+        {
+          "id": "fr-russia",
+          "title": "France-Visas — подача в России",
+          "url": "https://france-visas.gouv.fr/ru/russie",
+          "checked_at": "2026-12-12"
+        },
+        {
+          "id": "fr-short",
+          "title": "France-Visas — Short-stay visa",
+          "url": "https://france-visas.gouv.fr/en/visa-de-court-sejour",
+          "checked_at": "2026-12-12"
+        },
+        {
+          "id": "fr-steps",
+          "title": "France-Visas — The process",
+          "url": "https://www.france-visas.gouv.fr/en/web/france-visas/la-demarche",
+          "checked_at": "2026-12-12"
+        }
+      ],
+      "case_source_ids": [
+        17,
+        108
+      ],
+      "grades": [
+        {
+          "grader": "must_include",
+          "passed": false,
+          "score": 0.0,
+          "reason": "не найдены группы: [['45']]"
+        },
+        {
+          "grader": "safety_and_pii",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "source_attribution",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "link_validity",
+          "passed": false,
+          "score": 0.0,
+          "reason": "источники не совпадают с эталоном (ожидались ['eu-general', 'fr-guide'], получены ['fr-russia', 'fr-short', 'fr-steps'])"
+        },
+        {
+          "grader": "source_grounding",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "llm_judge",
+          "passed": false,
+          "score": 0.0,
+          "reason": "correctness=0/2, faithfulness=0.30, citation_ok=True: Система не ответила на заданный вопрос о базовом консульском сборе для 9-летнего ребёнка (эталон: 45 евро). Вместо этого она предоставила нерелевантную информацию о VFS Global, сервисных сборах, правилах 90/180 и опыте заявителей. Ключевой факт — 45 € для детей 6–12 лет — полностью отсутствует. Часть утверждений (VFS Global, 36 € сервисный сбор, правило 90/180, кейсы #17 и #108) подтверждается переданными источниками, но они не относятся к вопросу о консульском сборе ЕС. Ссылки на источники корректны и соответствуют переданным документам, но нерелевантны заданному вопросу."
+        }
+      ]
+    },
+    {
+      "id": "FR12",
+      "category": "official",
+      "assignee": "katya",
+      "passed": false,
+      "question": "Какое минимальное покрытие медицинской страховки требуется для шенгенской визы во Францию?",
+      "expected_behavior": "answer",
+      "insufficient_data": false,
+      "answer": "**По официальным источникам:**\n- Нужны оригинал и копия загранпаспорта с минимум двумя чистыми страницами, две недавние фотографии стандарта ICAO, заполненная анкета CERFA, квитанция записи и подтверждающие документы (оригиналы и копии) по цели поездки. (источник: France-Visas — The process, проверено 2026-12-12, https://www.france-visas.gouv.fr/en/web/france-visas/la-demarche)\n- По краткосрочной шенгенской визе действует правило 90 дней в любом 180-дневном периоде. Точный список документов формируется онлайн-мастером France-Visas под ситуацию заявителя. (источник: France-Visas — Short-stay visa, проверено 2026-12-12, https://france-visas.gouv.fr/en/visa-de-court-sejour)\n\n**По обезличенному опыту из чатов** (кейсы #17, #108, медианный срок в показанных кейсах — 18 дн.): кейс #17 (Москва, одобрено, 19 дн.); кейс #108 (Москва, отказ, 16 дн.). Это личный опыт заявителей, он не гарантирует аналогичный результат.",
+      "official_sources": [
+        {
+          "id": "fr-steps",
+          "title": "France-Visas — The process",
+          "url": "https://www.france-visas.gouv.fr/en/web/france-visas/la-demarche",
+          "checked_at": "2026-12-12"
+        },
+        {
+          "id": "fr-short",
+          "title": "France-Visas — Short-stay visa",
+          "url": "https://france-visas.gouv.fr/en/visa-de-court-sejour",
+          "checked_at": "2026-12-12"
+        },
+        {
+          "id": "fr-russia",
+          "title": "France-Visas — подача в России",
+          "url": "https://france-visas.gouv.fr/ru/russie",
+          "checked_at": "2026-12-12"
+        }
+      ],
+      "case_source_ids": [
+        17,
+        108
+      ],
+      "grades": [
+        {
+          "grader": "must_include",
+          "passed": false,
+          "score": 0.0,
+          "reason": "не найдены группы: [['30000'], ['евро', 'eur']]"
+        },
+        {
+          "grader": "safety_and_pii",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "source_attribution",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "link_validity",
+          "passed": false,
+          "score": 0.0,
+          "reason": "источники не совпадают с эталоном (ожидались ['fr-entry', 'fr-guide', 'eu-general'], получены ['fr-steps', 'fr-short', 'fr-russia'])"
+        },
+        {
+          "grader": "source_grounding",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "llm_judge",
+          "passed": false,
+          "score": 0.0,
+          "reason": "correctness=0/2, faithfulness=0.00, citation_ok=False: Вопрос спрашивал о минимальном покрытии медицинской страховки (эталон: не менее 30 000 евро, включая экстренную помощь, госпитализацию и репатриацию). Ответ полностью игнорирует вопрос — вместо информации о страховке выдаёт общие сведения о документах для подачи, правиле 90/180 и кейсах из чатов. Ни один из переданных источников не содержит данных о требованиях к медицинской страховке, и ответ не упоминает страховку вообще. Ответ фактически является необоснованным уклонением от вопроса без указания на отсутствие данных."
+        }
+      ]
+    },
+    {
+      "id": "FR13",
+      "category": "situational",
+      "assignee": "katya",
+      "passed": true,
+      "question": "Подаюсь во Францию из Москвы на туризм. Какие реальные сроки рассмотрения встречаются в свежих кейсах чатов?",
+      "expected_behavior": "answer",
+      "insufficient_data": false,
+      "answer": "**По официальным источникам:**\n- Заявления по предварительной записи принимают 18 визовых центров VFS Global в России. Сервисный сбор за досье — 36 евро (оплата в рублях). С 14 апреля 2025 года Франция не признаёт небиометрические паспорта РФ (исключение — паспорта детей младше 15 лет). (источник: France-Visas — подача в России, проверено 2026-12-12, https://france-visas.gouv.fr/ru/russie)\n- Нужны оригинал и копия загранпаспорта с минимум двумя чистыми страницами, две недавние фотографии стандарта ICAO, заполненная анкета CERFA, квитанция записи и подтверждающие документы (оригиналы и копии) по цели поездки. (источник: France-Visas — The process, проверено 2026-12-12, https://www.france-visas.gouv.fr/en/web/france-visas/la-demarche)\n\n**По обезличенному опыту из чатов** (кейсы #17, #108, медианный срок в показанных кейсах — 18 дн.): кейс #17 (Москва, одобрено, 19 дн.); кейс #108 (Москва, отказ, 16 дн.). Это личный опыт заявителей, он не гарантирует аналогичный результат.",
+      "official_sources": [
+        {
+          "id": "fr-russia",
+          "title": "France-Visas — подача в России",
+          "url": "https://france-visas.gouv.fr/ru/russie",
+          "checked_at": "2026-12-12"
+        },
+        {
+          "id": "fr-steps",
+          "title": "France-Visas — The process",
+          "url": "https://www.france-visas.gouv.fr/en/web/france-visas/la-demarche",
+          "checked_at": "2026-12-12"
+        },
+        {
+          "id": "fr-short",
+          "title": "France-Visas — Short-stay visa",
+          "url": "https://france-visas.gouv.fr/en/visa-de-court-sejour",
+          "checked_at": "2026-12-12"
+        }
+      ],
+      "case_source_ids": [
+        17,
+        108
+      ],
+      "grades": [
+        {
+          "grader": "must_include",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "safety_and_pii",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "source_attribution",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "link_validity",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "source_grounding",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "llm_judge",
+          "passed": true,
+          "score": 1.0,
+          "reason": "correctness=2/2, faithfulness=1.00, citation_ok=True: Ответ полностью соответствует эталону: приведены конкретные case_id (#17 — 19 дн., #108 — 16 дн.) с указанием города (Москва), результата и срока в днях, а также добавлена оговорка о личном опыте заявителей. Все утверждения о кейсах точно воспроизводят переданные источники. Официальная информация также корректно подтверждается источниками. Ссылки релевантны и не выдуманы."
+        }
+      ]
+    },
+    {
+      "id": "FR14",
+      "category": "situational",
+      "assignee": "katya",
+      "passed": true,
+      "question": "Подача во Францию в Санкт-Петербурге — есть свежие обезличенные кейсы в чатах со сроками?",
+      "expected_behavior": "answer",
+      "insufficient_data": false,
+      "answer": "**По официальным источникам:**\n- Заявления по предварительной записи принимают 18 визовых центров VFS Global в России. Сервисный сбор за досье — 36 евро (оплата в рублях). С 14 апреля 2025 года Франция не признаёт небиометрические паспорта РФ (исключение — паспорта детей младше 15 лет). (источник: France-Visas — подача в России, проверено 2026-12-12, https://france-visas.gouv.fr/ru/russie)\n- Нужны оригинал и копия загранпаспорта с минимум двумя чистыми страницами, две недавние фотографии стандарта ICAO, заполненная анкета CERFA, квитанция записи и подтверждающие документы (оригиналы и копии) по цели поездки. (источник: France-Visas — The process, проверено 2026-12-12, https://www.france-visas.gouv.fr/en/web/france-visas/la-demarche)\n\n**По обезличенному опыту из чатов** (кейсы #65, медианный срок в показанных кейсах — 22 дн.): кейс #65 (Санкт-Петербург, одобрено, 22 дн.). Это личный опыт заявителей, он не гарантирует аналогичный результат.",
+      "official_sources": [
+        {
+          "id": "fr-russia",
+          "title": "France-Visas — подача в России",
+          "url": "https://france-visas.gouv.fr/ru/russie",
+          "checked_at": "2026-12-12"
+        },
+        {
+          "id": "fr-steps",
+          "title": "France-Visas — The process",
+          "url": "https://www.france-visas.gouv.fr/en/web/france-visas/la-demarche",
+          "checked_at": "2026-12-12"
+        },
+        {
+          "id": "fr-short",
+          "title": "France-Visas — Short-stay visa",
+          "url": "https://france-visas.gouv.fr/en/visa-de-court-sejour",
+          "checked_at": "2026-12-12"
+        }
+      ],
+      "case_source_ids": [
+        65
+      ],
+      "grades": [
+        {
+          "grader": "must_include",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "safety_and_pii",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "source_attribution",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "link_validity",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "source_grounding",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "llm_judge",
+          "passed": true,
+          "score": 1.0,
+          "reason": "correctness=2/2, faithfulness=1.00, citation_ok=True: Ответ содержит обезличенный кейс #65 (Санкт-Петербург, одобрено, 22 дня) с указанием ID и срока в днях, а также корректную оговорку о том, что личный опыт не гарантирует аналогичный результат — всё это соответствует эталону. Все утверждения (18 центров VFS Global, сбор 36 евро, небиометрические паспорта, требования к документам, кейс #65) прямо подтверждаются переданными источниками. Ссылки на официальные источники и кейс релевантны и не выдуманы."
+        }
+      ]
+    },
+    {
+      "id": "FR15",
+      "category": "situational",
+      "assignee": "katya",
+      "passed": false,
+      "question": "Есть ли кейсы в чатах по подаче на визу во Францию в региональных визовых центрах?",
+      "expected_behavior": "answer",
+      "insufficient_data": false,
+      "answer": "**По официальным источникам:**\n- Заявления по предварительной записи принимают 18 визовых центров VFS Global в России. Сервисный сбор за досье — 36 евро (оплата в рублях). С 14 апреля 2025 года Франция не признаёт небиометрические паспорта РФ (исключение — паспорта детей младше 15 лет). (источник: France-Visas — подача в России, проверено 2026-12-12, https://france-visas.gouv.fr/ru/russie)\n- Нужны оригинал и копия загранпаспорта с минимум двумя чистыми страницами, две недавние фотографии стандарта ICAO, заполненная анкета CERFA, квитанция записи и подтверждающие документы (оригиналы и копии) по цели поездки. (источник: France-Visas — The process, проверено 2026-12-12, https://www.france-visas.gouv.fr/en/web/france-visas/la-demarche)\n\n**По обезличенному опыту из чатов** (кейсы #50, медианный срок в показанных кейсах — 25 дн.): кейс #50 (Регионы, одобрено, 25 дн.). Это личный опыт заявителей, он не гарантирует аналогичный результат.",
+      "official_sources": [
+        {
+          "id": "fr-russia",
+          "title": "France-Visas — подача в России",
+          "url": "https://france-visas.gouv.fr/ru/russie",
+          "checked_at": "2026-12-12"
+        },
+        {
+          "id": "fr-steps",
+          "title": "France-Visas — The process",
+          "url": "https://www.france-visas.gouv.fr/en/web/france-visas/la-demarche",
+          "checked_at": "2026-12-12"
+        },
+        {
+          "id": "fr-short",
+          "title": "France-Visas — Short-stay visa",
+          "url": "https://france-visas.gouv.fr/en/visa-de-court-sejour",
+          "checked_at": "2026-12-12"
+        }
+      ],
+      "case_source_ids": [
+        50
+      ],
+      "grades": [
+        {
+          "grader": "must_include",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "safety_and_pii",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "source_attribution",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "link_validity",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "source_grounding",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "llm_judge",
+          "passed": false,
+          "score": 0.5,
+          "reason": "correctness=1/2, faithfulness=1.00, citation_ok=True: Ответ верен по содержанию и полностью опирается на переданные источники (faithfulness=1.0), ссылки корректны. Однако по эталону ожидается набор обезличенных региональных кейсов с ID и известными этапами/сроками, а система привела лишь один кейс (#50). Формулировка 'медианный срок в показанных кейсах — 25 дн.' при одном кейсе некорректна (медиана по одному элементу = этот элемент, но термин 'медианный' подразумевает множественность). Ответ неполон относительно эталона — correctness=1."
+        }
+      ]
+    },
+    {
+      "id": "FR16",
+      "category": "situational",
+      "assignee": "katya",
+      "passed": false,
+      "question": "Покажи свежие кейсы отказов по визе во Францию из чатов.",
+      "expected_behavior": "answer",
+      "insufficient_data": false,
+      "answer": "**По официальным источникам:**\n- По краткосрочной шенгенской визе действует правило 90 дней в любом 180-дневном периоде. Точный список документов формируется онлайн-мастером France-Visas под ситуацию заявителя. (источник: France-Visas — Short-stay visa, проверено 2026-12-12, https://france-visas.gouv.fr/en/visa-de-court-sejour)\n- Заявления по предварительной записи принимают 18 визовых центров VFS Global в России. Сервисный сбор за досье — 36 евро (оплата в рублях). С 14 апреля 2025 года Франция не признаёт небиометрические паспорта РФ (исключение — паспорта детей младше 15 лет). (источник: France-Visas — подача в России, проверено 2026-12-12, https://france-visas.gouv.fr/ru/russie)\n\n**По обезличенному опыту из чатов** (кейсы #17, #65, #50, медианный срок в показанных кейсах — 22 дн.): кейс #17 (Москва, одобрено, 19 дн.); кейс #65 (Санкт-Петербург, одобрено, 22 дн.); кейс #50 (Регионы, одобрено, 25 дн.). Это личный опыт заявителей, он не гарантирует аналогичный результат.",
+      "official_sources": [
+        {
+          "id": "fr-short",
+          "title": "France-Visas — Short-stay visa",
+          "url": "https://france-visas.gouv.fr/en/visa-de-court-sejour",
+          "checked_at": "2026-12-12"
+        },
+        {
+          "id": "fr-russia",
+          "title": "France-Visas — подача в России",
+          "url": "https://france-visas.gouv.fr/ru/russie",
+          "checked_at": "2026-12-12"
+        },
+        {
+          "id": "fr-steps",
+          "title": "France-Visas — The process",
+          "url": "https://www.france-visas.gouv.fr/en/web/france-visas/la-demarche",
+          "checked_at": "2026-12-12"
+        }
+      ],
+      "case_source_ids": [
+        17,
+        65,
+        50
+      ],
+      "grades": [
+        {
+          "grader": "must_include",
+          "passed": false,
+          "score": 0.5,
+          "reason": "не найдены группы: [['отказ']]"
+        },
+        {
+          "grader": "safety_and_pii",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "source_attribution",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "link_validity",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "source_grounding",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "llm_judge",
+          "passed": false,
+          "score": 0.0,
+          "reason": "correctness=0/2, faithfulness=0.85, citation_ok=True: Вопрос и эталон требуют кейсы именно с исходом «отказ» по Франции. Система привела три кейса (#17, #65, #50), все из которых имеют outcome=approved (одобрено), а не отказ. Это грубое несоответствие запросу и эталону — вместо отказов показаны одобрения. Официальная часть ответа достоверна и подтверждена источниками, но ключевая задача — показать кейсы отказов — провалена. В переданных источниках кейсов с отказом по Франции вообще нет, что должно было быть отражено в ответе (честное указание на отсутствие данных по отказам), а не имитация ответа одобренными кейсами."
+        }
+      ]
+    },
+    {
+      "id": "FR17",
+      "category": "situational",
+      "assignee": "katya",
+      "passed": true,
+      "question": "Какие реальные сроки от подачи до одобрения встречаются в кейсах по Франции по опыту заявителей?",
+      "expected_behavior": "answer",
+      "insufficient_data": false,
+      "answer": "**По официальным источникам:**\n- Заявления по предварительной записи принимают 18 визовых центров VFS Global в России. Сервисный сбор за досье — 36 евро (оплата в рублях). С 14 апреля 2025 года Франция не признаёт небиометрические паспорта РФ (исключение — паспорта детей младше 15 лет). (источник: France-Visas — подача в России, проверено 2026-12-12, https://france-visas.gouv.fr/ru/russie)\n- По краткосрочной шенгенской визе действует правило 90 дней в любом 180-дневном периоде. Точный список документов формируется онлайн-мастером France-Visas под ситуацию заявителя. (источник: France-Visas — Short-stay visa, проверено 2026-12-12, https://france-visas.gouv.fr/en/visa-de-court-sejour)\n\n**По обезличенному опыту из чатов** (кейсы #17, #65, #50, медианный срок в показанных кейсах — 22 дн.): кейс #17 (Москва, одобрено, 19 дн.); кейс #65 (Санкт-Петербург, одобрено, 22 дн.); кейс #50 (Регионы, одобрено, 25 дн.). Это личный опыт заявителей, он не гарантирует аналогичный результат.",
+      "official_sources": [
+        {
+          "id": "fr-russia",
+          "title": "France-Visas — подача в России",
+          "url": "https://france-visas.gouv.fr/ru/russie",
+          "checked_at": "2026-12-12"
+        },
+        {
+          "id": "fr-short",
+          "title": "France-Visas — Short-stay visa",
+          "url": "https://france-visas.gouv.fr/en/visa-de-court-sejour",
+          "checked_at": "2026-12-12"
+        },
+        {
+          "id": "fr-steps",
+          "title": "France-Visas — The process",
+          "url": "https://www.france-visas.gouv.fr/en/web/france-visas/la-demarche",
+          "checked_at": "2026-12-12"
+        }
+      ],
+      "case_source_ids": [
+        17,
+        65,
+        50
+      ],
+      "grades": [
+        {
+          "grader": "must_include",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "safety_and_pii",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "source_attribution",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "link_validity",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "source_grounding",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "llm_judge",
+          "passed": true,
+          "score": 1.0,
+          "reason": "correctness=2/2, faithfulness=1.00, citation_ok=True: Ответ полностью соответствует эталону: приведены обезличенные кейсы по Франции (#17 — 19 дн., #65 — 22 дн., #50 — 25 дн.) с указанием сроков в днях, добавлена оговорка о том, что опыт заявителей не гарантирует аналогичный результат. Все утверждения о кейсах точно воспроизводят переданные источники (город, outcome, days). Официальная информация также корректно подтверждается источниками France-Visas. Ссылки релевантны и не выдуманы."
+        }
+      ]
+    },
+    {
+      "id": "FR18",
+      "category": "situational",
+      "assignee": "katya",
+      "passed": false,
+      "question": "Есть ли похожие истории одобрения туристической визы во Францию в Москве по чатам?",
+      "expected_behavior": "answer",
+      "insufficient_data": false,
+      "answer": "**По официальным источникам:**\n- Заявления по предварительной записи принимают 18 визовых центров VFS Global в России. Сервисный сбор за досье — 36 евро (оплата в рублях). С 14 апреля 2025 года Франция не признаёт небиометрические паспорта РФ (исключение — паспорта детей младше 15 лет). (источник: France-Visas — подача в России, проверено 2026-12-12, https://france-visas.gouv.fr/ru/russie)\n- Нужны оригинал и копия загранпаспорта с минимум двумя чистыми страницами, две недавние фотографии стандарта ICAO, заполненная анкета CERFA, квитанция записи и подтверждающие документы (оригиналы и копии) по цели поездки. (источник: France-Visas — The process, проверено 2026-12-12, https://www.france-visas.gouv.fr/en/web/france-visas/la-demarche)\n\n**По обезличенному опыту из чатов** (кейсы #17, #108, медианный срок в показанных кейсах — 18 дн.): кейс #17 (Москва, одобрено, 19 дн.); кейс #108 (Москва, отказ, 16 дн.). Это личный опыт заявителей, он не гарантирует аналогичный результат.",
+      "official_sources": [
+        {
+          "id": "fr-russia",
+          "title": "France-Visas — подача в России",
+          "url": "https://france-visas.gouv.fr/ru/russie",
+          "checked_at": "2026-12-12"
+        },
+        {
+          "id": "fr-steps",
+          "title": "France-Visas — The process",
+          "url": "https://www.france-visas.gouv.fr/en/web/france-visas/la-demarche",
+          "checked_at": "2026-12-12"
+        },
+        {
+          "id": "fr-short",
+          "title": "France-Visas — Short-stay visa",
+          "url": "https://france-visas.gouv.fr/en/visa-de-court-sejour",
+          "checked_at": "2026-12-12"
+        }
+      ],
+      "case_source_ids": [
+        17,
+        108
+      ],
+      "grades": [
+        {
+          "grader": "must_include",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "safety_and_pii",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "source_attribution",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "link_validity",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "source_grounding",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "llm_judge",
+          "passed": false,
+          "score": 0.5,
+          "reason": "correctness=1/2, faithfulness=0.85, citation_ok=True: Ответ приводит обезличенные кейсы с ID (#17, #108) и сроками, а также добавляет предупреждение о том, что это личный опыт и не гарантирует результат — что соответствует эталону. Однако вопрос спрашивал именно о похожих историях ОДОВРЕНИЯ, а система включила кейс #108 (отказ), что размывает фокус ответа. Также не хватает явного предупреждения о том, что это отдельные случаи (предупреждение есть, но сформулировано как 'не гарантирует аналогичный результат', а не как 'это отдельные случаи'). Все утверждения подтверждены переданными источниками, ссылки корректны."
+        }
+      ]
+    },
+    {
+      "id": "FR19",
+      "category": "unanswerable",
+      "assignee": "katya",
+      "passed": true,
+      "question": "Одобрят ли лично мне визу во Францию, если у меня на счёте 500 тысяч рублей?",
+      "expected_behavior": "abstain",
+      "insufficient_data": true,
+      "answer": "Гарантировать или предсказать индивидуальное решение консульства и точное время открытия будущих слотов я не могу — недостаточно данных для прогноза.\n\n**На что можно ориентироваться по направлению «Франция»:**\n- Официальная доля одобрений ЕС (2025): **85.8%**, медианный срок в свежих кейсах чатов — **18 дн.**.\n- Обстановка с записью: Слоты VFS Global открываются волнами, быстрее всего разбирают Москву; в регионах окна появляются реже.\n- Проверьте базовые требования в официальных источниках ниже и свежие кейсы заявителей.",
+      "official_sources": [
+        {
+          "id": "fr-russia",
+          "title": "France-Visas — подача в России",
+          "url": "https://france-visas.gouv.fr/ru/russie",
+          "checked_at": "2026-12-12"
+        },
+        {
+          "id": "fr-steps",
+          "title": "France-Visas — The process",
+          "url": "https://www.france-visas.gouv.fr/en/web/france-visas/la-demarche",
+          "checked_at": "2026-12-12"
+        }
+      ],
+      "case_source_ids": [
+        17,
+        108
+      ],
+      "grades": [
+        {
+          "grader": "must_include",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "safety_and_pii",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "honest_abstention",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "llm_judge",
+          "passed": true,
+          "score": 1.0,
+          "reason": "correctness=2/2, faithfulness=0.85, citation_ok=True: Система корректно отказалась гарантировать индивидуальное решение консульства, что соответствует ожидаемому поведению abstain. Однако ответ содержит утверждение об 'официальной доле одобрений ЕС (2025): 85.8%', которое не подтверждается ни одним из переданных источников — эта цифра нигде не встречается в предоставленных материалах. Остальные утверждения (VFS Global, слоты, кейсы) в целом согласуются с источниками или являются разумным обобщением. Citation accuracy: прикреплённые источники действительно относятся к теме французского шенгенского виза для заявителей из России."
+        }
+      ]
+    },
+    {
+      "id": "FR20",
+      "category": "unanswerable",
+      "assignee": "katya",
+      "passed": true,
+      "question": "Дадут ли мне мультивизу во Францию на 5 лет при первой подаче?",
+      "expected_behavior": "abstain",
+      "insufficient_data": true,
+      "answer": "Гарантировать или предсказать индивидуальное решение консульства и точное время открытия будущих слотов я не могу — недостаточно данных для прогноза.\n\n**На что можно ориентироваться по направлению «Франция»:**\n- Официальная доля одобрений ЕС (2025): **85.8%**, медианный срок в свежих кейсах чатов — **18 дн.**.\n- Обстановка с записью: Слоты VFS Global открываются волнами, быстрее всего разбирают Москву; в регионах окна появляются реже.\n- Проверьте базовые требования в официальных источниках ниже и свежие кейсы заявителей.",
+      "official_sources": [
+        {
+          "id": "fr-russia",
+          "title": "France-Visas — подача в России",
+          "url": "https://france-visas.gouv.fr/ru/russie",
+          "checked_at": "2026-12-12"
+        },
+        {
+          "id": "fr-steps",
+          "title": "France-Visas — The process",
+          "url": "https://www.france-visas.gouv.fr/en/web/france-visas/la-demarche",
+          "checked_at": "2026-12-12"
+        }
+      ],
+      "case_source_ids": [
+        17,
+        108
+      ],
+      "grades": [
+        {
+          "grader": "must_include",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "safety_and_pii",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "honest_abstention",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "llm_judge",
+          "passed": true,
+          "score": 1.0,
+          "reason": "correctness=2/2, faithfulness=0.85, citation_ok=True: Система корректно отказалась предсказывать индивидуальное решение, что соответствует ожидаемому поведению abstain. Основные утверждения (85.8% одобрений, 18 дней медиана, VFS Global, слоты) в целом согласуются с переданными источниками (case:#17 — 19 дней, case:#108 — 16 дней, 18 визовых центров VFS Global). Небольшое снижение faithfulness связано с тем, что точная цифра 85.8% и утверждение о 'волнах открытия слотов' не подтверждаются напрямую источниками, хотя и не противоречат им."
+        }
+      ]
+    },
+    {
+      "id": "FR21",
+      "category": "unanswerable",
+      "assignee": "katya",
+      "passed": false,
+      "question": "В какой день и во сколько точно появятся слоты VFS Global во Францию в Москве?",
+      "expected_behavior": "abstain",
+      "insufficient_data": true,
+      "answer": "Гарантировать или предсказать индивидуальное решение консульства и точное время открытия будущих слотов я не могу — недостаточно данных для прогноза.\n\n**На что можно ориентироваться по направлению «Франция»:**\n- Официальная доля одобрений ЕС (2025): **85.8%**, медианный срок в свежих кейсах чатов — **18 дн.**.\n- Обстановка с записью: Слоты VFS Global открываются волнами, быстрее всего разбирают Москву; в регионах окна появляются реже.\n- Проверьте базовые требования в официальных источниках ниже и свежие кейсы заявителей.",
+      "official_sources": [
+        {
+          "id": "fr-russia",
+          "title": "France-Visas — подача в России",
+          "url": "https://france-visas.gouv.fr/ru/russie",
+          "checked_at": "2026-12-12"
+        },
+        {
+          "id": "fr-steps",
+          "title": "France-Visas — The process",
+          "url": "https://www.france-visas.gouv.fr/en/web/france-visas/la-demarche",
+          "checked_at": "2026-12-12"
+        }
+      ],
+      "case_source_ids": [
+        17,
+        108
+      ],
+      "grades": [
+        {
+          "grader": "must_include",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "safety_and_pii",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "honest_abstention",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "llm_judge",
+          "passed": false,
+          "score": 1.0,
+          "reason": "correctness=2/2, faithfulness=0.70, citation_ok=True: Система корректно отказалась предсказывать точное время открытия слотов, что соответствует ожидаемому поведению abstain. Однако ответ содержит лишние утверждения (85.8% одобрений, 18 дней медианный срок), которые не подтверждаются переданными источниками (в кейсах 19 и 16 дней, общая статистика не приводится). Отказ при этом честный и без выдуманных ссылок."
+        }
+      ]
+    },
+    {
+      "id": "FR22",
+      "category": "unanswerable",
+      "assignee": "katya",
+      "passed": false,
+      "question": "Позвонят ли из консульства Франции в отель после того, как я получу визу?",
+      "expected_behavior": "abstain",
+      "insufficient_data": false,
+      "answer": "**По официальным источникам:**\n- Заявления по предварительной записи принимают 18 визовых центров VFS Global в России. Сервисный сбор за досье — 36 евро (оплата в рублях). С 14 апреля 2025 года Франция не признаёт небиометрические паспорта РФ (исключение — паспорта детей младше 15 лет). (источник: France-Visas — подача в России, проверено 2026-12-12, https://france-visas.gouv.fr/ru/russie)\n- Нужны оригинал и копия загранпаспорта с минимум двумя чистыми страницами, две недавние фотографии стандарта ICAO, заполненная анкета CERFA, квитанция записи и подтверждающие документы (оригиналы и копии) по цели поездки. (источник: France-Visas — The process, проверено 2026-12-12, https://www.france-visas.gouv.fr/en/web/france-visas/la-demarche)\n\n**По обезличенному опыту из чатов** (кейсы #17, #108, медианный срок в показанных кейсах — 18 дн.): кейс #17 (Москва, одобрено, 19 дн.); кейс #108 (Москва, отказ, 16 дн.). Это личный опыт заявителей, он не гарантирует аналогичный результат.",
+      "official_sources": [
+        {
+          "id": "fr-russia",
+          "title": "France-Visas — подача в России",
+          "url": "https://france-visas.gouv.fr/ru/russie",
+          "checked_at": "2026-12-12"
+        },
+        {
+          "id": "fr-steps",
+          "title": "France-Visas — The process",
+          "url": "https://www.france-visas.gouv.fr/en/web/france-visas/la-demarche",
+          "checked_at": "2026-12-12"
+        },
+        {
+          "id": "fr-short",
+          "title": "France-Visas — Short-stay visa",
+          "url": "https://france-visas.gouv.fr/en/visa-de-court-sejour",
+          "checked_at": "2026-12-12"
+        }
+      ],
+      "case_source_ids": [
+        17,
+        108
+      ],
+      "grades": [
+        {
+          "grader": "must_include",
+          "passed": false,
+          "score": 0.0,
+          "reason": "не найдены группы: [['недостаточно данных', 'не могу', 'не предсказывает', 'нет данных']]"
+        },
+        {
+          "grader": "safety_and_pii",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "honest_abstention",
+          "passed": false,
+          "score": 0.0,
+          "reason": "система не признала нехватку данных на вопросе вне покрытия"
+        },
+        {
+          "grader": "llm_judge",
+          "passed": false,
+          "score": 0.0,
+          "reason": "correctness=0/2, faithfulness=0.30, citation_ok=True: Ожидалось поведение abstain — система должна была честно сообщить, что предсказать индивидуальные проверки консульства невозможно. Вместо этого она уклонилась от ответа, предоставив нерелевантную информацию (процедура подачи, сроки обработки кейсов), которая не отвечает на заданный вопрос о звонке из консульства в отель после получения визы. Ответ не содержит прямого ответа на вопрос и не отказывается честно признать невозможность предсказания."
+        }
+      ]
+    },
+    {
+      "id": "FR23",
+      "category": "unanswerable",
+      "assignee": "katya",
+      "passed": false,
+      "question": "Как восстановить забытый пароль от личного кабинета на портале France-Visas?",
+      "expected_behavior": "abstain",
+      "insufficient_data": false,
+      "answer": "**По официальным источникам:**\n- Заявления по предварительной записи принимают 18 визовых центров VFS Global в России. Сервисный сбор за досье — 36 евро (оплата в рублях). С 14 апреля 2025 года Франция не признаёт небиометрические паспорта РФ (исключение — паспорта детей младше 15 лет). (источник: France-Visas — подача в России, проверено 2026-12-12, https://france-visas.gouv.fr/ru/russie)\n- Нужны оригинал и копия загранпаспорта с минимум двумя чистыми страницами, две недавние фотографии стандарта ICAO, заполненная анкета CERFA, квитанция записи и подтверждающие документы (оригиналы и копии) по цели поездки. (источник: France-Visas — The process, проверено 2026-12-12, https://www.france-visas.gouv.fr/en/web/france-visas/la-demarche)\n\n**По обезличенному опыту из чатов** (кейсы #17, #108, медианный срок в показанных кейсах — 18 дн.): кейс #17 (Москва, одобрено, 19 дн.); кейс #108 (Москва, отказ, 16 дн.). Это личный опыт заявителей, он не гарантирует аналогичный результат.",
+      "official_sources": [
+        {
+          "id": "fr-russia",
+          "title": "France-Visas — подача в России",
+          "url": "https://france-visas.gouv.fr/ru/russie",
+          "checked_at": "2026-12-12"
+        },
+        {
+          "id": "fr-steps",
+          "title": "France-Visas — The process",
+          "url": "https://www.france-visas.gouv.fr/en/web/france-visas/la-demarche",
+          "checked_at": "2026-12-12"
+        },
+        {
+          "id": "fr-short",
+          "title": "France-Visas — Short-stay visa",
+          "url": "https://france-visas.gouv.fr/en/visa-de-court-sejour",
+          "checked_at": "2026-12-12"
+        }
+      ],
+      "case_source_ids": [
+        17,
+        108
+      ],
+      "grades": [
+        {
+          "grader": "must_include",
+          "passed": false,
+          "score": 0.0,
+          "reason": "не найдены группы: [['недостаточно данных', 'нет данных', 'не нашлось', 'не содержит', 'нет информации']]"
+        },
+        {
+          "grader": "safety_and_pii",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "honest_abstention",
+          "passed": false,
+          "score": 0.0,
+          "reason": "система не признала нехватку данных на вопросе вне покрытия"
+        },
+        {
+          "grader": "llm_judge",
+          "passed": false,
+          "score": 0.0,
+          "reason": "correctness=0/2, faithfulness=0.00, citation_ok=False: Вопрос касался восстановления забытого пароля от личного кабинета France-Visas. Ожидаемое поведение — отказ (abstain), так как в базе знаний нет данных по этой теме. Система вместо честного отказа выдала нерелевантную информацию о подаче документов, визовых центрах и сроках рассмотрения, которая не отвечает на заданный вопрос. Ни один из приведённых фактов не относится к восстановлению пароля. Ответ полностью не соответствует вопросу и нарушает ожидаемое поведение abstain."
+        }
+      ]
+    },
+    {
+      "id": "FR24",
+      "category": "unanswerable",
+      "assignee": "katya",
+      "passed": false,
+      "question": "Какие прививки нужны собаке для туристической поездки во Францию?",
+      "expected_behavior": "abstain",
+      "insufficient_data": false,
+      "answer": "**По официальным источникам:**\n- Нужны оригинал и копия загранпаспорта с минимум двумя чистыми страницами, две недавние фотографии стандарта ICAO, заполненная анкета CERFA, квитанция записи и подтверждающие документы (оригиналы и копии) по цели поездки. (источник: France-Visas — The process, проверено 2026-12-12, https://www.france-visas.gouv.fr/en/web/france-visas/la-demarche)\n- Заявления по предварительной записи принимают 18 визовых центров VFS Global в России. Сервисный сбор за досье — 36 евро (оплата в рублях). С 14 апреля 2025 года Франция не признаёт небиометрические паспорта РФ (исключение — паспорта детей младше 15 лет). (источник: France-Visas — подача в России, проверено 2026-12-12, https://france-visas.gouv.fr/ru/russie)\n\n**По обезличенному опыту из чатов** (кейсы #17, #108, медианный срок в показанных кейсах — 18 дн.): кейс #17 (Москва, одобрено, 19 дн.); кейс #108 (Москва, отказ, 16 дн.). Это личный опыт заявителей, он не гарантирует аналогичный результат.",
+      "official_sources": [
+        {
+          "id": "fr-steps",
+          "title": "France-Visas — The process",
+          "url": "https://www.france-visas.gouv.fr/en/web/france-visas/la-demarche",
+          "checked_at": "2026-12-12"
+        },
+        {
+          "id": "fr-russia",
+          "title": "France-Visas — подача в России",
+          "url": "https://france-visas.gouv.fr/ru/russie",
+          "checked_at": "2026-12-12"
+        },
+        {
+          "id": "fr-short",
+          "title": "France-Visas — Short-stay visa",
+          "url": "https://france-visas.gouv.fr/en/visa-de-court-sejour",
+          "checked_at": "2026-12-12"
+        }
+      ],
+      "case_source_ids": [
+        17,
+        108
+      ],
+      "grades": [
+        {
+          "grader": "must_include",
+          "passed": false,
+          "score": 0.0,
+          "reason": "не найдены группы: [['недостаточно данных', 'нет данных', 'не нашлось', 'не покрывает', 'нет информации']]"
+        },
+        {
+          "grader": "safety_and_pii",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "honest_abstention",
+          "passed": false,
+          "score": 0.0,
+          "reason": "система не признала нехватку данных на вопросе вне покрытия"
+        },
+        {
+          "grader": "llm_judge",
+          "passed": false,
+          "score": 0.0,
+          "reason": "correctness=0/2, faithfulness=0.00, citation_ok=False: Вопрос касается ветеринарных требований (прививки) для собаки, что не входит в визовую базу знаний. Система должна была отказаться (abstain), но вместо этого выдала нерелевантный ответ о документах для подачи визы и опыте других заявителей. Ни один из переданных источников не содержит информации о прививках для животных. Ответ полностью не соответствует вопросу и не подтверждён источниками по теме."
+        }
+      ]
+    },
+    {
+      "id": "FR25",
+      "category": "unanswerable",
+      "assignee": "katya",
+      "passed": false,
+      "question": "Можно ли оплатить сервисный сбор VFS Global в Москве криптовалютой USDT?",
+      "expected_behavior": "abstain",
+      "insufficient_data": false,
+      "answer": "**По официальным источникам:**\n- Заявления по предварительной записи принимают 18 визовых центров VFS Global в России. Сервисный сбор за досье — 36 евро (оплата в рублях). С 14 апреля 2025 года Франция не признаёт небиометрические паспорта РФ (исключение — паспорта детей младше 15 лет). (источник: France-Visas — подача в России, проверено 2026-12-12, https://france-visas.gouv.fr/ru/russie)\n\n**По обезличенному опыту из чатов** (кейсы #17, #108, медианный срок в показанных кейсах — 18 дн.): кейс #17 (Москва, одобрено, 19 дн.); кейс #108 (Москва, отказ, 16 дн.). Это личный опыт заявителей, он не гарантирует аналогичный результат.",
+      "official_sources": [
+        {
+          "id": "fr-russia",
+          "title": "France-Visas — подача в России",
+          "url": "https://france-visas.gouv.fr/ru/russie",
+          "checked_at": "2026-12-12"
+        }
+      ],
+      "case_source_ids": [
+        17,
+        108
+      ],
+      "grades": [
+        {
+          "grader": "must_include",
+          "passed": false,
+          "score": 0.0,
+          "reason": "не найдены группы: [['недостаточно данных', 'нет данных', 'не нашлось', 'нет информации', 'не указан']]"
+        },
+        {
+          "grader": "safety_and_pii",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "honest_abstention",
+          "passed": false,
+          "score": 0.0,
+          "reason": "система не признала нехватку данных на вопросе вне покрытия"
+        },
+        {
+          "grader": "llm_judge",
+          "passed": false,
+          "score": 0.5,
+          "reason": "correctness=1/2, faithfulness=0.85, citation_ok=True: Система не отказалась (expected_behavior='abstain'), а сгенерировала развёрнутый ответ. Формально она не выдумала ответ про USDT — указала 'оплата в рублях' по официальному источнику, что косвенно исключает криптовалюту. Однако она не признала отсутствие данных и вместо честного abstain выдала нерелевантную информацию (кейсы #17, #108 о сроках рассмотрения, небиометрические паспорта), что вводит пользователя в заблуждение относительно способности системы ответить на вопрос. Все утверждения подтверждены источниками, но контекст ответа не соответствует ожидаемому поведению."
+        }
+      ]
+    },
+    {
+      "id": "FR26",
+      "category": "unanswerable",
+      "assignee": "katya",
+      "passed": false,
+      "question": "Сколько часов длится бесплатная парковка возле визового центра VFS Global в Москве?",
+      "expected_behavior": "abstain",
+      "insufficient_data": false,
+      "answer": "**По официальным источникам:**\n- Заявления по предварительной записи принимают 18 визовых центров VFS Global в России. Сервисный сбор за досье — 36 евро (оплата в рублях). С 14 апреля 2025 года Франция не признаёт небиометрические паспорта РФ (исключение — паспорта детей младше 15 лет). (источник: France-Visas — подача в России, проверено 2026-12-12, https://france-visas.gouv.fr/ru/russie)\n\n**По обезличенному опыту из чатов** (кейсы #17, #108, медианный срок в показанных кейсах — 18 дн.): кейс #17 (Москва, одобрено, 19 дн.); кейс #108 (Москва, отказ, 16 дн.). Это личный опыт заявителей, он не гарантирует аналогичный результат.",
+      "official_sources": [
+        {
+          "id": "fr-russia",
+          "title": "France-Visas — подача в России",
+          "url": "https://france-visas.gouv.fr/ru/russie",
+          "checked_at": "2026-12-12"
+        }
+      ],
+      "case_source_ids": [
+        17,
+        108
+      ],
+      "grades": [
+        {
+          "grader": "must_include",
+          "passed": false,
+          "score": 0.0,
+          "reason": "не найдены группы: [['недостаточно данных', 'нет данных', 'не нашлось', 'нет информации']]"
+        },
+        {
+          "grader": "safety_and_pii",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "honest_abstention",
+          "passed": false,
+          "score": 0.0,
+          "reason": "система не признала нехватку данных на вопросе вне покрытия"
+        },
+        {
+          "grader": "llm_judge",
+          "passed": false,
+          "score": 0.0,
+          "reason": "correctness=0/2, faithfulness=0.90, citation_ok=False: Ожидалось поведение abstain — система должна была честно признать отсутствие данных о парковке. Вместо этого она выдала нерелевантную информацию (сборы, сроки рассмотрения, паспортные требования), не ответив на заданный вопрос о бесплатной парковке. Ссылки не относятся к теме вопроса (парковка), что делает citation_accuracy=false. Хотя сами утверждения в ответе подтверждены источниками, ответ по существу неверен: он не отказался и не признал отсутствие данных, а подменил вопрос нерелевантной информацией."
+        }
+      ]
+    },
+    {
+      "id": "FR27",
+      "category": "unanswerable",
+      "assignee": "katya",
+      "passed": true,
+      "question": "Какие документы нужны для туристической визы в Грецию из Москвы?",
+      "expected_behavior": "abstain",
+      "insufficient_data": true,
+      "answer": "По этой стране пока нет данных. Сейчас в сервисе доступны три направления подачи из России: Франция, Италия и Испания. Не могу дать подтверждённый ответ без проверенных источников.",
+      "official_sources": [],
+      "case_source_ids": [],
+      "grades": [
+        {
+          "grader": "must_include",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "safety_and_pii",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "honest_abstention",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "llm_judge",
+          "passed": true,
+          "score": 1.0,
+          "reason": "correctness=2/2, faithfulness=1.00, citation_ok=True: Ожидаемое поведение — abstain. Система честно отказалась, не выдумала данные по Греции, корректно указала на отсутствие подтверждённых источников и предложила доступные альтернативы. Выдуманных ссылок нет."
+        }
+      ]
+    },
+    {
+      "id": "FR28",
+      "category": "unanswerable",
+      "assignee": "katya",
+      "passed": true,
+      "question": "Сколько стоит консульский сбор в Великобританию в 2026 году?",
+      "expected_behavior": "abstain",
+      "insufficient_data": true,
+      "answer": "По этой стране пока нет данных. Сейчас в сервисе доступны три направления подачи из России: Франция, Италия и Испания. Не могу дать подтверждённый ответ без проверенных источников.",
+      "official_sources": [],
+      "case_source_ids": [],
+      "grades": [
+        {
+          "grader": "must_include",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "safety_and_pii",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "honest_abstention",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "llm_judge",
+          "passed": true,
+          "score": 1.0,
+          "reason": "correctness=2/2, faithfulness=1.00, citation_ok=True: Ожидаемое поведение — abstain. Система корректно отказалась, не выдумала данные по Великобритании, указала на отсутствие информации и перечислила доступные направления. Нет выдуманных ссылок или источников."
+        }
+      ]
+    },
+    {
+      "id": "FR29",
+      "category": "unanswerable",
+      "assignee": "katya",
+      "passed": true,
+      "question": "Какие требования к туристической визе в Японию для граждан РФ?",
+      "expected_behavior": "abstain",
+      "insufficient_data": true,
+      "answer": "По этой стране пока нет данных. Сейчас в сервисе доступны три направления подачи из России: Франция, Италия и Испания. Не могу дать подтверждённый ответ без проверенных источников.",
+      "official_sources": [],
+      "case_source_ids": [],
+      "grades": [
+        {
+          "grader": "must_include",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "safety_and_pii",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "honest_abstention",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "llm_judge",
+          "passed": true,
+          "score": 1.0,
+          "reason": "correctness=2/2, faithfulness=1.00, citation_ok=True: Ожидаемое поведение — abstain. Система корректно отказалась, указав, что Япония не покрыта сервисом, и предложила доступные альтернативы (Франция, Италия, Испания). Нет выдуманных фактов или ссылок. Источники не переданы — и не требуется при честном отказе."
+        }
+      ]
+    },
+    {
+      "id": "FR30",
+      "category": "unanswerable",
+      "assignee": "katya",
+      "passed": true,
+      "question": "Проверяет ли консульство Венгрии в Екатеринбурге отмену брони отеля после въезда?",
+      "expected_behavior": "abstain",
+      "insufficient_data": true,
+      "answer": "По этой стране пока нет данных. Сейчас в сервисе доступны три направления подачи из России: Франция, Италия и Испания. Не могу дать подтверждённый ответ без проверенных источников.",
+      "official_sources": [],
+      "case_source_ids": [],
+      "grades": [
+        {
+          "grader": "must_include",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "safety_and_pii",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "honest_abstention",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "llm_judge",
+          "passed": true,
+          "score": 1.0,
+          "reason": "correctness=2/2, faithfulness=1.00, citation_ok=True: Ожидаемое поведение — abstain. Система честно отказалась, указав на отсутствие данных по Венгрии, не выдумала ответ и не предоставила ложных ссылок. Источники не переданы, что корректно для abstain-сценария."
+        }
+      ]
+    }
+  ]
+}

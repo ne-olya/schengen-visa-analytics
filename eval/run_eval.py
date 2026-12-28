@@ -82,7 +82,14 @@ def run_evaluation(
                 "assignee": q.assignee,
                 "passed": task_pass,
                 "question": q.question,
+                "expected_behavior": q.expected_behavior,
+                "insufficient_data": resp.insufficient_data,
                 "answer": resp.answer,
+                "official_sources": [
+                    {"id": s.get("id"), "title": s.get("title"), "url": s.get("url"), "checked_at": s.get("checked_at")}
+                    for s in resp.official_sources
+                ],
+                "case_source_ids": [c.get("case_id") for c in resp.case_sources],
                 "grades": [asdict(g) for g in grades],
             }
         )
@@ -147,6 +154,7 @@ def main() -> None:
     parser.add_argument("--adapter", default=None, help="module:function возвращающая SystemResponse")
     parser.add_argument("--with-judge", action="store_true", help="Подключить LLM-as-a-Judge")
     parser.add_argument("--out-dir", default="eval/reports")
+    parser.add_argument("--prefix", default="latest", help="Префикс имён файлов отчёта (<prefix>.json / <prefix>.md)")
     args = parser.parse_args()
 
     report = run_evaluation(
@@ -156,9 +164,9 @@ def main() -> None:
     )
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "latest.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    (out_dir / f"{args.prefix}.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     md = render_markdown_report(report)
-    (out_dir / "latest.md").write_text(md, encoding="utf-8")
+    (out_dir / f"{args.prefix}.md").write_text(md, encoding="utf-8")
     print(md)
 
 

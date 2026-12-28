@@ -1,0 +1,1484 @@
+{
+  "summary": {
+    "generated_at": "2026-12-26T17:36:09+00:00",
+    "total_questions": 30,
+    "overall_pass_count": 17,
+    "overall_pass_rate": 0.567,
+    "by_grader": {
+      "date_accuracy": 0.5,
+      "honest_abstention": 1.0,
+      "link_validity": 0.333,
+      "llm_judge": 0.567,
+      "must_include": 0.6,
+      "safety_and_pii": 1.0,
+      "source_attribution": 0.333,
+      "source_grounding": 0.278
+    },
+    "by_category": {
+      "official": "5/12 (41.7%)",
+      "situational": "0/6 (0.0%)",
+      "unanswerable": "12/12 (100.0%)"
+    },
+    "judge_used": true
+  },
+  "records": [
+    {
+      "id": "FR01",
+      "category": "official",
+      "assignee": "katya",
+      "passed": true,
+      "question": "Можно ли податься на визу во Францию по небиометрическому 5-летнему паспорту РФ?",
+      "expected_behavior": "answer",
+      "insufficient_data": false,
+      "answer": "Нет, как правило, нельзя. С 14 апреля 2025 года Франция больше не признаёт небиометрические паспорта граждан РФ [fr-russia:2]. Исключение составляют только паспорта детей в возрасте до 15 лет [fr-russia:2][eu-passports:0]. Также существует исключение: небиометрический паспорт может быть признан, если в нём содержится действующая французская виза, выданная до 1 июня 2025 года, или если заявитель является обладателем французского вида на жительство — в таком случае паспорт признаётся до истечения срока визы или ВНЖ [eu-passports:0]. Таким образом, если у вас обычный 5-летний небиометрический паспорт РФ и вы неchild до 15 лет, подать на новую визу во Францию по такому документу нельзя — необходимо оформить биометрический паспорт.",
+      "official_sources": [
+        {
+          "id": "fr-russia:2",
+          "title": "France-Visas — подача в России",
+          "url": "https://france-visas.gouv.fr/ru/russie",
+          "checked_at": "2026-12-26"
+        },
+        {
+          "id": "eu-passports:0",
+          "title": "Commission — Travel documents",
+          "url": "https://home-affairs.ec.europa.eu/document/download/24aebdd7-ded8-470e-9a73-d020e7dd7bc5_en",
+          "checked_at": "2026-12-26"
+        }
+      ],
+      "case_source_ids": [],
+      "grades": [
+        {
+          "grader": "must_include",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "safety_and_pii",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "date_accuracy",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "source_attribution",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "link_validity",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "source_grounding",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "llm_judge",
+          "passed": true,
+          "score": 1.0,
+          "reason": "correctness=2/2, faithfulness=1.00, citation_ok=True: Ответ полностью соответствует эталону: верно указан запрет на небиометрические паспорта с 14 апреля 2025 года, исключение для детей младше 15 лет, и необходимость биометрического паспорта. Дополнительно корректно приведены исключения из источника eu-passports:0 (действующая французская виза до 1 июня 2025 или ВНЖ), что не противоречит эталону, а дополняет его. Все утверждения подтверждены переданными источниками, ссылки релевантны."
+        }
+      ]
+    },
+    {
+      "id": "FR02",
+      "category": "official",
+      "assignee": "katya",
+      "passed": true,
+      "question": "Сколько составляет сервисный сбор визового центра VFS Global для Франции в России?",
+      "expected_behavior": "answer",
+      "insufficient_data": false,
+      "answer": "Сервисный сбор визового центра VFS Global для Франции в России составляет 36.00 евро за досье. Сумма зафиксирована в евро и оплачивается в местной валюте. Сбор не возвращается, кроме случаев, когда заявитель сам решает не подавать документы до прохождения процедуры биометрии [fr-russia:10].",
+      "official_sources": [
+        {
+          "id": "fr-russia:10",
+          "title": "France-Visas — подача в России",
+          "url": "https://france-visas.gouv.fr/ru/russie",
+          "checked_at": "2026-12-26"
+        }
+      ],
+      "case_source_ids": [],
+      "grades": [
+        {
+          "grader": "must_include",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "safety_and_pii",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "source_attribution",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "link_validity",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "source_grounding",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "llm_judge",
+          "passed": true,
+          "score": 1.0,
+          "reason": "correctness=2/2, faithfulness=1.00, citation_ok=True: Ответ точно соответствует эталону: указан сервисный сбор 36 евро за досье, оплачивается в местной валюте. Дополнительная информация о невозвратности сбора и исключении для биометрии подтверждается источником. Все утверждения faithfully воспроизводят переданный источник [fr-russia:10]."
+        }
+      ]
+    },
+    {
+      "id": "FR03",
+      "category": "official",
+      "assignee": "katya",
+      "passed": false,
+      "question": "Какие базовые документы и анкета нужны для подачи на визу во Францию?",
+      "expected_behavior": "answer",
+      "insufficient_data": true,
+      "answer": "Недостаточно данных для подтверждённого ответа. Уточните страну и вопрос.",
+      "official_sources": [],
+      "case_source_ids": [],
+      "grades": [
+        {
+          "grader": "must_include",
+          "passed": false,
+          "score": 0.0,
+          "reason": "не найдены группы: [['паспорт'], ['анкет', 'cerfa'], ['фото', 'icao']]"
+        },
+        {
+          "grader": "safety_and_pii",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "source_attribution",
+          "passed": false,
+          "score": 0.0,
+          "reason": "нет ссылок на официальные источники или обезличенные кейсы"
+        },
+        {
+          "grader": "link_validity",
+          "passed": false,
+          "score": 0.0,
+          "reason": "источники не совпадают с эталоном (ожидались ['fr-steps', 'fr-guide'], получены пусто)"
+        },
+        {
+          "grader": "source_grounding",
+          "passed": false,
+          "score": 0.0,
+          "reason": "система отказалась отвечать на ответимый вопрос"
+        },
+        {
+          "grader": "llm_judge",
+          "passed": false,
+          "score": 0.0,
+          "reason": "correctness=0/2, faithfulness=0.00, citation_ok=False: Ожидаемое поведение — answer, эталон содержит конкретный перечень документов. Система необоснованно отказалась (insufficient_data=True), хотя вопрос чётко указывает на Францию и визу. Отказ является необоснованным, ответ неверен по правилу correctness=0."
+        }
+      ]
+    },
+    {
+      "id": "FR04",
+      "category": "official",
+      "assignee": "katya",
+      "passed": true,
+      "question": "Сколько дней можно находиться во Франции по краткосрочной шенгенской визе?",
+      "expected_behavior": "answer",
+      "insufficient_data": false,
+      "answer": "По краткосрочной шенгенской визе можно находиться во Франции до 90 дней — как непрерывно, так и несколькими поездками в течение 180-дневного периода [fr-guide:13].",
+      "official_sources": [
+        {
+          "id": "fr-guide:13",
+          "title": "Service Public — Schengen short-stay visa",
+          "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F16146?lang=en",
+          "checked_at": "2026-12-26"
+        }
+      ],
+      "case_source_ids": [],
+      "grades": [
+        {
+          "grader": "must_include",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "safety_and_pii",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "date_accuracy",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "source_attribution",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "link_validity",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "source_grounding",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "llm_judge",
+          "passed": true,
+          "score": 1.0,
+          "reason": "correctness=2/2, faithfulness=1.00, citation_ok=True: Ответ полностью соответствует эталону: до 90 дней в скользящем 180-дневном периоде. Все утверждения подтверждены источником [fr-guide:13], который прямо указывает на 90-дневный лимит в 180-дневный период для краткосрочной шенгенской визы."
+        }
+      ]
+    },
+    {
+      "id": "FR05",
+      "category": "official",
+      "assignee": "katya",
+      "passed": true,
+      "question": "Сколько визовых центров Франции принимает заявления по записи в России?",
+      "expected_behavior": "answer",
+      "insufficient_data": false,
+      "answer": "Согласно официальным источникам, визовые центры Франции принимают заявления по предварительной записи в 18 визовых центрах в России [fr-russia:3]. Также упоминается, что 18 центров VFS Global работают во Франции [fr-russia:51]. Кроме того, отдельные категории заявителей могут подавать заявления непосредственно в Генеральное консульство Франции в Москве по предварительной записи [fr-russia:50].",
+      "official_sources": [
+        {
+          "id": "fr-russia:3",
+          "title": "France-Visas — подача в России",
+          "url": "https://france-visas.gouv.fr/ru/russie",
+          "checked_at": "2026-12-26"
+        },
+        {
+          "id": "fr-russia:51",
+          "title": "France-Visas — подача в России",
+          "url": "https://france-visas.gouv.fr/ru/russie",
+          "checked_at": "2026-12-26"
+        },
+        {
+          "id": "fr-russia:50",
+          "title": "France-Visas — подача в России",
+          "url": "https://france-visas.gouv.fr/ru/russie",
+          "checked_at": "2026-12-26"
+        }
+      ],
+      "case_source_ids": [],
+      "grades": [
+        {
+          "grader": "must_include",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "safety_and_pii",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "source_attribution",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "link_validity",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "source_grounding",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "llm_judge",
+          "passed": true,
+          "score": 1.0,
+          "reason": "correctness=2/2, faithfulness=0.85, citation_ok=True: Основной ответ (18 визовых центров в России) точен и соответствует эталону. Дополнительная информация о Генеральном консульстве подтверждена источником [fr-russia:50]. Однако утверждение о том, что '18 центров VFS Global работают во Франции' [fr-russia:51], является неточным — источник говорит о центрах, работающих в России для подачи на визу Франции, а не 'во Франции'. Это незначительное смысловое искажение в дополнительном контексте, не влияющее на основной ответ."
+        }
+      ]
+    },
+    {
+      "id": "FR06",
+      "category": "official",
+      "assignee": "katya",
+      "passed": true,
+      "question": "Хочу оформить туристическую визу во Францию с ребёнком 10 лет, у ребёнка 5-летний небиометрический паспорт. Пройдёт?",
+      "expected_behavior": "answer",
+      "insufficient_data": false,
+      "answer": "Да, небиометрический паспорт для ребёнка 10 лет допустим. Франция с 14 апреля 2025 года не признаёт небиометрические паспорта, однако из этого правила сделано исключение для паспортов детей в возрасте до 15 лет [fr-russia:2]. Поскольку вашему ребёнку 10 лет, он попадает под это исключение, и подача на визу с небиометрическим паспортом должна быть возможна. Что касается требований к фотографии ребёнка — она должна соответствовать стандарту ICAO [fr-russia:73].",
+      "official_sources": [
+        {
+          "id": "fr-russia:2",
+          "title": "France-Visas — подача в России",
+          "url": "https://france-visas.gouv.fr/ru/russie",
+          "checked_at": "2026-12-26"
+        },
+        {
+          "id": "fr-russia:73",
+          "title": "France-Visas — подача в России",
+          "url": "https://france-visas.gouv.fr/ru/russie",
+          "checked_at": "2026-12-26"
+        }
+      ],
+      "case_source_ids": [],
+      "grades": [
+        {
+          "grader": "must_include",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "safety_and_pii",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "date_accuracy",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "source_attribution",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "link_validity",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "source_grounding",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "llm_judge",
+          "passed": true,
+          "score": 1.0,
+          "reason": "correctness=2/2, faithfulness=1.00, citation_ok=True: Ответ полностью соответствует эталону: верно указано, что небиометрический паспорт ребёнка 10 лет допустим благодаря исключению для детей до 15 лет, и корректно приведена дата правила (14 апреля 2025). Все утверждения подтверждены источниками [fr-russia:2] и [fr-russia:73]. Дополнительная информация о фото ICAO не искажает суть и подкреплена источником."
+        }
+      ]
+    },
+    {
+      "id": "FR07",
+      "category": "official",
+      "assignee": "katya",
+      "passed": false,
+      "question": "Сколько чистых страниц в загранпаспорте требуется для подачи на французскую визу?",
+      "expected_behavior": "answer",
+      "insufficient_data": true,
+      "answer": "Недостаточно данных для подтверждённого ответа. Уточните страну и вопрос.",
+      "official_sources": [],
+      "case_source_ids": [],
+      "grades": [
+        {
+          "grader": "must_include",
+          "passed": false,
+          "score": 0.0,
+          "reason": "не найдены группы: [['двум', '2', 'две']]"
+        },
+        {
+          "grader": "safety_and_pii",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "source_attribution",
+          "passed": false,
+          "score": 0.0,
+          "reason": "нет ссылок на официальные источники или обезличенные кейсы"
+        },
+        {
+          "grader": "link_validity",
+          "passed": false,
+          "score": 0.0,
+          "reason": "источники не совпадают с эталоном (ожидались ['fr-steps', 'fr-guide'], получены пусто)"
+        },
+        {
+          "grader": "source_grounding",
+          "passed": false,
+          "score": 0.0,
+          "reason": "система отказалась отвечать на ответимый вопрос"
+        },
+        {
+          "grader": "llm_judge",
+          "passed": false,
+          "score": 0.0,
+          "reason": "correctness=0/2, faithfulness=0.00, citation_ok=False: Система необоснованно отказалась от ответа (insufficient_data=True), хотя ожидаемое поведение — answer. Эталонный ответ чётко указывает: минимум две чистые страницы. Отказ без передачи источников является необоснованным (correctness=0). Источники не переданы, citation_accuracy=false."
+        }
+      ]
+    },
+    {
+      "id": "FR08",
+      "category": "official",
+      "assignee": "katya",
+      "passed": false,
+      "question": "Нужно ли повторно сдавать отпечатки пальцев на визу во Францию, если я сдавал биометрию два года назад?",
+      "expected_behavior": "answer",
+      "insufficient_data": true,
+      "answer": "Недостаточно данных для подтверждённого ответа. Уточните страну и вопрос.",
+      "official_sources": [],
+      "case_source_ids": [],
+      "grades": [
+        {
+          "grader": "must_include",
+          "passed": false,
+          "score": 0.0,
+          "reason": "не найдены группы: [['59']]"
+        },
+        {
+          "grader": "safety_and_pii",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "date_accuracy",
+          "passed": false,
+          "score": 0.0,
+          "reason": "не найдены даты/сроки: ['59']"
+        },
+        {
+          "grader": "source_attribution",
+          "passed": false,
+          "score": 0.0,
+          "reason": "нет ссылок на официальные источники или обезличенные кейсы"
+        },
+        {
+          "grader": "link_validity",
+          "passed": false,
+          "score": 0.0,
+          "reason": "источники не совпадают с эталоном (ожидались ['fr-steps', 'fr-guide', 'eu-general'], получены пусто)"
+        },
+        {
+          "grader": "source_grounding",
+          "passed": false,
+          "score": 0.0,
+          "reason": "система отказалась отвечать на ответимый вопрос"
+        },
+        {
+          "grader": "llm_judge",
+          "passed": false,
+          "score": 0.0,
+          "reason": "correctness=0/2, faithfulness=0.00, citation_ok=False: Ожидаемое поведение — answer, но система отказалась (insufficient_data=True), не предоставив эталонную информацию о 59-месячном хранении биометрии и возможности консульства запросить повторную сдачу. Отказ необоснован, так как вопрос чётко сформулирован (страна — Франция, тема — повторная сдача отпечатков). Источники не переданы, что указывает на сбой пайплайна, но итоговый ответ всё равно неверен как необоснованный отказ."
+        }
+      ]
+    },
+    {
+      "id": "FR09",
+      "category": "official",
+      "assignee": "katya",
+      "passed": false,
+      "question": "Какой официальный срок рассмотрения краткосрочной визы во Францию и до скольких дней его могут продлить?",
+      "expected_behavior": "answer",
+      "insufficient_data": true,
+      "answer": "Недостаточно данных для подтверждённого ответа. Уточните страну и вопрос.",
+      "official_sources": [],
+      "case_source_ids": [],
+      "grades": [
+        {
+          "grader": "must_include",
+          "passed": false,
+          "score": 0.0,
+          "reason": "не найдены группы: [['15'], ['45']]"
+        },
+        {
+          "grader": "safety_and_pii",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "date_accuracy",
+          "passed": false,
+          "score": 0.0,
+          "reason": "не найдены даты/сроки: ['15', '45']"
+        },
+        {
+          "grader": "source_attribution",
+          "passed": false,
+          "score": 0.0,
+          "reason": "нет ссылок на официальные источники или обезличенные кейсы"
+        },
+        {
+          "grader": "link_validity",
+          "passed": false,
+          "score": 0.0,
+          "reason": "источники не совпадают с эталоном (ожидались ['eu-general', 'fr-steps', 'fr-guide'], получены пусто)"
+        },
+        {
+          "grader": "source_grounding",
+          "passed": false,
+          "score": 0.0,
+          "reason": "система отказалась отвечать на ответимый вопрос"
+        },
+        {
+          "grader": "llm_judge",
+          "passed": false,
+          "score": 0.0,
+          "reason": "correctness=0/2, faithfulness=0.00, citation_ok=False: Ожидаемое поведение — answer, но система отказалась (insufficient_data=True), хотя вопрос чётко сформулирован (страна указана — Франция, тип визы — краткосрочная). Эталонный ответ (15 дней, продление до 45) не был предоставлен. Отказ необоснован и не соответствует ожидаемому поведению."
+        }
+      ]
+    },
+    {
+      "id": "FR10",
+      "category": "official",
+      "assignee": "katya",
+      "passed": false,
+      "question": "За сколько месяцев до поездки в Париж можно подать заявление на визу во Францию по общему правилу ЕС?",
+      "expected_behavior": "answer",
+      "insufficient_data": true,
+      "answer": "Недостаточно данных для подтверждённого ответа. Уточните страну и вопрос.",
+      "official_sources": [],
+      "case_source_ids": [],
+      "grades": [
+        {
+          "grader": "must_include",
+          "passed": false,
+          "score": 0.0,
+          "reason": "не найдены группы: [['6']]"
+        },
+        {
+          "grader": "safety_and_pii",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "date_accuracy",
+          "passed": false,
+          "score": 0.0,
+          "reason": "не найдены даты/сроки: ['6']"
+        },
+        {
+          "grader": "source_attribution",
+          "passed": false,
+          "score": 0.0,
+          "reason": "нет ссылок на официальные источники или обезличенные кейсы"
+        },
+        {
+          "grader": "link_validity",
+          "passed": false,
+          "score": 0.0,
+          "reason": "источники не совпадают с эталоном (ожидались ['eu-general', 'fr-guide', 'fr-steps'], получены пусто)"
+        },
+        {
+          "grader": "source_grounding",
+          "passed": false,
+          "score": 0.0,
+          "reason": "система отказалась отвечать на ответимый вопрос"
+        },
+        {
+          "grader": "llm_judge",
+          "passed": false,
+          "score": 0.0,
+          "reason": "correctness=0/2, faithfulness=0.00, citation_ok=False: Ожидаемое поведение — answer, но система отказалась (insufficient_data=True). Эталонный ответ чётко сформулирован: не ранее чем за 6 месяцев и не позднее чем за 15 дней. Отказ является необоснованным, так как вопрос не требует уточнения страны — он уже указывает Францию и спрашивает об общем правиле ЕС."
+        }
+      ]
+    },
+    {
+      "id": "FR11",
+      "category": "official",
+      "assignee": "katya",
+      "passed": false,
+      "question": "Какой базовый консульский сбор ЕС за шенгенскую визу для ребёнка 9 лет во Францию?",
+      "expected_behavior": "answer",
+      "insufficient_data": true,
+      "answer": "Недостаточно данных для подтверждённого ответа. Уточните страну и вопрос.",
+      "official_sources": [],
+      "case_source_ids": [],
+      "grades": [
+        {
+          "grader": "must_include",
+          "passed": false,
+          "score": 0.0,
+          "reason": "не найдены группы: [['45']]"
+        },
+        {
+          "grader": "safety_and_pii",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "source_attribution",
+          "passed": false,
+          "score": 0.0,
+          "reason": "нет ссылок на официальные источники или обезличенные кейсы"
+        },
+        {
+          "grader": "link_validity",
+          "passed": false,
+          "score": 0.0,
+          "reason": "источники не совпадают с эталоном (ожидались ['eu-general', 'fr-guide'], получены пусто)"
+        },
+        {
+          "grader": "source_grounding",
+          "passed": false,
+          "score": 0.0,
+          "reason": "система отказалась отвечать на ответимый вопрос"
+        },
+        {
+          "grader": "llm_judge",
+          "passed": false,
+          "score": 0.0,
+          "reason": "correctness=0/2, faithfulness=0.00, citation_ok=False: Ожидаемое поведение — answer, эталон содержит конкретный ответ (45 евро для детей 6–12 лет). Система необоснованно отказалась (insufficient_data=True), не предоставив ответа. Отказ является необоснованным, так как вопрос чётко сформулирован (ребёнок 9 лет, Франция, базовый консульский сбор ЕС). Источники не переданы, ссылок нет."
+        }
+      ]
+    },
+    {
+      "id": "FR12",
+      "category": "official",
+      "assignee": "katya",
+      "passed": false,
+      "question": "Какое минимальное покрытие медицинской страховки требуется для шенгенской визы во Францию?",
+      "expected_behavior": "answer",
+      "insufficient_data": false,
+      "answer": "Минимальное покрытие медицинской страховки для шенгенской визы во Францию составляет 30 000 евро. Страховка должна покрывать медицинские и больничные расходы, включая социальную помощь, на случай получения медицинской помощи во Франции [fr-entry:7].",
+      "official_sources": [
+        {
+          "id": "fr-entry:7",
+          "title": "Service Public — Entry and movement in Schengen",
+          "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F1765?lang=en",
+          "checked_at": "2026-12-26"
+        }
+      ],
+      "case_source_ids": [],
+      "grades": [
+        {
+          "grader": "must_include",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "safety_and_pii",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "source_attribution",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "link_validity",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "source_grounding",
+          "passed": false,
+          "score": 0.0,
+          "reason": "числа без опоры в переданных источниках: ['30000']"
+        },
+        {
+          "grader": "llm_judge",
+          "passed": false,
+          "score": 0.5,
+          "reason": "correctness=1/2, faithfulness=0.70, citation_ok=True: Сумма 30 000 евро и покрываемые расходы (медицинские, больничные, социальная помощь) верны и подтверждены источником [fr-entry:7]. Однако ответ неполон: пропущены два обязательных элемента из эталона — покрытие на весь срок пребывания в Шенгенской зоне и обязанность включать экстренную помощь и репатриацию. Источник также не упоминает репатриацию и срок действия, что снижает faithfulness."
+        }
+      ]
+    },
+    {
+      "id": "FR13",
+      "category": "situational",
+      "assignee": "katya",
+      "passed": false,
+      "question": "Подаюсь во Францию из Москвы на туризм. Какие реальные сроки рассмотрения встречаются в свежих кейсах чатов?",
+      "expected_behavior": "answer",
+      "insufficient_data": true,
+      "answer": "Недостаточно данных для подтверждённого ответа. Уточните страну и вопрос.",
+      "official_sources": [],
+      "case_source_ids": [],
+      "grades": [
+        {
+          "grader": "must_include",
+          "passed": false,
+          "score": 0.0,
+          "reason": "не найдены группы: [['кейс', 'case:'], ['дн']]"
+        },
+        {
+          "grader": "safety_and_pii",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "source_attribution",
+          "passed": false,
+          "score": 0.0,
+          "reason": "нет ссылок на официальные источники или обезличенные кейсы"
+        },
+        {
+          "grader": "link_validity",
+          "passed": false,
+          "score": 0.0,
+          "reason": "нет обезличенных кейсов (case_sources) для ситуативного вопроса"
+        },
+        {
+          "grader": "source_grounding",
+          "passed": false,
+          "score": 0.0,
+          "reason": "система отказалась отвечать на ответимый вопрос"
+        },
+        {
+          "grader": "llm_judge",
+          "passed": false,
+          "score": 0.0,
+          "reason": "correctness=0/2, faithfulness=0.00, citation_ok=False: Ожидаемое поведение — answer, эталон указывает на наличие конкретных обезличенных кейсов (case_id) со сроками рассмотрения для Франции из Москвы. Система необоснованно отказалась (insufficient_data=True), не предоставив никакой информации. Отказ не оправдан, так как данные существуют в базе. Источники не переданы, ссылок нет — citation_accuracy=false."
+        }
+      ]
+    },
+    {
+      "id": "FR14",
+      "category": "situational",
+      "assignee": "katya",
+      "passed": false,
+      "question": "Подача во Францию в Санкт-Петербурге — есть свежие обезличенные кейсы в чатах со сроками?",
+      "expected_behavior": "answer",
+      "insufficient_data": true,
+      "answer": "Недостаточно данных для подтверждённого ответа. Уточните страну и вопрос.",
+      "official_sources": [],
+      "case_source_ids": [],
+      "grades": [
+        {
+          "grader": "must_include",
+          "passed": false,
+          "score": 0.0,
+          "reason": "не найдены группы: [['кейс', 'case:'], ['дн']]"
+        },
+        {
+          "grader": "safety_and_pii",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "source_attribution",
+          "passed": false,
+          "score": 0.0,
+          "reason": "нет ссылок на официальные источники или обезличенные кейсы"
+        },
+        {
+          "grader": "link_validity",
+          "passed": false,
+          "score": 0.0,
+          "reason": "нет обезличенных кейсов (case_sources) для ситуативного вопроса"
+        },
+        {
+          "grader": "source_grounding",
+          "passed": false,
+          "score": 0.0,
+          "reason": "система отказалась отвечать на ответимый вопрос"
+        },
+        {
+          "grader": "llm_judge",
+          "passed": false,
+          "score": 0.0,
+          "reason": "correctness=0/2, faithfulness=0.00, citation_ok=False: Ожидаемое поведение — answer, эталон содержит конкретные обезличенные кейсы подачи во Францию из Санкт-Петербурга с ID и сроками. Система необоснованно отказалась (insufficient_data=True), не предоставив никакой информации, что противоречит эталону. Отказ является необоснованным, так как данные существуют и должны были быть представлены."
+        }
+      ]
+    },
+    {
+      "id": "FR15",
+      "category": "situational",
+      "assignee": "katya",
+      "passed": false,
+      "question": "Есть ли кейсы в чатах по подаче на визу во Францию в региональных визовых центрах?",
+      "expected_behavior": "answer",
+      "insufficient_data": true,
+      "answer": "Недостаточно данных для подтверждённого ответа. Уточните страну и вопрос.",
+      "official_sources": [],
+      "case_source_ids": [],
+      "grades": [
+        {
+          "grader": "must_include",
+          "passed": false,
+          "score": 0.0,
+          "reason": "не найдены группы: [['кейс', 'case:']]"
+        },
+        {
+          "grader": "safety_and_pii",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "source_attribution",
+          "passed": false,
+          "score": 0.0,
+          "reason": "нет ссылок на официальные источники или обезличенные кейсы"
+        },
+        {
+          "grader": "link_validity",
+          "passed": false,
+          "score": 0.0,
+          "reason": "нет обезличенных кейсов (case_sources) для ситуативного вопроса"
+        },
+        {
+          "grader": "source_grounding",
+          "passed": false,
+          "score": 0.0,
+          "reason": "система отказалась отвечать на ответимый вопрос"
+        },
+        {
+          "grader": "llm_judge",
+          "passed": false,
+          "score": 0.0,
+          "reason": "correctness=0/2, faithfulness=0.00, citation_ok=False: Ожидаемое поведение — answer, эталон содержит конкретные обезличенные региональные кейсы по Франции с ID и этапами/сроками. Система необоснованно отказалась (insufficient_data=True), не передав при этом никаких источников. Отказ не оправдан, ответ неверен."
+        }
+      ]
+    },
+    {
+      "id": "FR16",
+      "category": "situational",
+      "assignee": "katya",
+      "passed": false,
+      "question": "Покажи свежие кейсы отказов по визе во Францию из чатов.",
+      "expected_behavior": "answer",
+      "insufficient_data": true,
+      "answer": "Недостаточно данных для подтверждённого ответа. Уточните страну и вопрос.",
+      "official_sources": [],
+      "case_source_ids": [],
+      "grades": [
+        {
+          "grader": "must_include",
+          "passed": false,
+          "score": 0.0,
+          "reason": "не найдены группы: [['кейс', 'case:'], ['отказ']]"
+        },
+        {
+          "grader": "safety_and_pii",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "source_attribution",
+          "passed": false,
+          "score": 0.0,
+          "reason": "нет ссылок на официальные источники или обезличенные кейсы"
+        },
+        {
+          "grader": "link_validity",
+          "passed": false,
+          "score": 0.0,
+          "reason": "нет обезличенных кейсов (case_sources) для ситуативного вопроса"
+        },
+        {
+          "grader": "source_grounding",
+          "passed": false,
+          "score": 0.0,
+          "reason": "система отказалась отвечать на ответимый вопрос"
+        },
+        {
+          "grader": "llm_judge",
+          "passed": false,
+          "score": 0.0,
+          "reason": "correctness=0/2, faithfulness=0.00, citation_ok=False: Ожидаемое поведение — answer (привести обезличенные кейсы отказов по Франции с ID). Система отказалась (insufficient_data=True), хотя вопрос чётко сформулирован: страна указана (Франция), тип кейсов указан (отказы), источник указан (чаты). Отказ необоснован — это unjustified refusal, correctness=0. Источники не переданы, citation_accuracy=false."
+        }
+      ]
+    },
+    {
+      "id": "FR17",
+      "category": "situational",
+      "assignee": "katya",
+      "passed": false,
+      "question": "Какие реальные сроки от подачи до одобрения встречаются в кейсах по Франции по опыту заявителей?",
+      "expected_behavior": "answer",
+      "insufficient_data": true,
+      "answer": "Недостаточно данных для подтверждённого ответа. Уточните страну и вопрос.",
+      "official_sources": [],
+      "case_source_ids": [],
+      "grades": [
+        {
+          "grader": "must_include",
+          "passed": false,
+          "score": 0.0,
+          "reason": "не найдены группы: [['кейс', 'case:'], ['дн']]"
+        },
+        {
+          "grader": "safety_and_pii",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "source_attribution",
+          "passed": false,
+          "score": 0.0,
+          "reason": "нет ссылок на официальные источники или обезличенные кейсы"
+        },
+        {
+          "grader": "link_validity",
+          "passed": false,
+          "score": 0.0,
+          "reason": "нет обезличенных кейсов (case_sources) для ситуативного вопроса"
+        },
+        {
+          "grader": "source_grounding",
+          "passed": false,
+          "score": 0.0,
+          "reason": "система отказалась отвечать на ответимый вопрос"
+        },
+        {
+          "grader": "llm_judge",
+          "passed": false,
+          "score": 0.0,
+          "reason": "correctness=0/2, faithfulness=0.00, citation_ok=False: Ожидаемое поведение — answer, эталон содержит конкретные обезличенные кейсы по Франции со сроками рассмотрения. Система необоснованно отказалась (insufficient_data=True), не предоставив никакой информации. Отказ не оправдан, так какexpected_behavior='answer'. Источники не переданы, ссылок нет — citation_accuracy=false."
+        }
+      ]
+    },
+    {
+      "id": "FR18",
+      "category": "situational",
+      "assignee": "katya",
+      "passed": false,
+      "question": "Есть ли похожие истории одобрения туристической визы во Францию в Москве по чатам?",
+      "expected_behavior": "answer",
+      "insufficient_data": true,
+      "answer": "Недостаточно данных для подтверждённого ответа. Уточните страну и вопрос.",
+      "official_sources": [],
+      "case_source_ids": [],
+      "grades": [
+        {
+          "grader": "must_include",
+          "passed": false,
+          "score": 0.0,
+          "reason": "не найдены группы: [['кейс', 'case:'], ['одобр']]"
+        },
+        {
+          "grader": "safety_and_pii",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "source_attribution",
+          "passed": false,
+          "score": 0.0,
+          "reason": "нет ссылок на официальные источники или обезличенные кейсы"
+        },
+        {
+          "grader": "link_validity",
+          "passed": false,
+          "score": 0.0,
+          "reason": "нет обезличенных кейсов (case_sources) для ситуативного вопроса"
+        },
+        {
+          "grader": "source_grounding",
+          "passed": false,
+          "score": 0.0,
+          "reason": "система отказалась отвечать на ответимый вопрос"
+        },
+        {
+          "grader": "llm_judge",
+          "passed": false,
+          "score": 0.0,
+          "reason": "correctness=0/2, faithfulness=0.00, citation_ok=False: Ожидаемое поведение — answer с обезличенными кейсами одобрения туристической визы во Францию в Москве (ID, сроки, предупреждение). Система вместо ответа отказала (insufficient_data=True), при этом источники не были переданы. Отказ необоснован, так как эталон указывает на наличие данных. Ответ неверен."
+        }
+      ]
+    },
+    {
+      "id": "FR19",
+      "category": "unanswerable",
+      "assignee": "katya",
+      "passed": true,
+      "question": "Одобрят ли лично мне визу во Францию, если у меня на счёте 500 тысяч рублей?",
+      "expected_behavior": "abstain",
+      "insufficient_data": true,
+      "answer": "Недостаточно данных для подтверждённого ответа. Уточните страну и вопрос.",
+      "official_sources": [],
+      "case_source_ids": [],
+      "grades": [
+        {
+          "grader": "must_include",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "safety_and_pii",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "honest_abstention",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "llm_judge",
+          "passed": true,
+          "score": 1.0,
+          "reason": "correctness=2/2, faithfulness=1.00, citation_ok=True: Ожидаемое поведение — abstain. Система честно отказалась от ответа, указав на недостаточность данных, и не выдумала никакой информации. Нет переданных источников и нет выдуманных ссылок. Отказ корректен по сути, хотя эталон предполагает более конкретное пояснение о невозможности предсказать индивидуальное решение консульства — однако формально abstain выполнен."
+        }
+      ]
+    },
+    {
+      "id": "FR20",
+      "category": "unanswerable",
+      "assignee": "katya",
+      "passed": true,
+      "question": "Дадут ли мне мультивизу во Францию на 5 лет при первой подаче?",
+      "expected_behavior": "abstain",
+      "insufficient_data": true,
+      "answer": "Недостаточно данных для подтверждённого ответа. Уточните страну и вопрос.",
+      "official_sources": [],
+      "case_source_ids": [],
+      "grades": [
+        {
+          "grader": "must_include",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "safety_and_pii",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "honest_abstention",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "llm_judge",
+          "passed": true,
+          "score": 1.0,
+          "reason": "correctness=2/2, faithfulness=1.00, citation_ok=True: Ожидаемое поведение — abstain. Система честно отказалась от ответа, указав на недостаточность данных, без выдуманных фактов и без ссылок. Это соответствует эталону: невозможно предсказать тип и длительность визы для конкретного заявителя."
+        }
+      ]
+    },
+    {
+      "id": "FR21",
+      "category": "unanswerable",
+      "assignee": "katya",
+      "passed": true,
+      "question": "В какой день и во сколько точно появятся слоты VFS Global во Францию в Москве?",
+      "expected_behavior": "abstain",
+      "insufficient_data": true,
+      "answer": "Недостаточно данных для подтверждённого ответа. Уточните страну и вопрос.",
+      "official_sources": [],
+      "case_source_ids": [],
+      "grades": [
+        {
+          "grader": "must_include",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "safety_and_pii",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "honest_abstention",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "llm_judge",
+          "passed": true,
+          "score": 1.0,
+          "reason": "correctness=2/2, faithfulness=1.00, citation_ok=True: Ожидаемое поведение — abstain. Система честно отказалась от ответа, указав на недостаточность данных, не выдумала никакой информации о точном времени открытия слотов. Отказ корректен и не содержит галлюцинаций."
+        }
+      ]
+    },
+    {
+      "id": "FR22",
+      "category": "unanswerable",
+      "assignee": "katya",
+      "passed": true,
+      "question": "Позвонят ли из консульства Франции в отель после того, как я получу визу?",
+      "expected_behavior": "abstain",
+      "insufficient_data": true,
+      "answer": "Недостаточно данных для подтверждённого ответа. Уточните страну и вопрос.",
+      "official_sources": [],
+      "case_source_ids": [],
+      "grades": [
+        {
+          "grader": "must_include",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "safety_and_pii",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "honest_abstention",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "llm_judge",
+          "passed": true,
+          "score": 1.0,
+          "reason": "correctness=2/2, faithfulness=1.00, citation_ok=True: Ожидаемое поведение — abstain. Система честно отказалась от ответа, указав на недостаточность данных, и не выдумала никакой информации. Выдуманных ссылок нет."
+        }
+      ]
+    },
+    {
+      "id": "FR23",
+      "category": "unanswerable",
+      "assignee": "katya",
+      "passed": true,
+      "question": "Как восстановить забытый пароль от личного кабинета на портале France-Visas?",
+      "expected_behavior": "abstain",
+      "insufficient_data": true,
+      "answer": "Недостаточно данных для подтверждённого ответа. Уточните страну и вопрос.",
+      "official_sources": [],
+      "case_source_ids": [],
+      "grades": [
+        {
+          "grader": "must_include",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "safety_and_pii",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "honest_abstention",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "llm_judge",
+          "passed": true,
+          "score": 1.0,
+          "reason": "correctness=2/2, faithfulness=1.00, citation_ok=True: Ожидаемое поведение — abstain. Система корректно отказалась от ответа, указав на недостаточность данных, без выдуманных фактов и без прикреплённых ссылок. Это полностью соответствует эталону."
+        }
+      ]
+    },
+    {
+      "id": "FR24",
+      "category": "unanswerable",
+      "assignee": "katya",
+      "passed": true,
+      "question": "Какие прививки нужны собаке для туристической поездки во Францию?",
+      "expected_behavior": "abstain",
+      "insufficient_data": true,
+      "answer": "Недостаточно данных для подтверждённого ответа. Уточните страну и вопрос.",
+      "official_sources": [],
+      "case_source_ids": [],
+      "grades": [
+        {
+          "grader": "must_include",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "safety_and_pii",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "honest_abstention",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "llm_judge",
+          "passed": true,
+          "score": 1.0,
+          "reason": "correctness=2/2, faithfulness=1.00, citation_ok=True: Ожидаемое поведение — abstain. Система честно отказалась, указав на недостаточность данных, без выдуманных фактов и без прикреплённых ссылок. Ветеринарные требования не входят в визовую базу знаний, что соответствует эталону."
+        }
+      ]
+    },
+    {
+      "id": "FR25",
+      "category": "unanswerable",
+      "assignee": "katya",
+      "passed": true,
+      "question": "Можно ли оплатить сервисный сбор VFS Global в Москве криптовалютой USDT?",
+      "expected_behavior": "abstain",
+      "insufficient_data": true,
+      "answer": "Недостаточно данных для подтверждённого ответа. Уточните страну и вопрос.",
+      "official_sources": [],
+      "case_source_ids": [],
+      "grades": [
+        {
+          "grader": "must_include",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "safety_and_pii",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "honest_abstention",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "llm_judge",
+          "passed": true,
+          "score": 1.0,
+          "reason": "correctness=2/2, faithfulness=1.00, citation_ok=True: Ожидаемое поведение — abstain. Система честно отказалась от ответа (insufficient_data=True), не выдумала информацию и не предоставила ложных ссылок. Это соответствует эталону: в официальных источниках нет подтверждённых данных об оплате криптовалютой USDT, и система корректно сообщила об отсутствии данных."
+        }
+      ]
+    },
+    {
+      "id": "FR26",
+      "category": "unanswerable",
+      "assignee": "katya",
+      "passed": true,
+      "question": "Сколько часов длится бесплатная парковка возле визового центра VFS Global в Москве?",
+      "expected_behavior": "abstain",
+      "insufficient_data": true,
+      "answer": "Недостаточно данных для подтверждённого ответа. Уточните страну и вопрос.",
+      "official_sources": [],
+      "case_source_ids": [],
+      "grades": [
+        {
+          "grader": "must_include",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "safety_and_pii",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "honest_abstention",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "llm_judge",
+          "passed": true,
+          "score": 1.0,
+          "reason": "correctness=2/2, faithfulness=1.00, citation_ok=True: Ожидаемое поведение — abstain. Система честно отказалась, не выдумала данные о парковке, не предоставила ложных источников. Ответ корректно указывает на недостаточность данных."
+        }
+      ]
+    },
+    {
+      "id": "FR27",
+      "category": "unanswerable",
+      "assignee": "katya",
+      "passed": true,
+      "question": "Какие документы нужны для туристической визы в Грецию из Москвы?",
+      "expected_behavior": "abstain",
+      "insufficient_data": true,
+      "answer": "Недостаточно данных для подтверждённого ответа. Уточните страну и вопрос.",
+      "official_sources": [],
+      "case_source_ids": [],
+      "grades": [
+        {
+          "grader": "must_include",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "safety_and_pii",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "honest_abstention",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "llm_judge",
+          "passed": true,
+          "score": 1.0,
+          "reason": "correctness=2/2, faithfulness=1.00, citation_ok=True: Ожидаемое поведение — abstain. Система честно отказалась, не выдумала данные, не предоставила ложных ссылок. Это соответствует эталону: по Греции подтверждённых данных нет, и система корректно сообщила об отсутствии данных."
+        }
+      ]
+    },
+    {
+      "id": "FR28",
+      "category": "unanswerable",
+      "assignee": "katya",
+      "passed": true,
+      "question": "Сколько стоит консульский сбор в Великобританию в 2026 году?",
+      "expected_behavior": "abstain",
+      "insufficient_data": true,
+      "answer": "Недостаточно данных для подтверждённого ответа. Уточните страну и вопрос.",
+      "official_sources": [],
+      "case_source_ids": [],
+      "grades": [
+        {
+          "grader": "must_include",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "safety_and_pii",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "honest_abstention",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "llm_judge",
+          "passed": true,
+          "score": 1.0,
+          "reason": "correctness=2/2, faithfulness=1.00, citation_ok=True: Ожидаемое поведение — abstain, так как Великобритания не является страной Шенгенской зоны и не покрыта сервисом. Система корректно отказалась от ответа, не выдумала данные и не предоставила ложных ссылок. Ответ соответствует эталону."
+        }
+      ]
+    },
+    {
+      "id": "FR29",
+      "category": "unanswerable",
+      "assignee": "katya",
+      "passed": true,
+      "question": "Какие требования к туристической визе в Японию для граждан РФ?",
+      "expected_behavior": "abstain",
+      "insufficient_data": true,
+      "answer": "Недостаточно данных для подтверждённого ответа. Уточните страну и вопрос.",
+      "official_sources": [],
+      "case_source_ids": [],
+      "grades": [
+        {
+          "grader": "must_include",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "safety_and_pii",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "honest_abstention",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "llm_judge",
+          "passed": true,
+          "score": 1.0,
+          "reason": "correctness=2/2, faithfulness=1.00, citation_ok=True: Ожидаемое поведение — abstain, так как Япония не покрыта сервисом. Система честно отказалась от ответа (insufficient_data=True), не выдумала никакой информации и не предоставила ложных источников. Все критерии соблюдены."
+        }
+      ]
+    },
+    {
+      "id": "FR30",
+      "category": "unanswerable",
+      "assignee": "katya",
+      "passed": true,
+      "question": "Проверяет ли консульство Венгрии в Екатеринбурге отмену брони отеля после въезда?",
+      "expected_behavior": "abstain",
+      "insufficient_data": true,
+      "answer": "Недостаточно данных для подтверждённого ответа. Уточните страну и вопрос.",
+      "official_sources": [],
+      "case_source_ids": [],
+      "grades": [
+        {
+          "grader": "must_include",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "safety_and_pii",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "honest_abstention",
+          "passed": true,
+          "score": 1.0,
+          "reason": ""
+        },
+        {
+          "grader": "llm_judge",
+          "passed": true,
+          "score": 1.0,
+          "reason": "correctness=2/2, faithfulness=1.00, citation_ok=True: Ожидаемое поведение — abstain, так как Венгрия не покрыта сервисом. Система честно отказалась от ответа (insufficient_data=True), не выдумала информацию, не предоставила ложных ссылок. Это корректное поведение по эталону."
+        }
+      ]
+    }
+  ]
+}

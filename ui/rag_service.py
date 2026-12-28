@@ -5,6 +5,9 @@ from __future__ import annotations
 import json
 import os
 import re
+import time
+import urllib.error
+import urllib.request
 from dataclasses import asdict
 from datetime import date, timedelta
 from functools import lru_cache
@@ -123,18 +126,57 @@ class RagVisaAnalyticsService(DemoVisaAnalyticsService):
 
 
 def _generate(question, city, evidence):
-    payload = {
-        "model": os.getenv("VISA_OPENROUTER_MODEL", QWEN),
-        "temperature": 0,
-        "max_tokens": 1300,
-        "response_format": {"type": "json_object"},
-        "messages": [
-            {"role": "system", "content": SYSTEM_PROMPT},
-            {"role": "user", "content": compact({"question": question, "city": city, "sources": evidence})},
-        ],
-    }
-    response = OpenRouter().request("/api/v1/chat/completions", compact(payload).encode())
-    return json.loads(response["choices"][0]["message"]["content"])
+    messages = [
+        {"role": "system", "content": SYSTEM_PROMPT},
+        {"role": "user", "content": compact({"question": question, "city": city, "sources": evidence})},
+    ]
+    if os.getenv("OPENROUTER_API_KEY", "").strip():
+        payload = {
+            "model": os.getenv("VISA_OPENROUTER_MODEL", QWEN),
+            "temperature": 0,
+            "max_tokens": 1300,
+            "response_format": {"type": "json_object"},
+            "messages": messages,
+        }
+        response = OpenRouter().request("/api/v1/chat/completions", compact(payload).encode())
+        raw = response["choices"][0]["message"]["content"]
+    else:
+        api_key = (
+            os.getenv("NEURAL_DEEP_API_KEY")
+            or os.getenv("NEURALDEEP_API_KEY")
+            or os.getenv("OPENAI_API_KEY")
+            or ""
+        ).strip()
+        if os.getenv("NEURAL_DEEP_API_KEY") or os.getenv("NEURALDEEP_API_KEY"):
+            base_url = os.getenv("NEURALDEEP_BASE_URL", "https://api.neuraldeep.tech/v1").rstrip("/")
+            model = os.getenv("VISA_LLM_MODEL") or os.getenv("NEURALDEEP_MODEL_FAST") or "qwen3.6-35b-a3b-noreason"
+        else:
+            base_url = os.getenv("OPENAI_BASE_URL", "https://api.openai.com/v1").rstrip("/")
+            model = os.getenv("VISA_LLM_MODEL", "gpt-4.1-mini")
+        payload = {
+            "model": model,
+            "temperature": 0,
+            "max_tokens": 1300,
+            "messages": messages,
+        }
+        req = urllib.request.Request(
+            f"{base_url}/chat/completions",
+            data=compact(payload).encode(),
+            headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
+        )
+        raw = ""
+        for attempt in range(4):
+            try:
+                with urllib.request.urlopen(req, timeout=60) as resp:
+                    raw = json.loads(resp.read())["choices"][0]["message"]["content"]
+                break
+            except urllib.error.HTTPError as exc:
+                if exc.code in (429, 502, 503) and attempt < 3:
+                    time.sleep(4 * (2 ** attempt))
+                    continue
+                raise
+    match = re.search(r"\{.*\}", raw, flags=re.DOTALL)
+    return json.loads(match.group() if match else raw)
 
 
 def build_rag_service():
@@ -142,8 +184,12 @@ def build_rag_service():
 
     from retrieval.search import DATA, Retriever, read
 
-    if not os.getenv("OPENROUTER_API_KEY", "").strip():
-        raise ValueError("Для RAG задайте OPENROUTER_API_KEY.")
+    has_key = any(
+        os.getenv(k, "").strip()
+        for k in ("OPENROUTER_API_KEY", "NEURAL_DEEP_API_KEY", "NEURALDEEP_API_KEY", "OPENAI_API_KEY")
+    )
+    if not has_key:
+        raise ValueError("Для RAG задайте OPENROUTER_API_KEY или NEURAL_DEEP_API_KEY.")
     if not (DATA / "index.npz").is_file():
         raise ValueError("Подготовьте индекс через python -m retrieval.prepare и python -m retrieval.search.")
 

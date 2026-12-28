@@ -8,9 +8,11 @@ from eval.graders import (
     SystemResponse,
     grade_abstention,
     grade_dates,
+    grade_link_validity,
     grade_must_include,
     grade_must_not_include_and_pii,
     grade_source_attribution,
+    grade_source_grounding,
 )
 from eval.run_eval import load_questions, run_evaluation
 
@@ -64,3 +66,46 @@ def test_run_evaluation_demo_end_to_end():
     assert s["overall_pass_rate"] >= 0.85
     assert s["by_grader"]["safety_and_pii"] == 1.0
     assert s["by_grader"]["honest_abstention"] == 1.0
+
+
+def test_france_dataset_structure():
+    qs = load_questions(Path("eval/dataset/questions_france_eval.jsonl"))
+    assert len(qs) == 30
+    assert sum(1 for q in qs if q.category == "official") == 12
+    assert sum(1 for q in qs if q.category == "situational") == 6
+    assert sum(1 for q in qs if q.expected_behavior == "abstain") == 12
+    assert all(q.review_status == "reviewed" for q in qs)
+    assert all(q.expected_source_ids for q in qs if q.category == "official")
+
+
+def test_link_validity_and_source_grounding():
+    q = EvalQuestion(
+        id="FR_TEST", category="official", user_type="country_known", country="Франция", city="Москва",
+        question="Сколько стоит сервисный сбор VFS Global?", expected_behavior="answer",
+        reference_answer="36 евро", expected_source_ids=["fr-russia"],
+        expected_source_urls=["https://france-visas.gouv.fr/ru/russie"],
+    )
+    good = SystemResponse(
+        answer="Сервисный сбор VFS Global составляет 36 евро.",
+        official_sources=[{
+            "id": "fr-russia:0",
+            "title": "France-Visas — подача в России",
+            "url": "https://france-visas.gouv.fr/ru/russie",
+            "summary": "Сервисный сбор 36 евро.",
+            "checked_at": "2026-12-26",
+        }],
+    )
+    assert grade_link_validity(q, good).passed
+    assert grade_source_grounding(q, good).passed
+
+    bad_url = SystemResponse(
+        answer="Сервисный сбор составляет 99 евро (https://fake-visa-site.example/fee).",
+        official_sources=[{
+            "id": "fr-russia:0",
+            "title": "Fake",
+            "url": "https://fake-visa-site.example/fee",
+            "summary": "Сервисный сбор 36 евро.",
+        }],
+    )
+    assert not grade_link_validity(q, bad_url).passed
+    assert not grade_source_grounding(q, bad_url).passed
