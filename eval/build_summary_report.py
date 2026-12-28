@@ -170,8 +170,8 @@ def build_report(reports_dir: Path = REPORTS_DIR) -> str:
         "",
         "| Компонент | Ответственный | Статус / метрики |",
         "|---|---|---|",
-        "| Выгрузка Telegram и извлечение кейсов (P/R/F1) | Георгий | _добавить после коммита Георгия_ |",
-        "| Поиск для RAG (Recall@5 / MRR по источникам и кейсам) | Таисия | _добавить после коммита Таисии_ |",
+        "| Выгрузка Telegram и извлечение кейсов (P/R/F1) | Георгий | Готово (`codex/telegram-extraction-eval`, `data_extraction_workflow/evaluation/december_delta_report.md`): **23 773** сообщения, **546** кейсов (+341 за декабрь); на `gold_review24.jsonl` — Исход F1 **92.3%**, Тип события F1 **83.7%**, Дата подачи F1 **80.0%**, Дата получения F1 **75.0%**, сборка пар об одной подаче **6/12** (отрицательные пары **4/4**) |",
+        "| Поиск для RAG (Recall@5 / MRR по источникам и кейсам) | Таисия | Готово (PR #7 в `olya/mvp-integration`, `retrieval/france.md`, `retrieval/france_eval.py`): размечено **60** вопросов (`retrieval/france.jsonl`: 25+25 положительных и 5+5 отрицательных) + validation/control/holdout срезы, добавлена фильтрация кейсов `demo/france_filters.py` и юнит-тесты (`tests/test_france_eval.py`, `tests/test_france_filters.py`) |",
         f"| Проверка ответов по Франции (grounding, ссылки, abstention, LLM-судья) | Катя | Готово: Demo `{_pct(demo['summary']['overall_pass_rate'])}`, RAG `"
         + (_pct(rag["summary"]["overall_pass_rate"]) if rag else "—")
         + "` (`eval/reports/france_rag.json`) |",
