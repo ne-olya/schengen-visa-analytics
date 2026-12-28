@@ -113,8 +113,16 @@ class OpenRouter:
     def request(self, path: str, payload: bytes | None):
         request = Request(ORIGIN + path, data=payload, headers={"Content-Type": "application/json"})
         request.add_unredirected_header("Authorization", "Bearer " + self.key)
-        with build_opener(NoRedirect()).open(request, timeout=50) as result:
-            return json.loads(result.read(1_500_000), parse_float=Decimal)
+        deadline = monotonic() + 60
+        with build_opener(NoRedirect()).open(request, timeout=30) as result:
+            body = bytearray()
+            while chunk := result.read1(65_536):
+                body.extend(chunk)
+                if monotonic() >= deadline:
+                    raise TimeoutError("OpenRouter response deadline exceeded")
+                if len(body) > 1_500_000:
+                    raise ValueError("OpenRouter response exceeds size limit")
+            return json.loads(body, parse_float=Decimal)
 
     def usage(self) -> Decimal:
         for attempt in range(3):

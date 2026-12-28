@@ -44,6 +44,23 @@ workflow search 'Кейсы подачи в Москве и получения �
   --country Франция --city Москва --event passport_received
 ```
 
+## Декабрьский срез и оценка
+
+[Отчёт по декабрьскому прогону](evaluation/december_delta_report.md) содержит результаты полной обработки новых сообщений из двух французских чатов. В нём есть метрики по полям на 24 проверенных окнах и по сборке на 16 парах сообщений.
+
+Для чистой БД после `workflow init-db` можно восстановить декабрьский снимок:
+
+```bash
+compose exec -T postgres pg_restore -U visa_workflow -d visa_workflow \
+  --exit-on-error --single-transaction < data_extraction_workflow/db/snapshot_december_processed.dump
+
+workflow eval-cases --run-id qwen-v2-full-december-delta \
+  --gold data_extraction_workflow/evaluation/gold_review24.jsonl \
+  --pairs data_extraction_workflow/evaluation/december_case_pairs.jsonl
+```
+
+Декабрьский снимок предназначен для аналитики и воспроизведения оценки. Он хранит метаданные сообщений, кейсы, события, ссылки на источники и результаты вызовов. Тексты сообщений и цитаты остаются в полном локальном снимке. Для поиска по исходному тексту и продолжения обработки реплаев используйте полную БД или импортируйте исходные JSON.
+
 ## Как пополнять БД
 
 Добавьте `OPENROUTER_API_KEY` в `.env` для извлечения фактов. В ручном режиме можно передать несколько выгрузок одной командой.
