@@ -1,0 +1,4 @@
+[telegram]
+chats = ["@visa_france_chat", "@uk_visa_chat"]
+initial_days = 30
+timezone = "Asia/Almaty"

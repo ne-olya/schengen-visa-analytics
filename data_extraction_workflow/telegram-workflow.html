@@ -1,0 +1,767 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>Как Telegram-сообщения становятся визовыми кейсами</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --canvas: #edf2f2; --paper: #fff; --ink: #172f36; --muted: #52686d; --line: #d3dedf;
+      --primary: #075b53; --primary-soft: #dcefeb; --hero: #143b42; --hero-text: #e2f5ef; --hero-muted: #b7d7d2;
+      --db: #20578f; --db-soft: #e7eff9; --model: #633d83; --model-soft: #f0e9f8;
+      --warn: #794a06; --warn-soft: #fbefd8; --quiet: #546469; --quiet-soft: #eef1f1;
+      --shadow: 0 2px 6px #173a4109;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 15px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        color-scheme: dark;
+        --canvas: #122126; --paper: #1b2d33; --ink: #e7f2ef; --muted: #b5c8ca; --line: #3a5158;
+        --primary: #8ddcca; --primary-soft: #234943; --hero: #173d43; --hero-text: #edf9f5; --hero-muted: #c1e0db;
+        --db: #a7cdfa; --db-soft: #2b465e; --model: #dcc3f4; --model-soft: #49365b;
+        --warn: #f1cb8d; --warn-soft: #483921; --quiet: #bfd0d0; --quiet-soft: #344a4f;
+        --shadow: none;
+      }
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--canvas); color: var(--ink); line-height: 1.48; }
+    button, select { font: inherit; }
+    button { cursor: pointer; }
+    [hidden] { display: none !important; }
+    :focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
+    button, select { min-width: 0; }
+    h1, h2, h3, p { margin: 0; }
+    h1 { font-size: clamp(1.82rem, 3.45vw, 2.85rem); line-height: 1.12; letter-spacing: -.045em; max-width: 31ch; }
+    h2 { font-size: 1.32rem; line-height: 1.25; letter-spacing: -.024em; }
+    h3 { font-size: 1.02rem; line-height: 1.3; }
+    ol, ul { list-style: none; margin: 0; padding: 0; }
+    code, pre { font-family: ui-monospace, "SFMono-Regular", Consolas, monospace; }
+    code { overflow-wrap: anywhere; font-size: .88em; }
+    .wrap { max-width: 1372px; margin-inline: auto; padding: 24px clamp(14px, 3.5vw, 45px) 48px; }
+    .muted { color: var(--muted); }
+    .small { font-size: .86rem; }
+    .hero {
+      background: var(--hero);
+      color: var(--hero-text);
+      border-radius: 22px;
+      padding: clamp(20px, 3vw, 34px);
+      display: grid;
+      gap: 16px;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 275px);
+      align-items: end;
+    }
+    .hero-main { display: grid; gap: 13px; }
+    .hero p { color: var(--hero-muted); max-width: 56ch; }
+    .hero-note { display: grid; gap: 6px; border-inline-start: 1px solid #b7d7d25e; padding-inline-start: 15px; }
+    .hero-note strong { font-size: .92rem; font-weight: 650; }
+    .controls { display: flex; align-items: end; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-block: 18px; }
+    .control-group { display: grid; gap: 6px; min-width: 0; }
+    .control-label { color: var(--muted); font-weight: 650; font-size: .83rem; }
+    .switcher { display: flex; flex-wrap: wrap; gap: 4px; background: var(--paper); padding: 4px; border: 1px solid var(--line); border-radius: 12px; }
+    .switcher button {
+      border: 0; border-radius: 8px; padding: 8px 11px; color: var(--ink); background: transparent;
+      min-height: 40px; font-size: .91rem; font-weight: 600; text-align: start;
+    }
+    .switcher button:hover { background: var(--quiet-soft); }
+    .switcher button:is([aria-selected="true"], [aria-pressed="true"]) { color: var(--primary); background: var(--primary-soft); }
+    .stack { display: grid; gap: 17px; min-width: 0; }
+    .surface { border: 1px solid var(--line); background: var(--paper); border-radius: 16px; box-shadow: var(--shadow); min-width: 0; }
+    .pad { padding: clamp(13px, 2.2vw, 23px); }
+    .section-head { display: grid; gap: 4px; }
+    .columns { display: grid; grid-template-columns: minmax(0, 284px) minmax(0, 1fr); gap: 16px; align-items: start; }
+    .pipeline { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; padding-top: 3px; }
+    .pipeline > li {
+      position: relative; border: 1px solid var(--line); border-block-start: 3px solid var(--primary);
+      border-radius: 10px; padding: 10px 11px; min-width: 0; display: grid; align-content: start; gap: 7px;
+    }
+    .pipeline > li[data-kind="db"] { border-block-start-color: var(--db); }
+    .pipeline > li[data-kind="model"] { border-block-start-color: var(--model); }
+    .pipeline > li:not(:last-child)::after {
+      content: "→"; color: var(--muted); font-size: 1.2rem; position: absolute;
+      inset-inline-start: calc(100% + 5px); top: 38%; line-height: 1;
+    }
+    .step-title { display: flex; gap: 7px; align-items: center; min-width: 0; font-weight: 700; font-size: .94rem; }
+    .step-number {
+      display: grid; place-content: center; flex: 0 0 23px; height: 23px; border-radius: 7px;
+      background: var(--primary-soft); color: var(--primary); font: 650 .8rem ui-monospace, monospace;
+    }
+    [data-kind="db"] .step-number { color: var(--db); background: var(--db-soft); }
+    [data-kind="model"] .step-number { color: var(--model); background: var(--model-soft); }
+    .pipeline code { width: fit-content; color: var(--db); }
+    .pipeline p { color: var(--muted); font-size: .86rem; overflow-wrap: anywhere; }
+    .route { display: inline-flex; gap: 6px; align-items: center; flex-wrap: wrap; font-weight: 650; color: var(--model); font-size: .86rem; }
+    .route b { font-weight: 650; border-radius: 5px; background: var(--model-soft); padding: 2px 5px; }
+    .totals { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; }
+    .metric { padding: 10px 12px; border-radius: 9px; background: var(--quiet-soft); }
+    .metric-value { font-size: 1.5rem; font-weight: 700; line-height: 1.15; font-variant-numeric: tabular-nums; }
+    .metric-label { margin-top: 4px; color: var(--muted); font-size: .84rem; }
+    .calls { padding-block-start: 10px; border-block-start: 1px solid var(--line); display: grid; gap: 6px; }
+    .calls-line { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; }
+    .calls-current { color: var(--model); font-weight: 700; }
+    .chooser { display: grid; gap: 12px; }
+    .select-label { display: grid; gap: 5px; font-size: .88rem; font-weight: 600; color: var(--muted); }
+    .select-label select {
+      color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 8px; min-height: 40px;
+      padding: 6px 8px; width: 100%; font-size: .89rem;
+    }
+    .pick-list { display: grid; gap: 6px; }
+    .pick {
+      display: grid; gap: 3px; min-width: 0; width: 100%; text-align: start; color: var(--ink);
+      background: var(--paper); border: 1px solid var(--line); border-radius: 9px; padding: 8px 9px;
+    }
+    .pick:hover { background: var(--quiet-soft); }
+    .pick[aria-pressed="true"] { border-color: var(--primary); background: var(--primary-soft); }
+    .pick-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 8px; }
+    .pick-id { color: var(--primary); font-weight: 700; }
+    .pick-name { font-weight: 650; font-size: .86rem; }
+    .pick-text { color: var(--muted); font-size: .82rem; }
+    .detail { display: grid; gap: 14px; }
+    .detail .stack { gap: 8px; }
+    .focus-head { display: flex; justify-content: space-between; gap: 7px 12px; flex-wrap: wrap; align-items: start; }
+    .focus-head .section-head { grid-template-columns: 1fr; }
+    .chip {
+      display: inline-flex; align-items: center; border-radius: 999px;
+      padding: 3px 8px; font-size: .80rem; font-weight: 700; line-height: 1.35;
+      color: var(--primary); background: var(--primary-soft);
+    }
+    .chip[data-route="update"] { color: var(--db); background: var(--db-soft); }
+    .chip[data-route="pending"] { color: var(--warn); background: var(--warn-soft); }
+    .chip[data-route="skip"] { color: var(--quiet); background: var(--quiet-soft); }
+    .focus-text { font-size: 1.05rem; font-weight: 600; overflow-wrap: anywhere; }
+    .detail-columns { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 17px; }
+    .detail-columns > section { min-width: 0; display: grid; gap: 9px; align-content: start; }
+    .detail-columns > section + section { border-inline-start: 1px solid var(--line); padding-inline-start: 17px; }
+    .chain { display: grid; gap: 5px; }
+    .chain li { position: relative; border-inline-start: 2px solid var(--line); padding: 6px 8px; }
+    .chain li[data-focus] { border-inline-start-color: var(--primary); background: var(--primary-soft); border-radius: 0 7px 7px 0; }
+    .chain-meta { display: flex; flex-wrap: wrap; gap: 2px 7px; align-items: baseline; font-size: .81rem; color: var(--muted); }
+    .chain-meta strong { color: var(--primary); }
+    .chain p { overflow-wrap: anywhere; }
+    .decision-block { display: grid; gap: 3px; padding: 8px 9px; border-radius: 8px; background: var(--model-soft); }
+    .decision-block b { color: var(--model); }
+    .decision-block p { overflow-wrap: anywhere; }
+    .facts { display: grid; gap: 5px; }
+    .facts li { padding-block-end: 4px; border-block-end: 1px solid var(--line); }
+    .facts li:last-child { border-block-end: 0; }
+    .notice { padding: 7px 9px; border-radius: 8px; color: var(--warn); background: var(--warn-soft); font-size: .87rem; }
+    .db-section { padding-top: 12px; border-top: 1px solid var(--line); display: grid; gap: 8px; }
+    .db-rows { display: grid; gap: 0; }
+    .db-row { display: grid; grid-template-columns: minmax(108px, .75fr) minmax(0, 2.1fr); gap: 11px; padding: 7px 0; border-bottom: 1px solid var(--line); }
+    .db-row:last-child { border-bottom: 0; }
+    .db-row dt { color: var(--db); font-weight: 650; }
+    .db-row dd { margin: 0; overflow-wrap: anywhere; }
+    .before-after { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+    .before-after b { color: var(--primary); }
+    details summary { cursor: pointer; color: var(--primary); font-size: .91rem; font-weight: 650; }
+    pre { margin: 9px 0 0; padding: 10px; background: var(--quiet-soft); border-radius: 8px;
+      font-size: .77rem; tab-size: 2; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    @media (max-width: 1010px) {
+      .columns { grid-template-columns: minmax(0, 224px) minmax(0, 1fr); }
+      .pipeline { gap: 17px; }
+      .pipeline > li:not(:last-child)::after { inset-inline-start: calc(100% + 2px); }
+      .step-title { flex-wrap: wrap; }
+      .detail-columns { grid-template-columns: minmax(0, 1fr); }
+      .detail-columns > section + section { border-inline-start: 0; padding-inline-start: 0; border-block-start: 1px solid var(--line); padding-block-start: 12px; }
+    }
+    @media (max-width: 700px) {
+      .hero, .columns { grid-template-columns: minmax(0, 1fr); }
+      .hero-note { border-inline-start: 0; border-block-start: 1px solid #b7d7d25e; padding: 11px 0 0; }
+      .pipeline { grid-template-columns: minmax(0, 1fr); gap: 13px; }
+      .pipeline > li { padding: 7px 9px; gap: 4px; }
+      .pipeline > li:not(:last-child)::after { content: "↓"; top: calc(100% - 1px); inset-inline-start: 15px; font-size: .85rem; }
+      .totals { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .pick-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 375px) {
+      .pick-list, .db-row { grid-template-columns: minmax(0, 1fr); }
+      .db-row { gap: 3px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="hero">
+      <div class="hero-main">
+        <h1>От Telegram до визового кейса</h1>
+        <p>Путь одного сообщения от Telegram до таблиц, на примере ежедневной подгрузки и первой выгрузки нового чата.</p>
+      </div>
+      <div class="hero-note">
+        <strong>Учебная симуляция</strong>
+        <p class="small">В проекте работают импорт JSON и сбор контекста. Вызовы моделей и запись кейсов показаны на вымышленных данных.</p>
+      </div>
+    </header>
+
+    <div class="controls">
+      <div class="control-group">
+        <span class="control-label" id="scenario-label">Сценарий загрузки</span>
+        <div class="switcher" role="tablist" aria-labelledby="scenario-label">
+          <button type="button" role="tab" id="daily-tab" aria-controls="scenario-panel" aria-selected="true" data-page="daily">Текущий чат · 5 сообщений</button>
+          <button type="button" role="tab" id="history-tab" aria-controls="scenario-panel" aria-selected="false" data-page="history" tabindex="-1">Новый чат · 100 сообщений</button>
+        </div>
+      </div>
+      <div class="control-group">
+        <span class="control-label" id="model-label">Модели</span>
+        <div class="switcher" role="group" aria-labelledby="model-label">
+          <button type="button" aria-pressed="true" data-mode="direct">Только Qwen (LLM)</button>
+          <button type="button" aria-pressed="false" data-mode="filtered">Jev → Qwen</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="scenario-panel" class="stack" role="tabpanel" aria-labelledby="daily-tab">
+      <section class="surface pad stack" aria-labelledby="pipeline-title">
+        <div class="section-head">
+          <h2 id="pipeline-title">Порядок обработки</h2>
+          <p id="pipeline-caption" class="muted small"></p>
+        </div>
+        <ol id="pipeline" class="pipeline"></ol>
+      </section>
+
+      <div class="columns">
+        <section class="surface pad chooser" aria-labelledby="chooser-title">
+          <div class="section-head">
+            <h2 id="chooser-title">Сообщения</h2>
+            <p id="chooser-caption" class="muted small"></p>
+          </div>
+          <label id="select-label" class="select-label">
+            Выбрать из всей выгрузки
+            <select id="message-select"></select>
+          </label>
+          <ol id="message-list" class="pick-list"></ol>
+        </section>
+
+        <section class="surface pad detail" aria-label="Разбор выбранного сообщения">
+          <div id="focus"></div>
+          <div class="detail-columns">
+            <section id="context" aria-labelledby="context-title">
+              <h3 id="context-title">Что получает модель</h3>
+              <div id="context-content" class="stack"></div>
+            </section>
+            <section id="decisions" aria-labelledby="decisions-title">
+              <h3 id="decisions-title">Что решают модели</h3>
+              <div id="decision-content" class="stack"></div>
+            </section>
+          </div>
+          <section class="db-section" aria-labelledby="db-title">
+            <h3 id="db-title">Что меняется в БД</h3>
+            <dl id="db-rows" class="db-rows"></dl>
+          </section>
+          <details id="payload-details">
+            <summary>Посмотреть окно в JSON</summary>
+            <pre id="payload"></pre>
+          </details>
+          <details>
+            <summary>Посмотреть изменения таблиц в JSON</summary>
+            <pre id="db-payload"></pre>
+          </details>
+        </section>
+      </div>
+      <section class="surface pad stack" aria-labelledby="summary-title">
+        <div class="section-head">
+          <h2 id="summary-title">Итог по выгрузке</h2>
+          <p id="summary-caption" class="muted small"></p>
+        </div>
+        <div id="totals" class="totals"></div>
+        <div id="model-calls" class="calls"></div>
+      </section>
+    </div>
+    <p id="live" class="sr-only" aria-live="polite"></p>
+    <noscript>Включите JavaScript в браузере, чтобы переключать сценарии и раскрывать сообщения.</noscript>
+  </main>
+  <script>
+(() => {
+  const eventNames = {
+    search_started: "Начала искать слот",
+    booked: "Записалась на подачу",
+    submitted: "Подала документы",
+    passport_ready: "Паспорт готов",
+    passport_received: "Паспорт получен",
+    approved: "Визу одобрили",
+    refused: "В визе отказали"
+  };
+  const labels = {
+    create: "Создать кейс",
+    update: "Добавить событие",
+    skip: "Пропустить",
+    pending: "Нужен контекст"
+  };
+  const stepNames = ["Чат", "Сообщения", "Контекст", "Модели", "Запись", "Итог"];
+  const fact = (type, date = null) => ({ type, date });
+  const entry = (id, author, day, time, text, label, options = {}) => ({
+    id, author, day, time, text, label, reply: null, route: "skip", events: [], ...options
+  });
+
+  const day = "2026-12-12";
+  const daily = {
+    name: "Французская виза · учебный чат",
+    username: "@fr_demo",
+    chatId: "87001",
+    fresh: false,
+    past: [
+      entry(101, "Аня", "2026-12-05", "10:00", "Сегодня подалась на Францию в Москве.", "Исходное сообщение"),
+      entry(107, "Борис", "2026-12-10", "15:00", "Вам уже выдали визу?", "Вопрос о визе", { reply: 101 })
+    ],
+    initial: [{ id: 42, subject: "Франция · Москва", author: "Аня", anchor: 101, status: "На рассмотрении", outcome: null }],
+    items: [
+      entry(501, "Аня", day, "09:10", "Да, вчера.", "Поздний ответ с исходом",
+        { reply: 107, route: "update", events: [fact("approved", "2026-12-11")] }),
+      entry(502, "Вика", day, "09:25", "Подалась на Францию в Казани 5 декабря.", "Новая подача",
+        { route: "create", subject: "Франция · Казань", events: [fact("submitted", "2026-12-05")] }),
+      entry(503, "Дима", day, "09:31", "Какие документы обычно нужны для подачи?", "Общий вопрос"),
+      entry(504, "Лена", day, "09:42", "Да, вчера.", "Реплай без родителя", { reply: 499, route: "pending" }),
+      entry(505, "Вика", day, "09:55", "Сегодня пришло уведомление: паспорт готов.", "Промежуточный статус",
+        { reply: 502, route: "update", events: [fact("passport_ready", day)] })
+    ]
+  };
+
+  function shiftDay(day, offset) {
+    const date = new Date(day + "T12:00:00Z");
+    date.setUTCDate(date.getUTCDate() + offset);
+    return date.toISOString().slice(0, 10);
+  }
+
+  function historyItems() {
+    const cities = ["Москва", "Казань", "Санкт-Петербург", "Екатеринбург", "Новосибирск"];
+    const filing = ["Москве", "Казани", "Санкт-Петербурге", "Екатеринбурге", "Новосибирске"];
+    const firstNames = ["Ира", "Олег", "Маша", "Павел", "Лиза"];
+    const background = [
+      "Какие документы обычно нужны?", "Где смотреть свободные даты?", "Спасибо за подсказку!",
+      "На сайте ВЦ есть раздел с расписанием.", "Возьмите с собой распечатку.", "У кого есть адрес центра?",
+      "Как заполнить анкету?", "Запись вообще сейчас открыта?", "Уточните расписание перед визитом.",
+      "Спасибо, теперь понятно.", "Советую проверить выходные.", "Ищу ссылку на сайт визового центра."
+    ];
+    return cities.flatMap((city, block) => {
+      const firstDay = shiftDay("2026-11-01", block * 5);
+      const first = 1001 + block * 20;
+      const author = firstNames[block];
+      const subject = "Италия · " + city;
+      let noise = 0;
+      return Array.from({ length: 20 }, (_, offset) => {
+        const id = first + offset;
+        const dayOffset = offset < 6 ? 0 : offset < 10 ? 1 : offset < 16 ? 2 : 3;
+        const date = shiftDay(firstDay, dayOffset);
+        const time = String(9 + offset - [0, 6, 10, 16][dayOffset]).padStart(2, "0") + ":00";
+        if (offset === 0) return entry(id, author, date, time,
+          "Сегодня начинаю искать слот на итальянскую визу в " + filing[block] + ".", "Поиск слота",
+          { route: "create", subject, events: [fact("search_started", date)] });
+        if (offset === 6) return entry(id, author, date, time, "Сегодня удалось записаться.", "Слот забронирован",
+          { route: "update", reply: first, events: [fact("booked", date)] });
+        if (offset === 10) return entry(id, author, date, time, "Сегодня подали документы.", "Документы поданы",
+          { route: "update", reply: first + 6, events: [fact("submitted", date)] });
+        if (offset === 16) return entry(id, author, date, time, "Сегодня забрали паспорт. Визу одобрили.", "Получение и исход",
+          { route: "update", reply: first + 10, events: [fact("passport_received", date), fact("approved")] });
+        if (offset === 3 || offset === 11) {
+          const submitted = shiftDay(date, -12);
+          const outcome = offset === 3 ? "refused" : "approved";
+          const end = outcome === "refused" ? "Сегодня пришёл отказ." : "Сегодня одобрили визу.";
+          const filed = showDate(submitted, true);
+          return entry(id, "Участник " + (block * 2 + (offset === 3 ? 1 : 2)), date, time,
+            "Подавались на Италию в " + filing[block] + " " + filed + ". " + end,
+            "Самостоятельный отчёт",
+            { route: "create", subject, events: [fact("submitted", submitted), fact(outcome, date)] });
+        }
+        if (offset === 2 || offset === 14) return entry(id, "Гость " + (block + 1), date, time,
+          offset === 2 ? "Да, вчера." : "Готово наконец-то.", "Реплай без родителя",
+          { route: "pending", reply: 980 + block * 2 + Number(offset === 14) });
+        const text = background[(noise++ + block * 3) % background.length];
+        return entry(id, "Собеседник " + (block + 1), date, time, text, "Вопрос, совет или реакция",
+          offset === 17 ? { reply: first + 16 } : {});
+      });
+    });
+  }
+
+  function showDate(value, long = false) {
+    if (!value) return "Дата неизвестна";
+    const date = new Date(value + "T12:00:00Z");
+    return new Intl.DateTimeFormat("ru", long
+      ? { day: "numeric", month: "long", timeZone: "UTC" }
+      : { day: "2-digit", month: "2-digit", timeZone: "UTC" }).format(date);
+  }
+
+  const history = {
+    name: "Итальянская виза · учебный чат",
+    username: "@it_demo",
+    chatId: "87002",
+    fresh: true,
+    past: [],
+    initial: [],
+    items: historyItems()
+  };
+
+  function advanceCase(current, events) {
+    const next = { ...current };
+    for (const event of events) {
+      if (event.type === "approved" || event.type === "refused") {
+        next.status = "Закрыт";
+        next.outcome = event.type === "approved" ? "Виза одобрена" : "Отказ";
+      } else if (next.status !== "Закрыт") {
+        if (event.type === "booked") next.status = "Есть запись";
+        if (event.type === "submitted") next.status = "На рассмотрении";
+        if (event.type === "passport_ready") next.status = "Паспорт готов";
+        if (event.type === "passport_received") next.status = "Паспорт получен";
+      }
+    }
+    return next;
+  }
+
+  function compile(scenario) {
+    const saved = new Map(scenario.past.map(message => [message.id, message]));
+    const linked = new Map(scenario.initial.map(record => [record.anchor, record.id]));
+    const cases = new Map(scenario.initial.map(record => [record.id, record]));
+    let nextId = scenario.fresh ? 1 : 43;
+    return scenario.items.map(message => {
+      const ancestors = [];
+      let missingId = message.reply;
+      while (missingId && saved.has(missingId)) {
+        const ancestor = saved.get(missingId);
+        ancestors.push(ancestor);
+        missingId = ancestor.reply;
+      }
+      const linkedAncestor = ancestors.find(ancestor => linked.has(ancestor.id));
+      const candidate = linkedAncestor ? cases.get(linked.get(linkedAncestor.id)) : null;
+      const nearestByAuthor = ancestors.find(ancestor => ancestor.author === message.author);
+      const selected = [message, ...ancestors.slice(0, 3), ancestors.at(-1), nearestByAuthor].filter(Boolean);
+      const window = [...new Map(selected.map(record => [record.id, record])).values()].sort((a, b) => a.id - b.id);
+
+      let written = null;
+      if (message.route === "create") {
+        written = advanceCase({
+          id: nextId++, subject: message.subject, author: message.author,
+          anchor: message.id, status: "Ищет запись", outcome: null
+        }, message.events);
+      } else if (message.route === "update" && candidate) {
+        written = advanceCase(candidate, message.events);
+      }
+      const events = written ? message.events.map(event => ({ ...event, caseId: written.id, source: message.id })) : [];
+      if (written) {
+        cases.set(written.id, written);
+        linked.set(message.id, written.id);
+      }
+      saved.set(message.id, message);
+      return { message, candidate, window, missingId, events, written };
+    });
+  }
+
+  const pages = { daily: { ...daily, run: compile(daily) }, history: { ...history, run: compile(history) } };
+  const state = { page: "daily", mode: "direct", index: { daily: 0, history: 0 } };
+  const id = name => document.getElementById(name);
+  const tabs = [...document.querySelectorAll("[data-page]")];
+  const modes = [...document.querySelectorAll("[data-mode]")];
+  const selection = id("message-select");
+  const routeLabels = {
+    create: "Новый кейс",
+    update: "Обновление кейса",
+    skip: "Пропуск",
+    pending: "Ждём контекста"
+  };
+  const eventLabels = {
+    ...eventNames,
+    search_started: "Начался поиск слота",
+    booked: "Запись получена",
+    submitted: "Документы поданы",
+    approved: "Виза одобрена",
+    refused: "Получен отказ"
+  };
+  const explanations = {
+    501: "Ответ через несколько дней продолжает кейс №42. Вопрос #107 связывает короткое «Да, вчера» с выдачей визы.",
+    502: "Самостоятельное сообщение описывает конкретную подачу. Оно становится первым источником кейса №43.",
+    503: "Вопрос о документах не добавляет личного факта о подаче.",
+    504: "Без сообщения #499 нельзя понять, с чем согласилась Лена.",
+    505: "Кейс №43 уже появился по #502 в этой же выгрузке. Готовность паспорта добавляет событие. Решение по визе ещё неизвестно."
+  };
+
+  function node(tag, className = "", ...parts) {
+    const element = document.createElement(tag);
+    if (className) element.className = className;
+    element.append(...parts);
+    return element;
+  }
+
+  const code = text => node("code", "", text);
+  const small = (...parts) => node("p", "muted small", ...parts);
+  const dateFull = value => value ? showDate(value, true) : "дата неизвестна";
+
+  function routeChip(route) {
+    const chip = node("span", "chip", routeLabels[route]);
+    chip.dataset.route = route;
+    return chip;
+  }
+
+  function caseState(record) {
+    if (record.status === "Закрыт") return "closed";
+    if (record.status === "Ищет запись") return "open";
+    return "in_progress";
+  }
+
+  const plurals = new Intl.PluralRules("ru");
+  function quantity(value, one, few, many) {
+    const endings = { one, few, many, other: many };
+    return value + " " + endings[plurals.select(value)];
+  }
+
+  function count(scenario, route) {
+    return scenario.run.filter(step => step.message.route === route).length;
+  }
+
+  function drawPipeline(scenario) {
+    const fresh = scenario.fresh;
+    const filtered = state.mode === "filtered";
+    const oldCursor = fresh ? "пусто" : "#107";
+    const finalCursor = "#" + scenario.items.at(-1).id;
+    const route = node("span", "route");
+    if (filtered) route.append(node("b", "", "Jev"), " → ");
+    route.append(node("b", "", "Qwen"));
+    id("pipeline-caption").textContent = fresh
+      ? "Сначала сохраняем новый чат и всю его выгрузку. После этого разбираем реплики по порядку."
+      : "Берём сообщения после точки последней загрузки. Контекст ищем и в старых выгрузках.";
+
+    const steps = [
+      { title: "Telegram", kind: "code", tag: code(scenario.username), detail: fresh ? "Регистрируем новый чат в telegram_sources." : "Находим чат в telegram_sources." },
+      { title: "Сохраняем всё", kind: "db", tag: code("messages"), detail: "Курсор в telegram_sources после записи: " + oldCursor + " → " + finalCursor + "." },
+      { title: "Собираем окно", kind: "code", tag: code("reply_to_message_id"), detail: "Код берёт новую реплику, её предков и возможный кейс." },
+      { title: "Разбираем реплику", kind: "model", tag: route, detail: filtered ? "Jev решает, звать ли Qwen. Qwen извлекает факты." : "Qwen решает, есть ли факт, и извлекает его." },
+      { title: "Записываем факты", kind: "db", tag: code("cases + case_events"), detail: "Код сверяет ID и обновляет кейс. SQL собирает case_cards для поиска." }
+    ];
+
+    id("pipeline").replaceChildren(...steps.map((step, index) => {
+      const row = node("li", "", node("div", "step-title",
+        node("span", "step-number", String(index + 1)), step.title), step.tag, node("p", "", step.detail));
+      row.dataset.kind = step.kind;
+      return row;
+    }));
+  }
+
+  function showTotals(scenario) {
+    const skipped = count(scenario, "skip");
+    const updated = count(scenario, "update");
+    const pending = count(scenario, "pending");
+    const added = count(scenario, "create");
+    const eventCount = scenario.run.reduce((sum, item) => sum + item.events.length, 0);
+    const total = scenario.items.length;
+    const filtered = state.mode === "filtered";
+    const caption = quantity(updated, "обновление", "обновления", "обновлений") + " кейсов · " +
+      quantity(skipped, "пропуск", "пропуска", "пропусков") +
+      (scenario.fresh ? " · 1 новый источник" : " · источник уже есть в БД");
+    id("summary-caption").textContent = caption;
+    id("totals").replaceChildren(...[
+      [total, "Сообщений сохранено"], [added, "Новых кейсов"], [eventCount, "Фактов со ссылкой"], [pending, "Ждут контекста"]
+    ].map(([value, name]) => node("div", "metric", node("div", "metric-value", String(value)), node("div", "metric-label", name))));
+    id("model-calls").replaceChildren(
+      node("div", "calls-line", node("strong", "", "Вызовы моделей"),
+        node("span", "calls-current", filtered ? total + " Jev + " + (total - skipped) + " Qwen" : total + " Qwen")),
+      small(filtered
+        ? "В примере Jev отсекает " + quantity(skipped, "реплику", "реплики", "реплик") +
+          ". Вызовов Qwen меньше. Для оценки расходов нужны токены и тарифы обеих моделей."
+        : "Qwen получает окно для каждого сообщения в этой учебной выгрузке.")
+    );
+  }
+
+  function messageList(scenario) {
+    const current = state.index[state.page];
+    const currentValue = String(current);
+    const list = id("message-list");
+    const isHistory = scenario.fresh;
+    id("select-label").hidden = !isHistory;
+    id("chooser-caption").textContent = isHistory
+      ? "Ниже несколько примеров. В списке доступны все 100 сообщений."
+      : "Выбери реплику, чтобы увидеть её путь.";
+    if (isHistory && !selection.options.length) {
+      selection.replaceChildren(...scenario.items.map((msg, index) => {
+        const option = node("option", "", "#" + msg.id + " · " + msg.label);
+        option.value = String(index);
+        return option;
+      }));
+    }
+    selection.value = currentValue;
+    const featured = isHistory ? [...new Set([0, 1, 2, 3, 6, 16, current])].sort((a, b) => a - b)
+      : scenario.items.map((_, index) => index);
+    list.replaceChildren(...featured.map(index => {
+      const item = scenario.items[index];
+      const button = node("button", "pick",
+        node("span", "pick-head", node("span", "pick-id", "#" + item.id),
+          node("span", "pick-name", item.label)),
+        node("span", "pick-text", item.text));
+      button.type = "button";
+      button.dataset.item = String(index);
+      button.setAttribute("aria-pressed", String(current === index));
+      return node("li", "", button);
+    }));
+  }
+
+  function describe(run) {
+    if (explanations[run.message.id]) return explanations[run.message.id];
+    if (run.message.route === "create") return "Упоминание конкретной личной подачи или начавшегося поиска записи даёт начало кейсу.";
+    if (run.message.route === "update") return "Предыдущие реплики ведут к уже созданному кейсу №" + run.candidate.id + ".";
+    if (run.message.route === "pending") return "Короткий ответ даёт слишком мало информации. Реплика остаётся в очереди до появления родителя или другого контекста.";
+    return "Общий вопрос, совет или реакция остаются в истории чата.";
+  }
+
+  function drawFocus(run) {
+    const msg = run.message;
+    const meta = msg.author + " · " + dateFull(msg.day) + ", " + msg.time + " · " +
+      (msg.reply ? "ответ на #" + msg.reply : "самостоятельное сообщение");
+    id("focus").replaceChildren(node("div", "focus-head",
+      node("div", "section-head", node("h2", "", "Сообщение #" + msg.id),
+        node("p", "focus-text", "«" + msg.text + "»"), small(meta)),
+      routeChip(msg.route)));
+  }
+
+  function drawContext(run) {
+    const { message, candidate, window: context, missingId } = run;
+    const chain = node("ol", "chain");
+    for (const msg of context) {
+      const highlighted = msg.id === message.id;
+      const label = node("div", "chain-meta",
+        code("#" + msg.id), node("span", "", msg.author), node("span", "", "· " + dateFull(msg.day)),
+        ...(msg.reply ? [node("span", "", "· ответ на #" + msg.reply)] : []),
+        ...(highlighted ? [node("strong", "", "Цель")] : []));
+      const row = node("li", "", label, node("p", "", msg.text));
+      if (highlighted) row.dataset.focus = "";
+      chain.append(row);
+    }
+    const parts = [chain];
+    if (candidate) parts.push(small("Кандидат в БД · №" + candidate.id + " · " + candidate.subject +
+      " · " + candidate.status.toLowerCase() + " · начало #" + candidate.anchor));
+    if (missingId) parts.push(node("p", "notice", "Родитель #" + missingId + " отсутствует в messages."));
+    id("context-content").replaceChildren(...parts);
+
+    id("payload").textContent = JSON.stringify({
+      focus_message_id: message.id,
+      missing_parent_id: missingId,
+      candidate_case: candidate ? {
+        case_id: candidate.id, anchor_message_id: candidate.anchor,
+        author: candidate.author, context: candidate.subject, status: caseState(candidate)
+      } : null,
+      messages: context.map(msg => ({
+        message_id: msg.id, author: msg.author, published_at: msg.day + "T" + msg.time + ":00+05:00",
+        reply_to_message_id: msg.reply, text: msg.text
+      }))
+    }, null, 2);
+  }
+
+  function eventList(run) {
+    return node("ul", "facts", ...run.events.map(fact => node("li", "",
+      node("strong", "", eventLabels[fact.type]), small(dateFull(fact.date), " · источник ", code("#" + fact.source)))));
+  }
+
+  function drawDecisions(run) {
+    const filtered = state.mode === "filtered";
+    const route = run.message.route;
+    const skipped = filtered && route === "skip";
+    const decisions = [];
+    if (filtered) decisions.push(node("div", "decision-block",
+      node("b", "", skipped ? "Jev · пропустить" : "Jev · передать Qwen"),
+      node("p", "small", skipped
+        ? "В окне нет нового факта. Фильтр завершает обработку этой реплики."
+        : "Jev получает то же окно и возвращает решение о следующем вызове.")
+    ));
+    const qwen = node("div", "decision-block", node("b", "", skipped ? "Qwen · вызова нет" : "Qwen · " + routeLabels[route]),
+      node("p", "small", describe(run)));
+    if (run.events.length) qwen.append(eventList(run));
+    decisions.push(qwen);
+    id("decision-content").replaceChildren(...decisions);
+  }
+
+  function dbRow(name, ...contents) {
+    return node("div", "db-row", node("dt", "", code(name)), node("dd", "", ...contents));
+  }
+
+  function drawDatabase(run, scenario) {
+    const record = run.written;
+    const filtered = state.mode === "filtered";
+    const route = run.message.route;
+    const rows = [
+      dbRow("messages", "#" + run.message.id + " уже сохранено. Статус обработки → ",
+        code(route === "pending" ? "needs_context" : "done"), ".")
+    ];
+    if (record) {
+      const before = run.candidate && route === "update" ? run.candidate.status : "Кейса ещё нет";
+      const outcome = record.outcome ? " · " + record.outcome.toLowerCase() : " · исход неизвестен";
+      rows.push(
+        dbRow("cases", node("div", "before-after", "№" + record.id + " ·", before,
+          node("span", "muted", "→"), node("b", "", record.status + outcome)),
+          small("Статус ", code(caseState(record)), " · начало ", code("#" + record.anchor), " · ", record.subject)),
+        dbRow("case_events", node("div", "", "+" + run.events.length + (run.events.length === 1 ? " событие" : " события") + " по кейсу №" + record.id + "."),
+          node("div", "small muted", run.events.map(event => eventLabels[event.type] + " из #" + event.source).join(" · "))),
+        dbRow("case_cards", "SQL подхватывает новые данные для поиска похожих подач.")
+      );
+    } else {
+      rows.push(dbRow("cases / case_events", "Изменений нет."));
+    }
+    rows.push(dbRow("llm_calls", filtered
+      ? (route === "skip" ? "1 вызов Jev." : "1 вызов Jev и 1 вызов Qwen.") : "1 вызов Qwen."));
+    id("db-rows").replaceChildren(...rows);
+
+    const messages = { chat_id: Number(scenario.chatId), message_id: run.message.id,
+      processing_status: route === "pending" ? "needs_context" : "done" };
+    const cases = record ? {
+      operation: route === "create" ? "insert" : "update",
+      case_id: record.id, chat_id: Number(scenario.chatId), anchor_message_id: record.anchor,
+      status: caseState(record),
+      outcome: record.outcome === "Виза одобрена" ? "approved" : record.outcome === "Отказ" ? "refused" : null
+    } : null;
+    const case_events = run.events.map(event => ({
+      case_id: event.caseId, event_type: event.type, occurred_on: event.date,
+      source_chat_id: Number(scenario.chatId), source_message_id: event.source
+    }));
+    const llm_calls = filtered ? [{ model: "typesafe/jev-1.14", stage: "filter" }] : [];
+    if (!filtered || route !== "skip") llm_calls.push({ model: "qwen/qwen4-35b-a3b", stage: "extract" });
+    id("db-payload").textContent = JSON.stringify({ messages, cases, case_events, llm_calls }, null, 2);
+  }
+
+  function render() {
+    const scenario = pages[state.page];
+    const run = scenario.run[state.index[state.page]];
+    tabs.forEach(tab => {
+      const selected = tab.dataset.page === state.page;
+      tab.setAttribute("aria-selected", String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+    });
+    modes.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.mode === state.mode)));
+    id("scenario-panel").setAttribute("aria-labelledby", state.page + "-tab");
+    drawPipeline(scenario);
+    showTotals(scenario);
+    messageList(scenario);
+    drawFocus(run);
+    drawContext(run);
+    drawDecisions(run);
+    drawDatabase(run, scenario);
+    id("live").textContent = (scenario.fresh ? "Новый чат" : "Текущий чат") + ", сообщение #" + run.message.id +
+      ", " + routeLabels[run.message.route] + ", " + (state.mode === "filtered" ? "Jev и Qwen" : "только Qwen") + ".";
+  }
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener("click", () => { state.page = tab.dataset.page; render(); });
+    tab.addEventListener("keydown", event => {
+      const other = event.key === "ArrowRight" || event.key === "ArrowLeft" ? tabs[1 - index]
+        : event.key === "Home" ? tabs[0] : event.key === "End" ? tabs.at(-1) : null;
+      if (!other) return;
+      event.preventDefault();
+      other.click();
+      other.focus();
+    });
+  });
+  modes.forEach(button => button.addEventListener("click", () => {
+    state.mode = button.dataset.mode;
+    render();
+  }));
+  selection.addEventListener("change", () => {
+    state.index[state.page] = Number(selection.value);
+    render();
+  });
+  id("message-list").addEventListener("click", event => {
+    const button = event.target.closest("[data-item]");
+    if (!button) return;
+    state.index[state.page] = Number(button.dataset.item);
+    render();
+    id("message-list").querySelector('[data-item="' + state.index[state.page] + '"]')?.focus();
+  });
+  render();
+})();
+  </script>
+</body>
+</html>
