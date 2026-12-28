@@ -23,6 +23,7 @@ def export_stats(export: ChatExport) -> dict:
         "chat_id": export.source.chat_id,
         "username": export.source.username,
         "messages": len(export.messages),
+        "unsupported_records": export.unsupported_count,
         "resolved_replies": resolved,
         "missing_parents": len(parents) - resolved,
     }
@@ -69,6 +70,10 @@ def parse_args() -> argparse.Namespace:
     report = commands.add_parser("extract-report", help="Read case and model statistics from PostgreSQL")
     report.add_argument("--run-id", required=True)
     report.add_argument("--gold", type=Path, help="Labelled evaluation windows (JSONL)")
+    cases_eval = commands.add_parser("eval-cases", help="Score a Qwen run on reviewed fields and case links")
+    cases_eval.add_argument("--run-id", required=True)
+    cases_eval.add_argument("--gold", required=True, type=Path)
+    cases_eval.add_argument("--pairs", type=Path)
     context = commands.add_parser("context", help="Build a reply window around one stored message")
     context.add_argument("--chat", required=True, help="Chat username or numeric ID")
     context.add_argument("--message-id", type=int, required=True)
@@ -108,7 +113,7 @@ def run_database(args: argparse.Namespace, export: ChatExport | None) -> dict | 
                         exports = [load_export(Path(path), username) for username, path in args.export]
                         with connection.transaction():
                             imported = [
-                                {"chat_id": item.source.chat_id, "messages_written": postgres.store_export(connection, item)}
+                                {**export_stats(item), "messages_written": postgres.store_export(connection, item)}
                                 for item in exports
                             ]
                 result = run(connection, run_id=args.run_id, budget=args.budget_usd, workers=args.workers,
@@ -128,6 +133,10 @@ def run_database(args: argparse.Namespace, export: ChatExport | None) -> dict | 
                 from .evaluation.rag_eval import benchmark
 
                 return benchmark(connection, args.labels, generate=args.generate)
+            if args.command == "eval-cases":
+                from .evaluation.case_eval import evaluate_run
+
+                return evaluate_run(connection, args.run_id, args.gold, args.pairs)
             if args.command == "extract-report":
                 from .pipeline.report import report
                 return report(connection, run_id=args.run_id, gold=args.gold)
